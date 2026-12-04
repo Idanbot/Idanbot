@@ -1,40 +1,31 @@
 <div align="center">
 
-<img src="./assets/profile-header-dark.png#gh-dark-mode-only" width="820" alt="Production operations console spanning cloud, containers, delivery gates, data, and observability"/>
-<img src="./assets/profile-header-light.png#gh-light-mode-only" width="820" alt="Production operations console spanning cloud, containers, delivery gates, data, and observability"/>
-
 <h1>Idan Botbol</h1>
-<h3>Platform engineering, delivery automation, and backend systems</h3>
 
-<p>I build cloud platforms and services that stay observable, recoverable, and understandable after deployment.</p>
+<p>I work on cloud infrastructure, deployment automation, and backend services.</p>
+
+<img src="./assets/profile-header-dark.png#gh-dark-mode-only" width="820" alt=""/>
+<img src="./assets/profile-header-light.png#gh-light-mode-only" width="820" alt=""/>
 
 </div>
 
-## Selected systems
+## Projects
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/Idanbot/tele-home-supervisor">Tele-Home Supervisor</a></h3>
-<p>Remote home-server operations through Telegram, with system and network monitoring, Docker management, alerts, SQLite-backed state, and GHCR delivery.</p>
-<p><code>Python</code> <code>Telegram</code> <code>Docker</code> <code>SQLite</code></p>
-</td>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/Idanbot/cf-orange-echo">Orange Echo</a></h3>
-<p>Private text-to-speech and briefing workloads on Cloudflare Workers, with quota accounting, queued jobs, and one-day artifact retention.</p>
-<p><code>TypeScript</code> <code>Workers AI</code> <code>D1</code> <code>R2</code></p>
-</td>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/Idanbot/the-monastery">The Monastery</a></h3>
-<p>Self-hosted planning software with revision-aware synchronization, durable SQLite storage, health checks, backups, and container delivery.</p>
-<p><code>React</code> <code>Fastify</code> <code>SQLite</code> <code>Docker</code></p>
-</td>
-</tr>
-</table>
+### [Tele-Home Supervisor](https://github.com/Idanbot/tele-home-supervisor)
 
-## Core capabilities
+A Python Telegram bot for checking a home server, managing Docker containers, and receiving alerts.
 
-**Cloud platforms**
+### [Orange Echo](https://github.com/Idanbot/cf-orange-echo)
+
+A private text-to-speech service on Cloudflare Workers. It can generate audio directly or queue longer jobs and store their output for a day.
+
+### [The Monastery](https://github.com/Idanbot/the-monastery)
+
+A self-hosted workspace for tasks and daily planning, with a React interface, a Fastify API, and local SQLite storage.
+
+## Tools
+
+**Cloud and infrastructure**
 
 ![AWS](https://custom-icon-badges.demolab.com/badge/AWS-FF9900?logo=aws&logoColor=232F3E&style=flat-square)
 ![Google Cloud](https://img.shields.io/badge/Google_Cloud-4285F4?logo=googlecloud&logoColor=white&style=flat-square)
@@ -42,7 +33,7 @@
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?logo=kubernetes&logoColor=white&style=flat-square)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white&style=flat-square)
 
-**Services and automation**
+**Languages**
 
 ![Rust](https://img.shields.io/badge/Rust-CE422B?logo=rust&logoColor=white&style=flat-square)
 ![Go](https://img.shields.io/badge/Go-00ADD8?logo=go&logoColor=white&style=flat-square)
@@ -51,7 +42,7 @@
 ![Java](https://img.shields.io/badge/Java-007396?logo=openjdk&logoColor=white&style=flat-square)
 
 <details>
-<summary><strong>Extended toolchain</strong></summary>
+<summary><strong>More tools</strong></summary>
 
 <br>
 
@@ -78,10 +69,8 @@
 
 <div align="center">
 
-<img src="./assets/profile-footer-dark.png#gh-dark-mode-only" width="820" alt="Cloud delivery telemetry rail"/>
-<img src="./assets/profile-footer-light.png#gh-light-mode-only" width="820" alt="Cloud delivery telemetry rail"/>
-
-<sub>Build for failure · automate recovery · keep the system legible</sub>
+<img src="./assets/profile-footer-dark.png#gh-dark-mode-only" width="820" alt=""/>
+<img src="./assets/profile-footer-light.png#gh-light-mode-only" width="820" alt=""/>
 
 <p>
   <a href="https://github.com/Idanbot?tab=followers"><img src="https://img.shields.io/github/followers/Idanbot?label=Follow&style=flat-square&logo=github" alt="GitHub followers"/></a>
