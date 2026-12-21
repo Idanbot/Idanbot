@@ -1,0 +1,83 @@
+name: Daily profile
+
+on:
+  schedule:
+    - cron: "17 4,10,16,22 * * *"
+  workflow_dispatch:
+    inputs:
+      weather_override:
+        description: Weather (auto uses Open-Meteo)
+        required: false
+        type: choice
+        default: auto
+        options: [auto, clear, partly_cloudy, fog, rain, thunderstorm, snow]
+      date_override:
+        description: UTC rotation date (YYYY-MM-DD)
+        required: false
+        type: string
+      temp_override:
+        description: Temperature in degrees Celsius
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-rotation-assets
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout renderer
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          check-latest: true
+
+      - name: Test renderer
+        run: node --test
+
+      - name: Check all weather and theme combinations
+        run: node scripts/check-profile.mjs
+
+      - name: Checkout published assets and previous weather
+        uses: actions/checkout@v6
+        with:
+          ref: generated-assets
+          path: generated-assets
+
+      - name: Render daily profile
+        env:
+          WEATHER_LAT: ${{ vars.WEATHER_LAT }}
+          WEATHER_LON: ${{ vars.WEATHER_LON }}
+          WEATHER: ${{ inputs.weather_override || 'auto' }}
+          DATE_OVERRIDE: ${{ inputs.date_override }}
+          TEMP_OVERRIDE: ${{ inputs.temp_override }}
+        run: |
+          args=(--output-dir="$RUNNER_TEMP/profile" --weather="$WEATHER" --state-file=generated-assets/generated/weather.json)
+          if [[ -n "$DATE_OVERRIDE" ]]; then args+=(--date="$DATE_OVERRIDE"); fi
+          if [[ -n "$TEMP_OVERRIDE" ]]; then args+=(--temp="$TEMP_OVERRIDE"); fi
+          node scripts/render-profile.mjs "${args[@]}"
+
+      - name: Publish changed SVGs and weather state together
+        working-directory: generated-assets
+        run: |
+          mkdir -p generated/designs
+          cp "$RUNNER_TEMP"/profile/*.svg generated/designs/
+          git add -- generated/designs/*.svg generated/weather.json
+          if git diff --cached --quiet -- generated; then
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "profile: refresh weather artwork and daily music"
+          git push origin HEAD:generated-assets

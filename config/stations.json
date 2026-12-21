@@ -1,0 +1,8 @@
+[
+  { "name": "Sapporo", "scene": "sapporo", "world": "city", "latitude": 43.0618, "longitude": 141.3545 },
+  { "name": "Tel Aviv", "scene": "tel-aviv", "world": "coastal", "latitude": 32.0853, "longitude": 34.7818 },
+  { "name": "Davos", "scene": "davos", "world": "alpine", "latitude": 46.8027, "longitude": 9.8360 },
+  { "name": "Ushuaia", "scene": "ushuaia", "world": "coastal", "latitude": -54.8019, "longitude": -68.3030 },
+  { "name": "Jerusalem", "scene": "jerusalem", "world": "city", "latitude": 31.7683, "longitude": 35.2137 },
+  { "name": "Tórshavn", "scene": "torshavn", "world": "coastal", "latitude": 62.0079, "longitude": -6.7900 }
+]

@@ -1,0 +1,182 @@
+{
+  "clear": {
+    "dark": {
+      "name": "Coastal Indigo",
+      "bg": "#101831",
+      "surface": "#192543",
+      "surfaceAlt": "#25375B",
+      "border": "#445A84",
+      "textPrimary": "#F6F4FF",
+      "textSecondary": "#BCCBE4",
+      "accent": "#FF9488",
+      "accentAlt": "#6EE5C1",
+      "glow": "#805C88",
+      "ledPrimary": "#71FFD5",
+      "ledSecondary": "#FFA687"
+    },
+    "light": {
+      "name": "Sky Ivory",
+      "bg": "#FFFDF5",
+      "surface": "#F1F6F6",
+      "surfaceAlt": "#E3EFF4",
+      "border": "#AFC9DA",
+      "textPrimary": "#152F4C",
+      "textSecondary": "#425F7C",
+      "accent": "#09649F",
+      "accentAlt": "#00897E",
+      "glow": "#86C8E8",
+      "ledPrimary": "#049B89",
+      "ledSecondary": "#DB6A33"
+    }
+  },
+  "partly_cloudy": {
+    "dark": {
+      "name": "Twilight",
+      "bg": "#141E2D",
+      "surface": "#1D2C40",
+      "surfaceAlt": "#2C3C52",
+      "border": "#50647C",
+      "textPrimary": "#F3F8FC",
+      "textSecondary": "#B6C8D6",
+      "accent": "#84DACE",
+      "accentAlt": "#F5BF70",
+      "glow": "#517B87",
+      "ledPrimary": "#66E6D2",
+      "ledSecondary": "#FFB862"
+    },
+    "light": {
+      "name": "Mist White",
+      "bg": "#FFFCF6",
+      "surface": "#F2F2ED",
+      "surfaceAlt": "#E6EDF1",
+      "border": "#B0C1C9",
+      "textPrimary": "#203343",
+      "textSecondary": "#4F6678",
+      "accent": "#38698B",
+      "accentAlt": "#A45B15",
+      "glow": "#90B6C8",
+      "ledPrimary": "#087C84",
+      "ledSecondary": "#E08C21"
+    }
+  },
+  "fog": {
+    "dark": {
+      "name": "Pine",
+      "bg": "#101D1C",
+      "surface": "#1B2A29",
+      "surfaceAlt": "#2A3C3B",
+      "border": "#506965",
+      "textPrimary": "#EAF5EE",
+      "textSecondary": "#BDD1CB",
+      "accent": "#A4D4B2",
+      "accentAlt": "#C2DDE6",
+      "glow": "#6D9489",
+      "ledPrimary": "#BEF7C3",
+      "ledSecondary": "#92D7DC"
+    },
+    "light": {
+      "name": "Dove Gray",
+      "bg": "#F7F9F8",
+      "surface": "#EDF1F0",
+      "surfaceAlt": "#E0E8E6",
+      "border": "#ADBEBB",
+      "textPrimary": "#203735",
+      "textSecondary": "#4A6663",
+      "accent": "#316459",
+      "accentAlt": "#476B87",
+      "glow": "#94B7A8",
+      "ledPrimary": "#13806B",
+      "ledSecondary": "#5187A3"
+    }
+  },
+  "rain": {
+    "dark": {
+      "name": "Neo-Teal",
+      "bg": "#071B1D",
+      "surface": "#112A2E",
+      "surfaceAlt": "#193B3F",
+      "border": "#316467",
+      "textPrimary": "#F0FFF8",
+      "textSecondary": "#A8C9C4",
+      "accent": "#51ECB9",
+      "accentAlt": "#FFB45C",
+      "glow": "#1B927F",
+      "ledPrimary": "#58FFC4",
+      "ledSecondary": "#FFB15A"
+    },
+    "light": {
+      "name": "Overcast Pearl",
+      "bg": "#F5FAFA",
+      "surface": "#E8F1F2",
+      "surfaceAlt": "#DCEAEC",
+      "border": "#98BDBE",
+      "textPrimary": "#132E32",
+      "textSecondary": "#466769",
+      "accent": "#006C65",
+      "accentAlt": "#A35B16",
+      "glow": "#76BEB9",
+      "ledPrimary": "#00846D",
+      "ledSecondary": "#E38B24"
+    }
+  },
+  "thunderstorm": {
+    "dark": {
+      "name": "Storm Slate",
+      "bg": "#0C1327",
+      "surface": "#141F39",
+      "surfaceAlt": "#222F4D",
+      "border": "#3F5882",
+      "textPrimary": "#F0F6FF",
+      "textSecondary": "#ADC5E7",
+      "accent": "#5ADCFF",
+      "accentAlt": "#FFD16C",
+      "glow": "#456FC6",
+      "ledPrimary": "#6BE7FF",
+      "ledSecondary": "#FFCA53"
+    },
+    "light": {
+      "name": "Cloud Gray",
+      "bg": "#F4F6FB",
+      "surface": "#E8EDF6",
+      "surfaceAlt": "#DBE4F1",
+      "border": "#98ACCC",
+      "textPrimary": "#162D50",
+      "textSecondary": "#47607F",
+      "accent": "#215AC3",
+      "accentAlt": "#A55C06",
+      "glow": "#829EE3",
+      "ledPrimary": "#236CED",
+      "ledSecondary": "#DF830D"
+    }
+  },
+  "snow": {
+    "dark": {
+      "name": "Alpine Navy",
+      "bg": "#091B2F",
+      "surface": "#112A40",
+      "surfaceAlt": "#213D55",
+      "border": "#3D6581",
+      "textPrimary": "#F1FCFF",
+      "textSecondary": "#AFCEE0",
+      "accent": "#8AE6FF",
+      "accentAlt": "#77F1B9",
+      "glow": "#447EB1",
+      "ledPrimary": "#74F6BB",
+      "ledSecondary": "#87DEFF"
+    },
+    "light": {
+      "name": "Frost White",
+      "bg": "#F8FCFF",
+      "surface": "#EEF6FC",
+      "surfaceAlt": "#E0EDF7",
+      "border": "#A1BED7",
+      "textPrimary": "#102F4C",
+      "textSecondary": "#456380",
+      "accent": "#17659D",
+      "accentAlt": "#087664",
+      "glow": "#88CDE9",
+      "ledPrimary": "#1182B2",
+      "ledSecondary": "#00976D"
+    }
+  }
+}

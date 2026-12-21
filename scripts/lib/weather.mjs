@@ -1,0 +1,134 @@
+import stations from "../../config/stations.json" with { type: "json" };
+
+export const worlds = {
+  clear: "coastal",
+  partly_cloudy: "coastal",
+  fog: "city",
+  rain: "city",
+  thunderstorm: "city",
+  snow: "alpine",
+};
+
+export function weatherFromCode(code) {
+  if (!Number.isInteger(code)) return null;
+  if (code === 0 || code === 1) return "clear";
+  if (code === 2 || code === 3) return "partly_cloudy";
+  if (code === 45 || code === 48) return "fog";
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "rain";
+  if ([95, 96, 99].includes(code)) return "thunderstorm";
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+  return null;
+}
+
+function measurement(value, limit, name) {
+  if (String(value).trim() === "" || !Number.isFinite(Number(value)) || Math.abs(Number(value)) > limit) {
+    throw new Error(`Invalid ${name}: expected a number between -${limit} and ${limit}`);
+  }
+  return Number(value);
+}
+
+function stationList(env, selected) {
+  if (selected) return [selected];
+  if (!env.WEATHER_LAT && !env.WEATHER_LON) return stations;
+  const latitude = measurement(env.WEATHER_LAT, 90, "WEATHER_LAT");
+  const longitude = measurement(env.WEATHER_LON, 180, "WEATHER_LON");
+  const match = stations.find(s => s.latitude === latitude && s.longitude === longitude);
+  return [match ?? { name: "Custom", latitude, longitude }];
+}
+
+// Weather controls the effects. Only a position outside the catalog needs a generic view.
+function scenery(station, weather) {
+  const location = stations.find(s => s.name === station);
+  return location
+    ? { station: location.name, scene: location.scene, world: location.world }
+    : { world: worlds[weather] };
+}
+
+function recentStations(previous) {
+  return Array.isArray(previous.recent) ? previous.recent : [previous.lastGood?.station].filter(Boolean);
+}
+
+export function nextWeatherState(previous, weather, reading) {
+  const recent = recentStations(previous);
+  if (reading) {
+    const others = recent.filter(name => name !== reading.station && stations.some(s => s.name === name));
+    return { lastWeather: weather, lastGood: reading, recent: [...others, reading.station] };
+  }
+  return { lastWeather: weather, lastGood: previous.lastGood, recent };
+}
+
+function selectReading(locations, data, previous) {
+  const records = Array.isArray(data) ? data : [data];
+  const readings = [];
+  for (const [i, record] of records.entries()) {
+    const station = locations[record?.location_id ?? i]?.name;
+    const current = record?.current;
+    const weather = weatherFromCode(current?.weather_code);
+    if (!station || !weather) continue;
+    const temp = Number.isFinite(current.temperature_2m) ? current.temperature_2m : null;
+    readings.push({ station, weather, temp });
+  }
+  if (!readings.length) throw new Error("missing or unknown WMO codes");
+  // Unused stations sort first. Skipping a duplicate effect never costs a station its turn.
+  const recent = recentStations(previous);
+  readings.sort((a, b) => recent.indexOf(a.station) - recent.indexOf(b.station));
+  return readings.find(r => r.weather !== previous.lastWeather) ?? readings[0];
+}
+
+function validReading(reading, locations) {
+  return locations.some(s => s.name === reading?.station)
+    && Object.hasOwn(worlds, reading.weather)
+    && (reading.temp === null || Number.isFinite(reading.temp));
+}
+
+async function fetchReading(locations, previous, fetchImpl) {
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.search = new URLSearchParams({
+    latitude: locations.map(s => s.latitude).join(","),
+    longitude: locations.map(s => s.longitude).join(","),
+    current: "weather_code,temperature_2m",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min",
+    timezone: "auto",
+  });
+  const response = await fetchImpl(url, { signal: AbortSignal.timeout(8000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return selectReading(locations, await response.json(), previous);
+}
+
+export async function resolveWeather({
+  weather = "auto",
+  station,
+  temp,
+  previous = {},
+  env = process.env,
+  fetchImpl = globalThis.fetch,
+  warn = console.warn,
+} = {}) {
+  const selected = stations.find(s => s.scene === station);
+  if (station !== undefined && !selected) throw new Error(`Unknown --station: ${station}`);
+  const override = temp === undefined ? null : measurement(temp, 100, "--temp");
+  if (weather !== "auto") {
+    if (!Object.hasOwn(worlds, weather)) throw new Error(`Unknown --weather: ${weather}`);
+    return { weather, ...scenery(selected?.name, weather), temp: override };
+  }
+
+  const locations = stationList(env, selected);
+  try {
+    const reading = await fetchReading(locations, previous, fetchImpl);
+    return {
+      weather: reading.weather, ...scenery(reading.station, reading.weather),
+      temp: override ?? reading.temp, reading,
+    };
+  } catch (error) {
+    const last = previous.lastGood;
+    if (validReading(last, locations)) {
+      warn(`Open-Meteo unavailable (${error.message}); reusing the last reading from ${last.station}.`);
+      return {
+        weather: last.weather, ...scenery(last.station, last.weather),
+        temp: override ?? last.temp, cached: true,
+      };
+    }
+    warn(`Open-Meteo unavailable (${error.message}); using clear weather.`);
+    return { weather: "clear", ...scenery(selected?.name, "clear"), temp: override };
+  }
+}

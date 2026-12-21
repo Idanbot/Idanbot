@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Offline renderer checks</title>
+<body>
+<script>
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+async function draw(root) {
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(root));
+  await img.decode();
+  canvas.width = root.viewBox.baseVal.width;
+  canvas.height = root.viewBox.baseVal.height;
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+}
+
+function checkText(root) {
+  root.style.width = `${root.viewBox.baseVal.width}px`;
+  root.style.height = `${root.viewBox.baseVal.height}px`;
+  document.body.appendChild(root);
+  for (const text of root.querySelectorAll("text")) {
+    if (text.closest(".logs")) continue; // The log intentionally scrolls beyond its viewport.
+    const box = text.getBoundingClientRect();
+    const panel = text.closest("svg").getBoundingClientRect();
+    if (!box.width || box.left < panel.left - 1 || box.right > panel.right + 1 ||
+        box.top < panel.top - 1 || box.bottom > panel.bottom + 1) {
+      throw Error("Clipped text: " + text.textContent);
+    }
+  }
+  root.remove();
+}
+
+async function checkGlass(root) {
+  // Flood the actual weather group to test even pixels between sparse raindrops.
+  const weather = root.querySelector("#window-weather");
+  const flood = document.createElementNS(root.namespaceURI, "rect");
+  flood.setAttribute("width", "100%");
+  flood.setAttribute("height", "100%");
+  weather.replaceChildren(flood);
+  root.replaceChildren(root.querySelector("#glass"), weather);
+  await draw(root);
+  const visible = (x, y) => ctx.getImageData(x, y, 1, 1).data[3] > 0;
+  const outside = [[310, 160], [750, 130], [1270, 145]];
+  const inside = [[100, 140], [536, 120], [1098, 100], [435, 312], [720, 348], [1235, 450], [880, 570]];
+  if (!outside.every(([x, y]) => visible(x, y)) || inside.some(([x, y]) => visible(x, y))) {
+    throw Error("Weather mask covers equipment or misses a pane");
+  }
+}
+
+async function check(source) {
+  const root = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
+  if (root.localName !== "svg" || root.querySelector("parsererror")) throw Error("Invalid XML");
+  await draw(root);
+  // Fine-grained color variation on the desk also verifies the embedded WebP decoded.
+  const header = !!root.querySelector("image");
+  const sample = header ? [300, 505, 960, 110] : [0, 0, canvas.width, canvas.height];
+  const colors = new Set(new Uint32Array(ctx.getImageData(...sample).data.buffer));
+  if (colors.size < (header ? 2000 : 80)) throw Error("Blank or missing artwork");
+  checkText(root);
+  if (header) await checkGlass(root);
+}
+
+async function run(cases) {
+  let name;
+  try {
+    for (name of Object.keys(cases)) await check(cases[name]);
+    document.body.textContent = "PASS " + Object.keys(cases).length;
+  } catch (error) {
+    document.body.textContent = name + ": " + error.message;
+  }
+}
+run(/* cases */);
+</script>
+</body>
