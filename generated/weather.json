@@ -1,11 +1,12 @@
 {
-  "lastWeather": "snow",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Sapporo",
-    "weather": "snow",
-    "temp": -5.7
+    "station": "Tel Aviv",
+    "weather": "clear",
+    "temp": 13.8
   },
   "recent": [
-    "Sapporo"
+    "Sapporo",
+    "Tel Aviv"
   ]
 }
