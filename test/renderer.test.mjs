@@ -303,6 +303,8 @@ test("the CLI writes only the six README assets and re-renders identical inputs 
   const dir = await tempDir(t);
   const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
   const names = themes.flatMap(theme => Object.keys(panels).map(panel => `${panel}-${theme}.svg`));
+  // A single picture per panel prevents GitHub from showing both themes at once.
+  assert.equal(readme.match(/<img [^>]*width="820"/g).length, Object.keys(panels).length);
   const run = () => promisify(execFile)(process.execPath, [
     cli, `--output-dir=${dir}`, "--weather=rain", "--date=1970-01-02", "--temp=0",
   ]);
