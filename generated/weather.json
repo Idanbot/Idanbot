@@ -1,4 +1,11 @@
 {
-  "lastWeather": "clear",
-  "recent": []
+  "lastWeather": "snow",
+  "lastGood": {
+    "station": "Sapporo",
+    "weather": "snow",
+    "temp": -5.7
+  },
+  "recent": [
+    "Sapporo"
+  ]
 }
