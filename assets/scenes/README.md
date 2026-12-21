@@ -80,12 +80,16 @@ Chrome or Chromium executable is not named `google-chrome`.
 
 ## Weather and publishing
 
+Weather data by [Open-Meteo](https://open-meteo.com/), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The renderer
+rounds temperatures and groups weather codes into six animated effects.
+
 The [Daily profile workflow](../../.github/workflows/daily-profile.yml) runs
 at 04:17, 10:17, 16:17 and 22:17 UTC or on manual dispatch. The track still
 changes once per UTC day. The header shows the weather station, not the
 profile owner's location.
 
-One [Open-Meteo request](https://open-meteo.com/en/docs) retrieves current
+One [forecast request](https://open-meteo.com/en/docs) retrieves current
 conditions for the [station list](../../config/stations.json): Sapporo, Tel
 Aviv, Davos, Ushuaia, Jerusalem and Tórshavn. The renderer prefers a different
 effect, not just a different WMO code. Among eligible stations it picks the

@@ -157,7 +157,7 @@ export function renderFooter(state) {
   const status = (state.station ?? world).toUpperCase();
   return svg({
     width: 820, height: 110, scale: 10,
-    title: `idanbot.me · ${status} · ${p.name}`, css,
+    title: `${status} · ${p.name}`, css,
     body: `<defs>
       <linearGradient id="sky" x2="0" y2="1">
         <stop stop-color="${p.bg}"/><stop offset=".72" stop-color="${p.glow}"/><stop offset="1" stop-color="${p.accentAlt}"/>
@@ -171,7 +171,7 @@ export function renderFooter(state) {
       <rect y="83" width="820" height="27" fill="${p.bg}"/>
       <path d="M0 83h820" stroke="${p.border}"/>
       <g font-size="11.5" fill="${p.textSecondary}">
-        <text x="14" y="101"><tspan fill="${p.accent}" font-weight="700">&gt;_ idanbot.me</tspan> · ${status}</text>
+        <text x="14" y="101"><tspan fill="${p.accent}" font-weight="700">&gt;_</tspan> ${status}</text>
         <text x="806" y="101" text-anchor="end">THEME: <tspan fill="${p.textPrimary}">${p.name.toUpperCase()}</tspan></text>
       </g>
     </g>
