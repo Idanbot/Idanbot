@@ -315,10 +315,10 @@ test("the CLI writes only the six README assets and re-renders identical inputs 
   await run();
   for (const [i, name] of names.entries()) {
     const theme = name.split("-").at(-1).split(".")[0];
-    // A fragment alone doesn't give the static image its own browser cache entry.
     const path = `refs/heads/generated-assets/generated/designs/${name}`;
     assert.ok(readme.includes(`${path}?motion=animated#gh-${theme}-mode-only`), name);
-    assert.ok(readme.includes(`${path}?motion=still#still`), name);
     assert.ok(first[i].equals(await readFile(join(dir, name))), name);
   }
+  // The SVG itself handles reduced motion; the README only selects a theme.
+  assert.doesNotMatch(readme, /motion=still|#still/);
 });
