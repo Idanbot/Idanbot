@@ -1,13 +1,13 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-header-dark.svg#still"/>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-header-light.svg#still"/>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-header-dark.svg#gh-dark-mode-only"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-header-light.svg#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-header-light.svg" width="820" alt="Idan's workstation with a view that changes with the weather"/>
+    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-dark.svg?motion=still#still"/>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=still#still"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-dark.svg?motion=animated#gh-dark-mode-only"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=animated#gh-light-mode-only"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=animated" width="820" alt="Idan's workstation with a view that changes with the weather"/>
   </picture>
   <br>
-  <sub>Six rotating weather stations &middot; Updated every 6 hours &middot; <a href="https://open-meteo.com/">Open-Meteo</a></sub>
+  <sub><a href="./assets/scenes/README.md#weather-and-publishing">Six rotating weather stations</a> &middot; Updated every 6 hours</sub>
 </p>
 
 <h1 align="center"><code>&gt;_ idanbot</code></h1>
@@ -21,7 +21,6 @@
 </p>
 
 <p align="center">
-  <a href="https://idanbot.me/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://custom-icon-badges.demolab.com/badge/idanbot.me-161B22?style=flat&logo=globe&logoColor=7DE1C1"/><img src="https://custom-icon-badges.demolab.com/badge/idanbot.me-EAEEF2?style=flat&logo=globe&logoColor=136E5C" alt="idanbot.me"/></picture></a>
   <a href="https://www.credly.com/badges/58dc8f3f-2958-40eb-a2be-5584dfa2a9ec"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/GCP_Professional_Cloud_Architect-161B22?style=flat&logo=googlecloud&logoColor=589CFF"/><img src="https://img.shields.io/badge/GCP_Professional_Cloud_Architect-EAEEF2?style=flat&logo=googlecloud&logoColor=4285F4" alt="GCP Professional Cloud Architect"/></picture></a>
 </p>
 
@@ -90,19 +89,19 @@ A self-hosted task board with calendar scheduling and SQLite full-text search.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/daily-rotation-dark.svg#still"/>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/daily-rotation-light.svg#still"/>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/daily-rotation-dark.svg#gh-dark-mode-only"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/daily-rotation-light.svg#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/daily-rotation-light.svg" width="820" alt="On rotation: today's track and artist"/>
+    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-dark.svg?motion=still#still"/>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=still#still"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-dark.svg?motion=animated#gh-dark-mode-only"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated#gh-light-mode-only"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated" width="820" alt="On rotation: today's track and artist"/>
   </picture>
   <br>
   <picture>
-    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-footer-dark.svg#still"/>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-footer-light.svg#still"/>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-footer-dark.svg#gh-dark-mode-only"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-footer-light.svg#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/generated-assets/generated/designs/profile-footer-light.svg" width="820" alt="Pixel horizon and current palette"/>
+    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-dark.svg?motion=still#still"/>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-light.svg?motion=still#still"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-dark.svg?motion=animated#gh-dark-mode-only"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-light.svg?motion=animated#gh-light-mode-only"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-light.svg?motion=animated" width="820" alt="Pixel horizon and current palette"/>
   </picture>
 </p>
 
