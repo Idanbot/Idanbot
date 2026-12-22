@@ -1,12 +1,13 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "rain",
   "lastGood": {
-    "station": "Tel Aviv",
-    "weather": "clear",
-    "temp": 13.8
+    "station": "Tórshavn",
+    "weather": "rain",
+    "temp": 5.6
   },
   "recent": [
     "Sapporo",
-    "Tel Aviv"
+    "Tel Aviv",
+    "Tórshavn"
   ]
 }
