@@ -1,13 +1,14 @@
 {
-  "lastWeather": "rain",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Tórshavn",
-    "weather": "rain",
-    "temp": 5.6
+    "station": "Davos",
+    "weather": "partly_cloudy",
+    "temp": -2.4
   },
   "recent": [
     "Sapporo",
     "Tel Aviv",
-    "Tórshavn"
+    "Tórshavn",
+    "Davos"
   ]
 }

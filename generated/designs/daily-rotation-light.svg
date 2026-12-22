@@ -15,59 +15,59 @@
 </style>
 <defs>
       <linearGradient id="chassis" x2="0" y2="1">
-        <stop stop-color="#DCEAEC"/><stop offset=".4" stop-color="#E8F1F2"/><stop offset="1" stop-color="#DCEAEC"/>
+        <stop stop-color="#E6EDF1"/><stop offset=".4" stop-color="#F2F2ED"/><stop offset="1" stop-color="#E6EDF1"/>
       </linearGradient>
     </defs>
-    <rect x="1" y="1" width="818" height="130" rx="7" fill="url(#chassis)" stroke="#98BDBE" stroke-width="2"/>
+    <rect x="1" y="1" width="818" height="130" rx="7" fill="url(#chassis)" stroke="#B0C1C9" stroke-width="2"/>
     <g transform="translate(19 0)">
-    <rect x="-18" y="1" width="36" height="130" rx="6" fill="#DCEAEC" stroke="#98BDBE"/>
+    <rect x="-18" y="1" width="36" height="130" rx="6" fill="#E6EDF1" stroke="#B0C1C9"/>
     <g transform="translate(0 21)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#F5FAFA" stroke="#98BDBE"/>
-      <circle r="5" fill="#DCEAEC" stroke="#466769" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#466769" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#FFFCF6" stroke="#B0C1C9"/>
+      <circle r="5" fill="#E6EDF1" stroke="#4F6678" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#4F6678" stroke-width="1.6"/>
     </g><g transform="translate(0 111)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#F5FAFA" stroke="#98BDBE"/>
-      <circle r="5" fill="#DCEAEC" stroke="#466769" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#466769" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#FFFCF6" stroke="#B0C1C9"/>
+      <circle r="5" fill="#E6EDF1" stroke="#4F6678" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#4F6678" stroke-width="1.6"/>
     </g>
-    <rect x="-7" y="49" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="57" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="65" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="73" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#F5FAFA"/>
+    <rect x="-7" y="49" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="57" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="65" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="73" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#FFFCF6"/>
   </g><g transform="translate(801 0)">
-    <rect x="-18" y="1" width="36" height="130" rx="6" fill="#DCEAEC" stroke="#98BDBE"/>
+    <rect x="-18" y="1" width="36" height="130" rx="6" fill="#E6EDF1" stroke="#B0C1C9"/>
     <g transform="translate(0 21)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#F5FAFA" stroke="#98BDBE"/>
-      <circle r="5" fill="#DCEAEC" stroke="#466769" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#466769" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#FFFCF6" stroke="#B0C1C9"/>
+      <circle r="5" fill="#E6EDF1" stroke="#4F6678" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#4F6678" stroke-width="1.6"/>
     </g><g transform="translate(0 111)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#F5FAFA" stroke="#98BDBE"/>
-      <circle r="5" fill="#DCEAEC" stroke="#466769" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#466769" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#FFFCF6" stroke="#B0C1C9"/>
+      <circle r="5" fill="#E6EDF1" stroke="#4F6678" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#4F6678" stroke-width="1.6"/>
     </g>
-    <rect x="-7" y="49" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="57" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="65" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="73" width="14" height="3" rx="1.5" fill="#F5FAFA"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#F5FAFA"/>
+    <rect x="-7" y="49" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="57" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="65" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="73" width="14" height="3" rx="1.5" fill="#FFFCF6"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#FFFCF6"/>
   </g>
-    <path d="M39 5h742" stroke="#466769" stroke-opacity=".23"/>
-    <circle class="pulse" cx="47" cy="23" r="7" fill="#00846D" opacity=".22" fill-opacity=".25"/>
-    <circle cx="47" cy="23" r="3" fill="#00846D"/>
-    <g fill="#F5FAFA" stroke="#98BDBE">
+    <path d="M39 5h742" stroke="#4F6678" stroke-opacity=".23"/>
+    <circle class="pulse" cx="47" cy="23" r="7" fill="#087C84" opacity=".22" fill-opacity=".25"/>
+    <circle cx="47" cy="23" r="3" fill="#087C84"/>
+    <g fill="#FFFCF6" stroke="#B0C1C9">
       <rect x="57" y="13" width="445" height="106" rx="7"/>
       <rect x="513" y="13" width="248" height="106" rx="7"/>
     </g>
-    <circle cx="78" cy="34" r="3.6" fill="#006C65"/>
-    <text x="89" y="38" font-size="12" font-weight="bold" fill="#006C65">ON ROTATION</text>
+    <circle cx="78" cy="34" r="3.6" fill="#38698B"/>
+    <text x="89" y="38" font-size="12" font-weight="bold" fill="#38698B">ON ROTATION</text>
     <svg x="74" y="44" width="411" height="54" overflow="hidden">
-      <text class="track" y="23" font-weight="700" font-size="24" fill="#132E32">Fluorescent Adolescent</text>
-      <text class="track" y="45" font-size="16" fill="#466769">Arctic Monkeys</text>
+      <text class="track" y="23" font-weight="700" font-size="24" fill="#203343">Fluorescent Adolescent</text>
+      <text class="track" y="45" font-size="16" fill="#4F6678">Arctic Monkeys</text>
     </svg>
-    <rect x="74" y="102" width="411" height="3" fill="#DCEAEC" rx="1.5"/>
-    <rect class="progress" x="74" y="102" width="411" height="3" fill="#006C65" rx="1.5"/>
+    <rect x="74" y="102" width="411" height="3" fill="#E6EDF1" rx="1.5"/>
+    <rect class="progress" x="74" y="102" width="411" height="3" fill="#38698B" rx="1.5"/>
     <defs>
     <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="531" x2="744">
-      <stop stop-color="#006C65"/><stop offset="1" stop-color="#A35B16"/>
+      <stop stop-color="#38698B"/><stop offset="1" stop-color="#A45B15"/>
     </linearGradient>
     <pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse">
-      <rect width="1" height="1" fill="#466769" opacity=".3"/>
+      <rect width="1" height="1" fill="#4F6678" opacity=".3"/>
     </pattern>
   </defs>
   <rect x="514" y="14" width="246" height="104" rx="6" fill="url(#grid)"/>
-  <path d="M527 66h220" stroke="#76BEB9" opacity=".48"/>
+  <path d="M527 66h220" stroke="#90B6C8" opacity=".48"/>
   <g fill="url(#spectrum)"><rect class="bar" x="531" y="61.5" width="5" height="9" rx="2.5" style="animation-duration:940ms;animation-delay:-0ms"/><rect class="bar" x="539" y="57.5" width="5" height="17" rx="2.5" style="animation-duration:1089ms;animation-delay:-217ms"/><rect class="bar" x="547" y="56" width="5" height="20" rx="2.5" style="animation-duration:1238ms;animation-delay:-434ms"/><rect class="bar" x="555" y="52.5" width="5" height="27" rx="2.5" style="animation-duration:1387ms;animation-delay:-651ms"/><rect class="bar" x="563" y="47" width="5" height="38" rx="2.5" style="animation-duration:1536ms;animation-delay:-868ms"/><rect class="bar" x="571" y="54" width="5" height="24" rx="2.5" style="animation-duration:1685ms;animation-delay:-1085ms"/><rect class="bar" x="579" y="39" width="5" height="54" rx="2.5" style="animation-duration:1834ms;animation-delay:-1302ms"/><rect class="bar" x="587" y="47.5" width="5" height="37" rx="2.5" style="animation-duration:1003ms;animation-delay:-1519ms"/><rect class="bar" x="595" y="38" width="5" height="56" rx="2.5" style="animation-duration:1152ms;animation-delay:-1736ms"/><rect class="bar" x="603" y="35.5" width="5" height="61" rx="2.5" style="animation-duration:1301ms;animation-delay:-1953ms"/><rect class="bar" x="611" y="45" width="5" height="42" rx="2.5" style="animation-duration:1450ms;animation-delay:-2170ms"/><rect class="bar" x="619" y="28.5" width="5" height="75" rx="2.5" style="animation-duration:1599ms;animation-delay:-2387ms"/><rect class="bar" x="627" y="46.5" width="5" height="39" rx="2.5" style="animation-duration:1748ms;animation-delay:-2604ms"/><rect class="bar" x="635" y="30.5" width="5" height="71" rx="2.5" style="animation-duration:1897ms;animation-delay:-2821ms"/><rect class="bar" x="643" y="35" width="5" height="62" rx="2.5" style="animation-duration:1066ms;animation-delay:-3038ms"/><rect class="bar" x="651" y="41" width="5" height="50" rx="2.5" style="animation-duration:1215ms;animation-delay:-3255ms"/><rect class="bar" x="659" y="30.5" width="5" height="71" rx="2.5" style="animation-duration:1364ms;animation-delay:-3472ms"/><rect class="bar" x="667" y="51.5" width="5" height="29" rx="2.5" style="animation-duration:1513ms;animation-delay:-3689ms"/><rect class="bar" x="675" y="34.5" width="5" height="63" rx="2.5" style="animation-duration:1662ms;animation-delay:-3906ms"/><rect class="bar" x="683" y="43.5" width="5" height="45" rx="2.5" style="animation-duration:1811ms;animation-delay:-4123ms"/><rect class="bar" x="691" y="45" width="5" height="42" rx="2.5" style="animation-duration:980ms;animation-delay:-4340ms"/><rect class="bar" x="699" y="43" width="5" height="46" rx="2.5" style="animation-duration:1129ms;animation-delay:-4557ms"/><rect class="bar" x="707" y="56" width="5" height="20" rx="2.5" style="animation-duration:1278ms;animation-delay:-4774ms"/><rect class="bar" x="715" y="49.5" width="5" height="33" rx="2.5" style="animation-duration:1427ms;animation-delay:-4991ms"/><rect class="bar" x="723" y="56.5" width="5" height="19" rx="2.5" style="animation-duration:1576ms;animation-delay:-5208ms"/><rect class="bar" x="731" y="58" width="5" height="16" rx="2.5" style="animation-duration:1725ms;animation-delay:-5425ms"/><rect class="bar" x="739" y="61.5" width="5" height="9" rx="2.5" style="animation-duration:1874ms;animation-delay:-5642ms"/></g>
 </svg>
