@@ -1,16 +1,16 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Ushuaia",
-    "weather": "partly_cloudy",
-    "temp": 9.1
+    "station": "Tórshavn",
+    "weather": "clear",
+    "temp": 6.7
   },
   "recent": [
     "Sapporo",
     "Tel Aviv",
-    "Tórshavn",
     "Davos",
     "Jerusalem",
-    "Ushuaia"
+    "Ushuaia",
+    "Tórshavn"
   ]
 }
