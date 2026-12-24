@@ -1,16 +1,16 @@
 {
-  "lastWeather": "rain",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Davos",
-    "weather": "rain",
-    "temp": 2
+    "station": "Jerusalem",
+    "weather": "clear",
+    "temp": 17.9
   },
   "recent": [
-    "Jerusalem",
     "Ushuaia",
     "Tórshavn",
     "Sapporo",
     "Tel Aviv",
-    "Davos"
+    "Davos",
+    "Jerusalem"
   ]
 }
