@@ -1,16 +1,16 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "rain",
   "lastGood": {
-    "station": "Tel Aviv",
-    "weather": "partly_cloudy",
-    "temp": 15.5
+    "station": "Davos",
+    "weather": "rain",
+    "temp": 2
   },
   "recent": [
-    "Davos",
     "Jerusalem",
     "Ushuaia",
     "Tórshavn",
     "Sapporo",
-    "Tel Aviv"
+    "Tel Aviv",
+    "Davos"
   ]
 }
