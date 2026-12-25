@@ -1,16 +1,16 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "snow",
   "lastGood": {
-    "station": "Tórshavn",
-    "weather": "clear",
-    "temp": 6
+    "station": "Sapporo",
+    "weather": "snow",
+    "temp": -2.9
   },
   "recent": [
-    "Sapporo",
     "Tel Aviv",
     "Davos",
     "Jerusalem",
     "Ushuaia",
-    "Tórshavn"
+    "Tórshavn",
+    "Sapporo"
   ]
 }
