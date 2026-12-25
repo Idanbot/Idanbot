@@ -1,16 +1,16 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Jerusalem",
-    "weather": "clear",
-    "temp": 17.9
+    "station": "Ushuaia",
+    "weather": "partly_cloudy",
+    "temp": 4.2
   },
   "recent": [
-    "Ushuaia",
     "Tórshavn",
     "Sapporo",
     "Tel Aviv",
     "Davos",
-    "Jerusalem"
+    "Jerusalem",
+    "Ushuaia"
   ]
 }
