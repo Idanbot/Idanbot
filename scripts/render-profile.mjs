@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import palettes from "../config/palettes.json" with { type: "json" };
 import tracks from "../config/tracks.json" with { type: "json" };
+import { phases, resolvePhase } from "./lib/daylight.mjs";
 import { nextWeatherState, resolveWeather } from "./lib/weather.mjs";
 import { loadScene, renderHeader } from "./lib/render-header.mjs";
 import { renderMusicPlayer } from "./lib/render-music-player.mjs";
@@ -38,19 +39,23 @@ async function loadState(file, warn) {
 
 export async function renderProfile({
   outputDir = resolve(root, "generated/designs"),
-  date = new Date(),
+  now = new Date(),
+  date = now,
+  phase: phaseOverride,
   weather = "auto",
   stateFile = weather === "auto" ? resolve(outputDir, ".weather.json") : null,
   warn = console.warn,
   ...weatherOptions
 } = {}) {
   const previous = await loadState(stateFile, warn);
-  const { reading, ...conditions } = await resolveWeather({ ...weatherOptions, previous, weather, warn });
+  const { reading, daily, timeZone, ...conditions } = await resolveWeather({ ...weatherOptions, previous, weather, warn });
+  const phase = resolvePhase({ override: phaseOverride, now, scene: conditions.scene, daily, timeZone });
+  const lighting = phases[phase];
   const track = tracks[rotationIndex(date, tracks.length)];
+  const image = await loadScene(conditions.scene ?? conditions.world, lighting.mode, undefined, warn);
   await mkdir(outputDir, { recursive: true });
   for (const theme of ["dark", "light"]) {
-    const state = { ...conditions, theme, palette: palettes[conditions.weather][theme] };
-    const image = await loadScene(state.scene ?? state.world, theme, undefined, warn);
+    const state = { ...conditions, phase, lighting, theme, palette: palettes[conditions.weather][theme] };
     const files = {
       "profile-header": renderHeader(state, image),
       "daily-rotation": renderMusicPlayer(state, track),
@@ -67,7 +72,7 @@ export async function renderProfile({
     await writeFile(`${stateFile}.tmp`, JSON.stringify(state, null, 2) + "\n");
     await rename(`${stateFile}.tmp`, stateFile);
   }
-  return { ...conditions, track };
+  return { ...conditions, phase, track };
 }
 
 async function main() {
@@ -76,17 +81,18 @@ async function main() {
       "output-dir": { type: "string" },
       "state-file": { type: "string" },
       date: { type: "string" },
+      phase: { type: "string" },
       weather: { type: "string", default: "auto" },
       station: { type: "string" },
       temp: { type: "string" },
     },
   });
   const date = parseDate(values.date);
-  const { station, weather, world, temp, track } = await renderProfile({
+  const { station, weather, world, temp, track, phase } = await renderProfile({
     outputDir: values["output-dir"], stateFile: values["state-file"], date,
-    weather: values.weather, station: values.station, temp: values.temp,
+    weather: values.weather, station: values.station, temp: values.temp, phase: values.phase,
   });
-  const label = [station, world, weather, temp == null ? null : `${temp}°C`].filter(Boolean).join(" / ");
+  const label = [station, phase, world, weather, temp == null ? null : `${temp}°C`].filter(Boolean).join(" / ");
   console.log(`${date.toISOString().slice(0, 10)}: ${label} | ${track.track} - ${track.artist}`);
 }
 

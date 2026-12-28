@@ -11,6 +11,7 @@ import stations from "../config/stations.json" with { type: "json" };
 import tracks from "../config/tracks.json" with { type: "json" };
 import { parseDate, renderProfile, rotationIndex } from "../scripts/render-profile.mjs";
 import { loadScene } from "../scripts/lib/render-header.mjs";
+import { phases, resolvePhase } from "../scripts/lib/daylight.mjs";
 import { fitTitle, renderMusicPlayer } from "../scripts/lib/render-music-player.mjs";
 import { escapeXml } from "../scripts/lib/svg.mjs";
 import { resolveWeather, weatherFromCode, worlds } from "../scripts/lib/weather.mjs";
@@ -66,6 +67,70 @@ test("WMO ranges select the correct weather and world", () => {
   for (const code of [null, "1", 4, 50, 68, 77.5, 97]) assert.equal(weatherFromCode(code), null);
 });
 
+test("fallback uses the station clock at every boundary, including midnight and DST", () => {
+  const starts = ["night", "dawn", "sunrise", "daylight", "dusk", "twilight", "evening", "night"];
+  for (const [date, offset] of [["2026-01-10", "-05:00"], ["2026-07-10", "-04:00"]]) {
+    for (const [i, hour] of ["00", "04", "06", "08", "16", "18", "20", "22"].entries()) {
+      const now = new Date(`${date}T${hour}:00:00${offset}`);
+      const at = now => resolvePhase({ now, scene: "new-york", daily: { sunrise: [null], sunset: [null] } });
+      assert.equal(at(now), starts[i]);
+      assert.equal(at(new Date(+now - 1)), starts.at(i - 1));
+    }
+  }
+  for (const { scene } of stations) assert.ok(resolvePhase({ scene, now: new Date() }));
+  assert.throws(() => resolvePhase({ override: "invalid" }), /--phase/);
+});
+
+const epoch = iso => Date.parse(iso) / 1000;
+
+test("solar windows use absolute instants, including evening after local midnight", () => {
+  const daily = {
+    sunrise: [epoch("2026-06-20T03:40Z"), epoch("2026-06-21T03:41Z")],
+    sunset: [epoch("2026-06-20T22:25Z"), epoch("2026-06-21T22:26Z")],
+  };
+  const phase = time => resolvePhase({ daily, scene: "torshavn", now: new Date("2026-06-21T" + time + "Z") });
+  for (const [time, expected] of Object.entries({
+    "00:24": "twilight", "00:25": "evening", "01:41": "dawn", "03:41": "sunrise",
+    "05:41": "daylight", "20:26": "dusk", "22:26": "twilight",
+  })) assert.equal(phase(time), expected, time);
+  const now = new Date("2026-12-21T03:42Z");
+  assert.equal(resolvePhase({ daily, scene: "torshavn", now }), "night");
+});
+
+test("the chosen station supplies its own sun times, independent of the track date", async (t) => {
+  const options = {
+    outputDir: await tempDir(t), env: {}, date: parseDate("1970-01-01"),
+    now: new Date("2026-12-21T11:45Z"),
+    fetchImpl: async () => Response.json([
+      { location_id: 9, current: { weather_code: 61 }, daily: {
+        sunrise: [epoch("2026-12-21T12:15Z")], sunset: [epoch("2026-12-21T21:33Z")],
+      } },
+      { location_id: 7, current: { weather_code: 0 }, daily: {
+        sunrise: [epoch("2026-12-20T22:00Z")], sunset: [epoch("2026-12-21T07:45Z")],
+      } },
+    ]),
+  };
+  const first = await renderProfile(options);
+  assert.equal(first.station, "New York");
+  assert.equal(first.phase, "dawn");
+  const next = await renderProfile(options);
+  assert.equal(next.station, "Kyoto");
+  assert.equal(next.phase, "night");
+  assert.equal(first.track, next.track);
+  const cached = await renderProfile({ ...options, fetchImpl: async () => readings(null), warn() {} });
+  assert.equal(cached.phase, "evening");
+});
+
+test("a pinned city retains its scenery and local fallback without a first reading", async (t) => {
+  const result = await renderProfile({
+    outputDir: await tempDir(t), now: new Date("2026-12-21T02:11Z"),
+    env: { WEATHER_LAT: "32.7940", WEATHER_LON: "34.9896" },
+    fetchImpl: async () => new Response(null, { status: 503 }), warn() {},
+  });
+  assert.equal(result.station, "Haifa");
+  assert.equal(result.phase, "dawn");
+});
+
 test("one Open-Meteo reading drives the complete render", async (t) => {
   const calls = [];
   const result = await renderProfile({
@@ -82,7 +147,7 @@ test("one Open-Meteo reading drives the complete render", async (t) => {
   assert.deepEqual(Object.fromEntries(url.searchParams), {
     latitude: "0", longitude: "-65.5", timezone: "auto",
     current: "weather_code,temperature_2m",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min",
+    daily: "sunrise,sunset", timeformat: "unixtime", past_days: "1", forecast_days: "2",
   });
   assert.ok(options.signal instanceof AbortSignal);
   assert.equal(result.weather, "thunderstorm");
@@ -93,23 +158,23 @@ function readings(...codes) {
   return Response.json(codes.map((weather_code, i) => ({ current: { weather_code, temperature_2m: i + 10 } })));
 }
 
-test("one request rotates through all six stations and wraps without changing the daily track", async (t) => {
+test("one request per run rotates through all ten stations and wraps within one track day", async (t) => {
   const outputDir = await tempDir(t);
   let calls = 0;
   const fetchImpl = async (url) => {
     calls++;
-    assert.equal(url.searchParams.get("latitude"), "43.0618,32.0853,46.8027,-54.8019,31.7683,62.0079");
-    assert.equal(url.searchParams.get("longitude"), "141.3545,34.7818,9.836,-68.303,35.2137,-6.79");
-    return readings(71, 0, 45, 61, 2, 95);
+    assert.equal(url.searchParams.get("latitude"), "43.0618,32.0853,46.8027,-54.8019,31.7683,62.0079,32.794,35.0116,25.2048,40.7128");
+    assert.equal(url.searchParams.get("longitude"), "141.3545,34.7818,9.836,-68.303,35.2137,-6.79,34.9896,135.7681,55.2708,-74.006");
+    return readings(71, 0, 45, 61, 2, 95, 0, 61, 0, 45);
   };
   const env = { WEATHER_LAT: "", WEATHER_LON: "" };
-  const expected = ["Sapporo", "Tel Aviv", "Davos", "Ushuaia", "Jerusalem", "Tórshavn", "Sapporo"];
+  const expected = ["Sapporo", "Tel Aviv", "Davos", "Ushuaia", "Jerusalem", "Tórshavn", "Haifa", "Kyoto", "Dubai", "New York", "Sapporo"];
   for (const [i, station] of expected.entries()) {
-    const date = new Date(i * 6 * 3600_000);
+    const date = new Date(i * 2 * 3600_000);
     const result = await renderProfile({ outputDir, date, env, fetchImpl });
     assert.equal(result.station, station);
-    assert.equal(result.temp, 10 + i % 6);
-    assert.equal(result.track, i < 4 ? tracks[0] : tracks[1]);
+    assert.equal(result.temp, 10 + i % stations.length);
+    assert.equal(result.track, tracks[0]);
     assert.equal(calls, i + 1);
   }
 });
@@ -132,20 +197,25 @@ test("each station keeps its own view, even when the weather suggests another wo
   const outputDir = await tempDir(t);
   for (const { name, scene, world } of stations) {
     const weather = world === "alpine" ? "clear" : "snow";
-    const result = await renderProfile({ outputDir, station: scene, weather });
-    assert.equal(result.world, world);
-    assert.equal(result.station, name);
-    for (const theme of themes) {
-      const file = `${scene}-${theme}.webp`;
+    const sources = new Set();
+    for (const [phase, { mode }] of Object.entries(phases)) {
+      const result = await renderProfile({ outputDir, station: scene, weather, phase });
+      assert.equal(result.world, world);
+      assert.equal(result.station, name);
+      const file = `${scene}-${mode}.webp`;
       const bytes = await readFile(join(scenes, file));
       assert.ok(bytes.length < 400_000, file);
-      const header = await readFile(join(outputDir, `profile-header-${theme}.svg`), "utf8");
-      const footer = await readFile(join(outputDir, `profile-footer-${theme}.svg`), "utf8");
-      assert.ok(header.includes(bytes.toString("base64")), file);
-      assert.ok(header.includes(`${name.toUpperCase()} · ${weather.toUpperCase()}`), file);
-      assert.ok(footer.includes(name.toUpperCase()), file);
-      assert.ok(footer.includes(palettes[weather][theme].border), file);
+      for (const theme of themes) {
+        const header = await readFile(join(outputDir, `profile-header-${theme}.svg`), "utf8");
+        const footer = await readFile(join(outputDir, `profile-footer-${theme}.svg`), "utf8");
+        assert.ok(header.includes(bytes.toString("base64")), file);
+        if (theme === "dark") sources.add(header);
+        assert.ok(header.includes(`${name.toUpperCase()} · ${weather.toUpperCase()}`), file);
+        assert.ok(footer.includes(`${name} · ${phase}`.toUpperCase()), file);
+        assert.ok(footer.includes(palettes[weather][theme].border), file);
+      }
     }
+    assert.equal(sources.size, 7);
   }
   await assert.rejects(resolveWeather({ station: "../invalid", weather: "clear" }), /--station/);
 });
@@ -245,7 +315,7 @@ const panels = {
   "profile-footer": "820 110",
 };
 const effects = {
-  clear: { dark: 'fill="#fffde3"', light: 'class="glint"' },
+  clear: 'fill="#fffde3"',
   partly_cloudy: 'class="drift"',
   fog: 'fill="url(#mist)"',
   rain: "animation:shower",
@@ -257,7 +327,7 @@ for (const [weather, world] of Object.entries(worlds)) {
   test(`${weather}: both themes share the track, conditions, palette and ${world} scenery`, async (t) => {
     const dir = await tempDir(t);
     const date = parseDate("1970-01-01");
-    const result = await renderProfile({ date, weather, temp: "18.7", outputDir: dir });
+    const result = await renderProfile({ date, weather, phase: "night", temp: "18.7", outputDir: dir });
     assert.equal(result.world, world);
     assert.deepEqual(result.track, tracks[0]);
     for (const theme of themes) {
@@ -279,13 +349,12 @@ for (const [weather, world] of Object.entries(worlds)) {
           assert.ok(!svg.includes(palette.name.toUpperCase()) && !svg.includes(label));
           assert.equal(svg.match(/class="bar"/g).length, 27);
         } else {
-          const effect = weather === "clear" ? effects.clear[theme] : effects[weather];
-          assert.ok(svg.includes(effect) && svg.includes(world.toUpperCase()), file);
+          assert.ok(svg.includes(effects[weather]) && svg.includes(world.toUpperCase()), file);
           assert.equal(svg.includes('class="flash"'), weather === "thunderstorm");
         }
         if (panel === "profile-header") {
           assert.ok(svg.includes('mask="url(#glass)"') && svg.includes('id="router"'));
-          assert.ok(svg.includes(`href="${await loadScene(world, theme, scenes)}"`));
+          assert.ok(svg.includes(`href="${await loadScene(world, "dark", scenes)}"`));
           assert.ok(svg.includes(label) && svg.includes('id="room-light"'));
           for (const sensor of ["logs", "history", "sample"]) assert.ok(svg.includes(`class="${sensor}"`));
           assert.equal(svg.includes('class="drop"'), ["rain", "thunderstorm"].includes(weather));
@@ -306,10 +375,10 @@ test("the CLI writes only the six README assets and re-renders identical inputs 
   // A single picture per panel prevents GitHub from showing both themes at once.
   assert.equal(readme.match(/<img [^>]*width="820"/g).length, Object.keys(panels).length);
   const run = () => promisify(execFile)(process.execPath, [
-    cli, `--output-dir=${dir}`, "--weather=rain", "--date=1970-01-02", "--temp=0",
+    cli, `--output-dir=${dir}`, "--weather=rain", "--phase=dusk", "--date=1970-01-02", "--temp=0",
   ]);
   const { stdout } = await run();
-  assert.ok(stdout.includes("city / rain / 0°C") && stdout.includes(tracks[1].track));
+  assert.ok(stdout.includes("dusk / city / rain / 0°C") && stdout.includes(tracks[1].track));
   assert.deepEqual((await readdir(dir)).sort(), names.sort());
   const first = await Promise.all(names.map(name => readFile(join(dir, name))));
   await run();

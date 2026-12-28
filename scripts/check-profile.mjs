@@ -6,18 +6,22 @@ import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import stations from "../config/stations.json" with { type: "json" };
 import { worlds } from "./lib/weather.mjs";
+import { phases } from "./lib/daylight.mjs";
 import { renderProfile } from "./render-profile.mjs";
 
 const dir = await mkdtemp(join(tmpdir(), "profile-visual-"));
 try {
   const cases = {};
   const effects = Object.keys(worlds);
-  for (let i = 0; i < Math.max(stations.length, effects.length); i++) {
+  const times = Object.keys(phases);
+  const samples = Math.max(stations.length, effects.length, times.length);
+  for (let i = 0; i < samples; i++) {
+    const phase = times[i % times.length];
     const weather = effects[i % effects.length];
     const station = stations[i % stations.length].scene;
-    await renderProfile({ outputDir: dir, weather, station, temp: -12, date: new Date("1970-01-04") });
+    await renderProfile({ outputDir: dir, weather, station, phase, temp: -12, date: new Date("1970-01-04") });
     for (const name of await readdir(dir)) {
-      cases[`${station}/${weather}/${name}`] = await readFile(join(dir, name), "utf8");
+      cases[`${station}/${phase}/${weather}/${name}`] = await readFile(join(dir, name), "utf8");
     }
   }
   const page = await readFile(new URL("../test/visual.html", import.meta.url), "utf8");
@@ -32,7 +36,7 @@ try {
     timeout: 60_000, maxBuffer: 16 * 1024 * 1024,
   });
   const result = stdout.match(/<body>([^<]*)<\/body>/)?.[1];
-  const count = Math.max(stations.length, effects.length) * 6;
+  const count = samples * 6;
   if (result !== `PASS ${count}`) throw new Error(result || "Visual checks did not finish");
   console.log(`All ${count} SVGs passed browser rendering, text bounds and window mask checks.`);
 } finally {

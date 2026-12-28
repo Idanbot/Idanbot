@@ -38,8 +38,8 @@ function bars(p, { width, height }, random) {
   });
 }
 
-export function monitors({ palette, theme }) {
-  const dark = theme === "dark";
+export function monitors({ palette, lighting }) {
+  const dark = lighting.mode === "dark";
   const panels = masks.monitors;
   const random = randomSequence(521);
   function panel({ x, y, width, height, skew = 0 }, contents) {
@@ -57,11 +57,12 @@ export function monitors({ palette, theme }) {
   </g>`;
 }
 
-export function ambientLight({ weather, theme, palette: p }) {
+export function ambientLight({ weather, lighting, palette: p }) {
   const { desk } = masks;
-  const sunny = weather === "clear" && theme === "light";
+  const sunny = weather === "clear" && lighting.mode === "light";
   const shade = {
-    clear: sunny ? "#ffc35c" : p.accentAlt, partly_cloudy: p.glow, fog: "#bdd6ce",
+    clear: lighting.lightX ? lighting.sky[1] : sunny ? "#ffc35c" : p.accentAlt,
+    partly_cloudy: p.glow, fog: "#bdd6ce",
     snow: "#91dcff", rain: p.ledPrimary, thunderstorm: "#98b9fc",
   }[weather];
   const polygon = points => `<polygon points="${points.join(" ")}"/>`;

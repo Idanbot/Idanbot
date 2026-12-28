@@ -2,10 +2,10 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-dark.svg?motion=animated#gh-dark-mode-only"/>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=animated#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=animated" width="820" alt="Idan's workstation with a view that changes with the weather"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=animated" width="820" alt="Idan's workstation with a view that changes with the weather and time of day"/>
   </picture>
   <br>
-  <sub><a href="./assets/scenes/README.md#weather-and-publishing">Six rotating weather stations</a> &middot; Updated every 6 hours</sub>
+  <sub><a href="./assets/scenes/README.md#weather-and-publishing">Ten rotating weather stations</a> &middot; Updated every 2 hours</sub>
 </p>
 
 <h1 align="center"><code>&gt;_ idanbot</code></h1>

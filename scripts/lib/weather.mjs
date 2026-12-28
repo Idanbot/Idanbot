@@ -66,7 +66,7 @@ function selectReading(locations, data, previous) {
     const weather = weatherFromCode(current?.weather_code);
     if (!station || !weather) continue;
     const temp = Number.isFinite(current.temperature_2m) ? current.temperature_2m : null;
-    readings.push({ station, weather, temp });
+    readings.push({ station, weather, temp, daily: record.daily, timeZone: record.timezone });
   }
   if (!readings.length) throw new Error("missing or unknown WMO codes");
   // Unused stations sort first. Skipping a duplicate effect never costs a station its turn.
@@ -87,7 +87,10 @@ async function fetchReading(locations, previous, fetchImpl) {
     latitude: locations.map(s => s.latitude).join(","),
     longitude: locations.map(s => s.longitude).join(","),
     current: "weather_code,temperature_2m",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min",
+    daily: "sunrise,sunset",
+    timeformat: "unixtime",
+    past_days: 1,
+    forecast_days: 2,
     timezone: "auto",
   });
   const response = await fetchImpl(url, { signal: AbortSignal.timeout(8000) });
@@ -114,10 +117,10 @@ export async function resolveWeather({
 
   const locations = stationList(env, selected);
   try {
-    const reading = await fetchReading(locations, previous, fetchImpl);
+    const { daily, timeZone, ...reading } = await fetchReading(locations, previous, fetchImpl);
     return {
       weather: reading.weather, ...scenery(reading.station, reading.weather),
-      temp: override ?? reading.temp, reading,
+      temp: override ?? reading.temp, reading, daily, timeZone,
     };
   } catch (error) {
     const last = previous.lastGood;
@@ -129,6 +132,7 @@ export async function resolveWeather({
       };
     }
     warn(`Open-Meteo unavailable (${error.message}); using clear weather.`);
-    return { weather: "clear", ...scenery(selected?.name, "clear"), temp: override };
+    const pinned = locations.length === 1 ? locations[0].name : undefined;
+    return { weather: "clear", ...scenery(pinned, "clear"), temp: override };
   }
 }

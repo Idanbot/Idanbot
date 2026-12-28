@@ -5,6 +5,7 @@ import masks from "../../config/scene-masks.json" with { type: "json" };
 import stations from "../../config/stations.json" with { type: "json" };
 import { conditions, escapeXml, repeat, svg } from "./svg.mjs";
 import { glassCss, glassDetails } from "./glass.mjs";
+import { skyLight, workstationImage } from "./daylight.mjs";
 import { ambientLight, monitors, workspaceCss } from "./workspace.mjs";
 import { weatherCss, weatherLayer } from "./weather-layer.mjs";
 
@@ -56,7 +57,7 @@ const css = `${weatherCss}
   .steam { opacity:0; animation:steam 4.5s steps(38) infinite }
   .monitor { animation:activity 2.8s steps(1) infinite }`;
 
-function overcast({ weather, theme, scene }) {
+function overcast({ weather, lighting, scene }) {
   if (!scene || weather === "clear") return "";
   const sky = {
     partly_cloudy: ["#cbd9e7", .18],
@@ -66,7 +67,7 @@ function overcast({ weather, theme, scene }) {
     snow: ["#cadce9", .67],
   };
   const [tint, strength] = sky[weather];
-  const dark = theme === "dark";
+  const dark = lighting.mode === "dark";
   return `<defs><linearGradient id="overcast" x2="0" y2="1">
     <stop stop-color="${dark ? "#182839" : tint}" stop-opacity="${strength}"/>
     <stop offset="1" stop-color="${tint}" stop-opacity="${strength * (dark ? .1 : .42)}"/>
@@ -83,6 +84,7 @@ function windowWeather(state) {
     ${Object.values(occluders).map((points) => `<polygon points="${points.join(" ")}" fill="black"/>`).join("")}
   </mask></defs>
   <g id="window-weather" mask="url(#glass)">
+    ${skyLight(state.lighting)}
     ${overcast(state)}
     <g transform="translate(${x} ${y})">${weatherLayer(state, right.x + right.width - x, height)}</g>
     ${glassDetails(state.weather, windowPanes)}
@@ -118,7 +120,7 @@ export function renderHeader(state, image) {
     width: 1640, height: 700, scale: 2, title: `Idan's workstation: ${label}`, css,
     body: `<defs><clipPath id="frame"><rect width="1640" height="700" rx="14"/></clipPath></defs>
     <g clip-path="url(#frame)">
-      <image width="1640" height="700" preserveAspectRatio="xMidYMid slice" href="${image}"/>
+      ${workstationImage(image, state.lighting)}
       ${ambientLight(state)}
       ${windowWeather(state)}
       ${monitors(state)}

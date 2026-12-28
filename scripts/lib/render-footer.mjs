@@ -9,13 +9,14 @@ const css = `${weatherCss}
 
 function city(p, random, scene) {
   if (scene === "jerusalem") return oldCity(p, random);
+  if (scene === "kyoto") return kyoto(p, random);
   const skyline = repeat(42, (i) => {
     const x = i * 20;
-    const y = 19 + random(42);
+    const y = Math.max(19 + random(42), i >= 26 && i <= 30 ? 43 : 0);
     return `<path fill="${p.border}" opacity=".55" d="M${x} 84V${y}h${17 + random(15)}V84Z"/>`;
   });
   const towers = repeat(27, (i) => {
-    const behindTower = scene === "sapporo" && i >= 17 && i <= 19;
+    const behindTower = scene && i >= 17 && i <= 19;
     const y = behindTower ? 65 : ([4, 18, 22].includes(i) ? 15 : 29 + random(35));
     const rows = Math.floor((80 - y) / 7);
     const windows = repeat(rows * 4, (j) => {
@@ -30,13 +31,40 @@ function city(p, random, scene) {
       ${windows}
     </g>`;
   });
-  const tower = `<g transform="translate(572 0)" fill="${p.accentAlt}">
+  const landmarks = {
+    dubai: `<path fill="${p.bg}" stroke="${p.accent}" d="M-14 84V63h4V50h4V33h3V19h3V4h1v21h3v14h3v17h5v12h3v16"/>
+      <path d="M0 32v48m-5-25v22m11-13v16" stroke="${p.ledPrimary}" stroke-width="2"/>`,
+    "new-york": `<path fill="${p.bg}" stroke="${p.accent}" d="M-18 84V54h4V35h4v-8h5v-8h4V4h2v15h4v8h5v8h4v19h4v30"/>
+      <path stroke="${p.ledSecondary}" stroke-width="3" d="M-8 31H8M-12 37h24M0 17v10"/>
+      ${repeat(5, i => `<path stroke="${p.ledPrimary}" stroke-dasharray="3 2" d="M${i * 5 - 10} 42v39"/>`)}`,
+    sapporo: `
     <path d="M-1 6h2v25h-2Zm-5 26h4v18l-14 22h-6l16-25Zm8 0h4v15l16 25h-6L2 50Z"/>
     <path d="M-11 25h22v9h-22Zm-3 24h26v6h-26Z"/>
-    <path d="M-9 29h18M-12 52h24M-6 36l11 10M5 36l-11 10" stroke="${p.ledPrimary}" stroke-width="2"/>
+    <path d="M-9 29h18M-12 52h24M-6 36l11 10M5 36l-11 10" stroke="${p.ledPrimary}" stroke-width="2"/>`,
+  };
+  if (!landmarks[scene]) return skyline + towers;
+  return skyline + towers + `<g transform="translate(572 0)" fill="${p.accentAlt}">
+    ${landmarks[scene]}
     <rect class="pulse" x="-2" y="4" width="4" height="4" fill="${p.ledSecondary}"/>
   </g>`;
-  return skyline + towers + (scene === "sapporo" ? tower : "");
+}
+
+function kyoto(p, random) {
+  const houses = repeat(24, i => `<g transform="translate(${i * 35} ${54 + random(12)})">
+    <path fill="${p.surface}" d="M0 29V0h34v29Z"/>
+    <path fill="${p.bg}" d="M-4 3L6-7h21L38 3Z"/>
+    <path stroke="${p.ledSecondary}" stroke-width="7" stroke-dasharray="3 2" d="M5 10h23"/>
+  </g>`);
+  return `<path fill="${p.border}" d="M0 20L87 38 158 22 260 51 321 35 420 45 497 27 622 49 733 25 820 32V84H0Z"/>
+    ${houses}
+    <g transform="translate(627 0)">
+      <path stroke="${p.accentAlt}" stroke-width="3" d="M0 4v79"/>
+      ${repeat(5, i => `<g transform="translate(0 ${14 + i * 13})">
+        <path fill="${p.surfaceAlt}" d="M-14 6h28v11h-28Z"/>
+        <path stroke="${p.ledSecondary}" stroke-width="3" stroke-dasharray="4 2" d="M-11 11h22"/>
+        <path fill="${p.bg}" stroke="${p.accent}" d="M0 -3L${18 + 3 * i} 5l6-2-5 5h-${38 + 6 * i}l-5-5 6 2Z"/>
+      </g>`)}
+    </g>`;
 }
 
 function oldCity(p, random) {
@@ -60,6 +88,14 @@ function oldCity(p, random) {
 }
 
 function coastalLandmark(p, scene, random) {
+  if (scene === "haifa") {
+    return `<g transform="translate(684 0)">
+      <path fill="${p.surface}" d="M-28 58V32h56v26Z"/>
+      <path fill="${p.ledSecondary}" d="M-24 32v-6h4v-7h5v-5h9v-3h5V5h2v6h5v3h9v5h5v7h4v6Z"/>
+      <path stroke="${p.accent}" stroke-width="15" stroke-dasharray="4 4" d="M-22 44h44"/>
+      ${repeat(4, i => `<path stroke="${p.ledSecondary}" stroke-width="3" d="M-${30 + i * 12} ${55 + i * 7}h${60 + i * 24}"/>`)}
+    </g>`;
+  }
   if (scene === "tel-aviv") {
     const hotels = repeat(11, i => {
       const y = 12 + random(31);
@@ -154,13 +190,14 @@ export function renderFooter(state) {
   const scene = world === "city" ? city(p, random, state.scene)
     : world === "alpine" ? alpine(p, dark, random, state.scene)
     : coastal(p, dark, random, state.scene);
-  const status = (state.station ?? world).toUpperCase();
+  const status = `${state.station ?? world} · ${state.phase}`.toUpperCase();
+  const [zenith, horizon] = state.lighting.sky;
   return svg({
     width: 820, height: 110, scale: 10,
     title: `${status} · ${p.name}`, css,
     body: `<defs>
       <linearGradient id="sky" x2="0" y2="1">
-        <stop stop-color="${p.bg}"/><stop offset=".72" stop-color="${p.glow}"/><stop offset="1" stop-color="${p.accentAlt}"/>
+        <stop stop-color="${zenith}"/><stop offset=".62" stop-color="${horizon}"/><stop offset="1" stop-color="${p.glow}"/>
       </linearGradient>
       <clipPath id="frame"><rect width="820" height="110" rx="7"/></clipPath>
     </defs>

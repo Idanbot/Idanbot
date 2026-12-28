@@ -68,12 +68,12 @@ function precipitation(width, height, random, snow, storm) {
   });
 }
 
-export function weatherLayer({ weather, theme, palette }, width, height) {
+export function weatherLayer({ weather, lighting, palette }, width, height) {
   const random = randomSequence(896);
   const glint = `<path class="glint" d="M${width * .67} 0h${width * .05}l${-height * .55} ${height}h${-width * .05}Z" fill="#ffffff" fill-opacity=".11"/>`;
   switch (weather) {
     case "clear":
-      return theme === "dark" ? stars(width, height, random) : clouds(height, random, true) + glint;
+      return lighting.mode === "dark" ? stars(width, height, random) : clouds(height, random, true) + glint;
     case "partly_cloudy":
       return clouds(height, random, false);
     case "fog":

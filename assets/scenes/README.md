@@ -6,8 +6,8 @@ uses only Node.js 22. The separate visual checks use Chrome.
 
 The [rotating stations](../../config/stations.json) each have a day and night
 pair named `<scene>-light.webp` and `<scene>-dark.webp`. The station determines
-the view and pixel horizon. The current reading selects the lighting, glass
-effects and colors. A rainy day in Tel Aviv still shows its beachfront.
+the view, pixel horizon and local time. Both GitHub themes show the same time
+of day. GitHub's theme controls the frame, labels, player and footer palette.
 
 | Station ID | Panorama | Horizon |
 | --- | --- | --- |
@@ -17,6 +17,10 @@ effects and colors. A rainy day in Tel Aviv still shows its beachfront.
 | `ushuaia` | Beagle Channel and lighthouse | Coastal |
 | `jerusalem` | Old City walls and the Dome of the Rock | City |
 | `torshavn` | Turf-roofed houses on the harbor | Coastal |
+| `haifa` | Bahá'í Gardens and Haifa Bay | Coastal |
+| `kyoto` | Yasaka Pagoda and Higashiyama rooftops | City |
+| `dubai` | Burj Khalifa and Dubai Fountain | City |
+| `new-york` | Midtown Manhattan across the East River | City |
 
 The original generic views remain as fallbacks for custom coordinates,
 missing assets, and manual weather previews without a station:
@@ -45,7 +49,7 @@ missing assets, and manual weather previews without a station:
   The renderer checks file signatures and size in `.webp`, `.png`, `.jpg` order.
   The inline base64 in the resulting SVG is about a third larger.
 - If a station image is missing or unusable, the renderer tries its generic
-  world, another world in the same theme, then the other theme, with a warning. The palette and weather
+  world, another world in the same lighting, then the opposite lighting, with a warning. The palette and weather
   stay unchanged. No usable images is a build error.
 
 ## Rendering locally
@@ -55,7 +59,8 @@ From the repository root, using Node.js 22:
 ```sh
 node --test
 node scripts/check-profile.mjs
-node scripts/render-profile.mjs --station=tel-aviv --weather=rain --temp=19 --date=2026-12-24
+node scripts/render-profile.mjs --station=kyoto --weather=rain --phase=twilight --temp=19
+node scripts/render-profile.mjs --station=haifa --weather=auto
 node scripts/render-profile.mjs --weather=auto --output-dir=generated/designs
 ```
 
@@ -64,6 +69,8 @@ output directory is ignored by Git. Append `#still` to an SVG URL to freeze
 its motion. The artwork also honors reduced-motion preferences.
 
 - `--station`: optional station ID from the table above. Omit for normal rotation.
+- `--phase`: `auto` (default) or any phase from the table below. The workflow
+  also accepts a manual `phase_override`.
 - `--weather`: `auto` (default), `clear`, `partly_cloudy`, `fog`, `rain`,
   `thunderstorm`, or `snow`. Explicit weather runs offline.
 - `--temp`: optional Celsius override. A missing temperature is omitted.
@@ -73,7 +80,7 @@ its motion. The artwork also honors reduced-motion preferences.
   `.weather.json` in the output directory. Manual previews leave this history
   untouched unless you explicitly pass a state file.
 
-The offline browser check pairs each station with a different effect and renders
+The offline browser check samples all stations, phases and effects across
 both themes and all three panels. It checks that the images decode, text fits and the window mask
 keeps weather off both monitors and the rack. Set `CHROME_BIN` if your
 Chrome or Chromium executable is not named `google-chrome`.
@@ -85,13 +92,34 @@ Weather data by [Open-Meteo](https://open-meteo.com/), licensed under
 rounds temperatures and groups weather codes into six animated effects.
 
 The [Daily profile workflow](../../.github/workflows/daily-profile.yml) runs
-at 04:17, 10:17, 16:17 and 22:17 UTC or on manual dispatch. The track still
-changes once per UTC day. The header shows the weather station, not the
-profile owner's location.
+at minute 11 of every even UTC hour (`11 */2 * * *`) or on manual dispatch.
+The track changes once per UTC day. The header shows the weather station,
+not the profile owner's location.
+
+The renderer compares the actual run time with the selected station's sunrise
+and sunset. These are estimates for the art, not astronomical twilight times.
+If solar data is missing, stale or invalid, the clock uses that station's
+IANA time zone, including daylight saving. This also works for offline previews
+and cached readings. Without a known location or API time zone, it uses UTC.
+
+| Phase | Solar window | Local fallback |
+| --- | --- | --- |
+| `night` | Rest of the night | 22:00 to 04:00 |
+| `dawn` | Two hours before sunrise | 04:00 to 06:00 |
+| `sunrise` | First two hours after sunrise | 06:00 to 08:00 |
+| `daylight` | Between sunrise and dusk phases | 08:00 to 16:00 |
+| `dusk` | Two hours before sunset | 16:00 to 18:00 |
+| `twilight` | First two hours after sunset | 18:00 to 20:00 |
+| `evening` | Two to four hours after sunset | 20:00 to 22:00 |
+
+Adjacent days cover transitions across midnight. Dawn takes precedence on
+short summer nights. The [lighting presets](../../scripts/lib/daylight.mjs)
+use SVG color curves, directional light behind the glass and matching desk
+reflections to create five intermediate views from each day/night pair.
 
 One [forecast request](https://open-meteo.com/en/docs) retrieves current
-conditions for the [station list](../../config/stations.json): Sapporo, Tel
-Aviv, Davos, Ushuaia, Jerusalem and Tórshavn. The renderer prefers a different
+conditions and solar times for all [ten stations](../../config/stations.json).
+The renderer prefers a different
 effect, not just a different WMO code. Among eligible stations it picks the
 least recently shown, so skipped stations keep their turn. If all match the previous
 effect, the station advances without inventing weather. Leave `WEATHER_LAT`
