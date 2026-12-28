@@ -1,9 +1,9 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "rain",
   "lastGood": {
-    "station": "Tel Aviv",
-    "weather": "clear",
-    "temp": 13.5
+    "station": "Haifa",
+    "weather": "rain",
+    "temp": 13.7
   },
   "recent": [
     "Davos",
@@ -11,6 +11,7 @@
     "Ushuaia",
     "Sapporo",
     "Tórshavn",
-    "Tel Aviv"
+    "Tel Aviv",
+    "Haifa"
   ]
 }
