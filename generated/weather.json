@@ -1,9 +1,9 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "New York",
-    "weather": "partly_cloudy",
-    "temp": 3.8
+    "station": "Dubai",
+    "weather": "clear",
+    "temp": 20.4
   },
   "recent": [
     "Davos",
@@ -14,6 +14,7 @@
     "Tel Aviv",
     "Haifa",
     "Kyoto",
-    "New York"
+    "New York",
+    "Dubai"
   ]
 }
