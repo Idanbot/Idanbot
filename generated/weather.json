@@ -1,9 +1,9 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Kyoto",
-    "weather": "clear",
-    "temp": 2.6
+    "station": "New York",
+    "weather": "partly_cloudy",
+    "temp": 3.8
   },
   "recent": [
     "Davos",
@@ -13,6 +13,7 @@
     "Tórshavn",
     "Tel Aviv",
     "Haifa",
-    "Kyoto"
+    "Kyoto",
+    "New York"
   ]
 }
