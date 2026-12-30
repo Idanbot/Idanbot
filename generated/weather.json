@@ -1,27 +1,28 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Tórshavn",
-    "weather": "partly_cloudy",
-    "temp": 4.2
+    "station": "Dubai",
+    "weather": "clear",
+    "temp": 21
   },
   "recent": [
     "Haifa",
     "Kyoto",
-    "Dubai",
     "Jerusalem",
     "Ushuaia",
     "Davos",
     "Tel Aviv",
     "Sapporo",
     "New York",
-    "Tórshavn"
+    "Tórshavn",
+    "Dubai"
   ],
   "rotation": {
-    "slot": "2026-12-30T18:11:00.000Z",
+    "slot": "2026-12-30T20:11:00.000Z",
     "played": [
-      1226033759
+      1226033759,
+      663097965
     ]
   },
-  "lastSuccessSlot": "2026-12-30T18:11:00.000Z"
+  "lastSuccessSlot": "2026-12-30T20:11:00.000Z"
 }
