@@ -1,12 +1,11 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Tel Aviv",
-    "weather": "clear",
-    "temp": 16
+    "station": "Sapporo",
+    "weather": "partly_cloudy",
+    "temp": -14.8
   },
   "recent": [
-    "Sapporo",
     "Tórshavn",
     "Haifa",
     "Kyoto",
@@ -15,7 +14,8 @@
     "Jerusalem",
     "Ushuaia",
     "Davos",
-    "Tel Aviv"
+    "Tel Aviv",
+    "Sapporo"
   ],
-  "lastSuccessSlot": "2026-12-30T14:11:00.000Z"
+  "lastSuccessSlot": "2026-12-30T18:11:00.000Z"
 }
