@@ -1,12 +1,11 @@
 {
-  "lastWeather": "rain",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Ushuaia",
-    "weather": "rain",
-    "temp": 5
+    "station": "Davos",
+    "weather": "partly_cloudy",
+    "temp": 3.4
   },
   "recent": [
-    "Davos",
     "Sapporo",
     "Tórshavn",
     "Tel Aviv",
@@ -15,6 +14,8 @@
     "New York",
     "Dubai",
     "Jerusalem",
-    "Ushuaia"
-  ]
+    "Ushuaia",
+    "Davos"
+  ],
+  "lastSuccessSlot": "2026-12-30T12:11:00.000Z"
 }
