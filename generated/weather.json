@@ -1,21 +1,27 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Sapporo",
-    "weather": "partly_cloudy",
-    "temp": -14.8
+    "station": "New York",
+    "weather": "clear",
+    "temp": 5.8
   },
   "recent": [
     "Tórshavn",
     "Haifa",
     "Kyoto",
-    "New York",
     "Dubai",
     "Jerusalem",
     "Ushuaia",
     "Davos",
     "Tel Aviv",
-    "Sapporo"
+    "Sapporo",
+    "New York"
   ],
+  "rotation": {
+    "slot": "2026-12-30T18:11:00.000Z",
+    "played": [
+      1226033759
+    ]
+  },
   "lastSuccessSlot": "2026-12-30T18:11:00.000Z"
 }
