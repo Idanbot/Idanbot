@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import stations from "../config/stations.json" with { type: "json" };
@@ -10,6 +10,7 @@ import { phases, seasons, stationTime } from "../scripts/lib/daylight.mjs";
 import { landscape } from "../scripts/lib/landscape.mjs";
 import { loadScene } from "../scripts/lib/render-header.mjs";
 import { listeningPage, recordArt } from "../scripts/lib/render-music-player.mjs";
+import { drawTrack } from "../scripts/lib/rotation.mjs";
 import { resolveWeather } from "../scripts/lib/weather.mjs";
 import { renderProfile, publicationSlot } from "../scripts/render-profile.mjs";
 
@@ -35,15 +36,76 @@ test("delayed retries rotate at most once per UTC slot, but manual runs still wo
   await run(0);
   for (const minute of [30, 70, 119]) assert.equal((await run(minute)).skipped, true);
   assert.equal(count, 1);
-  await run(120);
-  await run(125, false);
+  const next = await run(120);
+  const manual = await run(125, false);
+  assert.equal(manual.track, next.track);
   assert.equal(count, 3);
 });
 
-test("a failed slot remains open for recovery", async t => {
+test("a weather retry can recover without consuming a second song", async t => {
   const options = { ...offline, scheduled: true, outputDir: await tempDir(t) };
-  await renderProfile({ ...options, fetchImpl: down });
-  assert.equal((await renderProfile({ ...options, fetchImpl: current })).station, "Sapporo");
+  const fallback = await renderProfile({ ...options, fetchImpl: down });
+  const recovered = await renderProfile({ ...options, fetchImpl: current });
+  assert.equal(recovered.station, "Sapporo");
+  assert.equal(recovered.track, fallback.track);
+  const state = JSON.parse(await readFile(join(options.outputDir, ".weather.json")));
+  assert.deepEqual(state.rotation.played, [fallback.track.appleId]);
+});
+
+test("each shuffle bag plays every track once and never repeats across the refill", () => {
+  const ids = new Set(tracks.map(t => t.appleId));
+  let rotation;
+  let last;
+  for (let cycle = 0; cycle < 2; cycle++) {
+    for (let i = 0; i < tracks.length; i++) {
+      const slot = publicationSlot(new Date(+now + (cycle * tracks.length + i) * 7200_000));
+      rotation = drawTrack(tracks, rotation, slot);
+      assert.equal(rotation.played.length, i + 1);
+      assert.notEqual(rotation.played.at(-1), last);
+      last = rotation.played.at(-1);
+      assert.deepEqual(drawTrack(tracks, rotation, slot, assert.fail), rotation);
+    }
+    assert.deepEqual(new Set(rotation.played), ids);
+  }
+});
+
+test("a refill only excludes the last song from its first draw", () => {
+  const [a, b] = tracks;
+  const full = { slot: "before", played: [b.appleId, a.appleId] };
+  const next = drawTrack([a, b], full, "next", () => 0);
+  assert.deepEqual(next.played, [b.appleId]);
+  assert.deepEqual(drawTrack([a, b], next, "later").played, [b.appleId, a.appleId]);
+  assert.deepEqual(drawTrack([a], full, "next").played, [a.appleId]);
+  assert.throws(() => drawTrack([], full, "next"), /at least one track/);
+});
+
+test("shuffle history follows IDs when the catalog changes and tolerates invalid state", () => {
+  const [a, b, c] = tracks;
+  const previous = { slot: "before", played: [a.appleId, b.appleId] };
+  assert.deepEqual(drawTrack([c, a], previous, "next").played, [a.appleId, c.appleId]);
+  assert.deepEqual(drawTrack([c], { played: "broken" }, "next").played, [c.appleId]);
+});
+
+test("old state migrates once, missed slots draw once, and date previews leave the bag alone", async t => {
+  const outputDir = await tempDir(t);
+  const stateFile = join(outputDir, "weather.json");
+  const options = { ...offline, outputDir, stateFile, fetchImpl: current };
+  const readRotation = async () => JSON.parse(await readFile(stateFile)).rotation;
+  const slot = publicationSlot(now);
+  await writeFile(stateFile, JSON.stringify({ lastSuccessSlot: slot }));
+  const daily = await renderProfile({ ...options, date: now });
+  const migrated = await renderProfile(options);
+  assert.equal(migrated.track, daily.track);
+  assert.deepEqual(await readRotation(), { slot, played: [daily.track.appleId] });
+  const later = new Date(+now + 12 * 3600_000);
+  const next = await renderProfile({ ...options, scheduled: true, now: later });
+  assert.notEqual(next.track, migrated.track);
+  const rotation = await readRotation();
+  assert.deepEqual(rotation.played, [daily.track.appleId, next.track.appleId]);
+  assert.equal(rotation.slot, publicationSlot(later));
+  await renderProfile({ ...options, now: later, date: new Date(0) });
+  assert.deepEqual(await readRotation(), rotation);
+  assert.equal((await renderProfile({ ...options, now: later })).track, next.track);
 });
 
 test("transient failures respect short Retry-After before recovering from the primary", async () => {

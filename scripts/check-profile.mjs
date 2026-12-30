@@ -46,7 +46,7 @@ try {
     const cover = await recordArt(tracks[i]);
     for (const theme of ["dark", "light"]) {
       cases[`player/${i}/${theme}`] = renderMusicPlayer(
-        { palette: palettes.clear[theme] }, tracks[i], cover, i + 1, tracks.length
+        { palette: palettes.clear[theme] }, tracks[i], cover
       );
     }
   }

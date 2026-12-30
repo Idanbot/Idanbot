@@ -89,7 +89,7 @@ A self-hosted task board with calendar scheduling and SQLite full-text search.
   <a href="https://github.com/Idanbot/Idanbot/blob/generated-assets/generated/rotation.md"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-dark.svg?motion=animated#gh-dark-mode-only"/>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated" width="820" alt="On rotation: today's track and listening links"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated" width="820" alt="On rotation: current track and listening links"/>
   </picture></a>
   <br>
   <picture>

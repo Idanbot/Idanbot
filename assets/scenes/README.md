@@ -103,13 +103,13 @@ its motion. The artwork also honors reduced-motion preferences.
 - `--weather`: `auto` (default), `clear`, `partly_cloudy`, `fog`, `rain`,
   `thunderstorm`, or `snow`. Explicit weather runs offline.
 - `--temp`: optional Celsius override. A missing temperature is omitted.
-- `--date`: UTC day for the [track rotation](../../config/tracks.json); it
-  does not request historical weather.
+- `--date`: optional UTC date for a repeatable catalog preview. It selects a
+  track by day without changing the shuffle bag or requesting historical weather.
 - `--song-page`: optional output path for the track's Markdown listening page.
 - `--scheduled`: skip a two-hour slot already published with live weather.
-- `--state-file`: location of the rotation history. Auto mode defaults to
-  `.weather.json` in the output directory. Manual previews leave this history
-  untouched unless you explicitly pass a state file.
+- `--state-file`: location of the weather and shuffle history. Auto mode defaults
+  to `.weather.json` in the output directory. Offline previews use a repeatable
+  pick for the slot. Pass the same state file across previews to test a full bag.
 
 The Node tests check every station, season and painted view for missing,
 duplicate or oversized files. The offline browser check samples all stations,
@@ -133,8 +133,16 @@ can delay or drop triggers. Each run checks the actual time against
 and publication. A cached/default render leaves the slot open. Dispatching
 manually bypasses the check. No external scheduler or token is required.
 
-The track changes once per UTC day. The player links to the listening page
-published with that track; the page links to Apple Music and Spotify search.
+The player draws one random track per published two-hour slot. All
+[30 tracks](../../config/tracks.json) play once before the bag refills, and
+the first track of a new bag cannot be the last track of the previous one.
+At 12 updates per day a full cycle takes 2.5 days. Missed slots cost no tracks.
+
+`generated/weather.json` stores the music slot and played track IDs under
+`rotation`. Retries and manual refreshes in the same slot keep the song,
+even if a weather outage requires a second render. GitHub Actions publishes
+this history, both player themes and the listening page in the same commit.
+The player links to that page for Apple Music and Spotify search.
 The [30 original pixel covers](../records/) use the corresponding catalog ID
 as a filename. No streaming service is contacted during rendering.
 

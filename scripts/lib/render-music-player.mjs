@@ -87,7 +87,7 @@ function waveform(p) {
   </g>`).join("")}`;
 }
 
-export function renderMusicPlayer(state, track, cover, position = 1, total = 1) {
+export function renderMusicPlayer(state, track, cover) {
   const p = state.palette;
   const { title, size } = fitTitle(track.track);
   return svg({
@@ -110,7 +110,11 @@ export function renderMusicPlayer(state, track, cover, position = 1, total = 1) 
     ${cover ? `<image x="68" y="24" width="84" height="84" href="${cover}"/>` : ""}
     <circle cx="170" cy="34" r="3.6" fill="${p.accent}"/>
     <text x="181" y="38" font-size="12" font-weight="bold" fill="${p.accent}">ON ROTATION</text>
-    <text x="508" y="38" font-size="12" text-anchor="end" fill="${p.textSecondary}">${String(position).padStart(2,"0")} / ${total}</text>
+    <g id="shuffle" transform="translate(484 26) scale(2)" shape-rendering="crispEdges" fill="${p.accent}">
+      <path d="M0 1h3v1H0zM3 2h1v1H3zM4 3h1v1H4zM6 5h1v1H6zM7 6h3v1H7z"/>
+      <path d="M0 6h3v1H0zM3 5h1v1H3zM4 4h1v1H4zM5 3h1v1H5zM6 2h1v1H6zM7 1h3v1H7z"/>
+      <path class="pulse" d="M9 0h1v1h1v1h-1v1H9zM9 5h1v1h1v1h-1v1H9z"/>
+    </g>
     <svg x="166" y="44" width="${titleWidth}" height="54" overflow="hidden">
       <text class="track" y="23" font-weight="700" font-size="${size}" fill="${p.textPrimary}">${escapeXml(title)}</text>
       <text class="track" y="45" font-size="16" fill="${p.textSecondary}">${escapeXml(truncate(track.artist, 44, 16))}</text>

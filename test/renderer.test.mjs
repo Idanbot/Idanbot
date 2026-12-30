@@ -26,7 +26,7 @@ async function tempDir(t) {
   return dir;
 }
 
-test("the track advances at UTC midnight and wraps through the catalog", () => {
+test("explicit date previews index the catalog by UTC day", () => {
   assert.equal(rotationIndex(new Date("1970-01-01T23:59:59Z"), 3), 0);
   assert.equal(rotationIndex(parseDate("1970-01-02"), 3), 1);
   assert.equal(rotationIndex(parseDate("1970-01-04"), 3), 0);
@@ -159,7 +159,7 @@ function readings(...codes) {
   return Response.json(codes.map((weather_code, i) => ({ current: { weather_code, temperature_2m: i + 10 } })));
 }
 
-test("one request per run rotates through all ten stations and wraps within one track day", async (t) => {
+test("one request per slot rotates the stations independently of the shuffle bag", async (t) => {
   const outputDir = await tempDir(t);
   let calls = 0;
   const fetchImpl = async (url) => {
@@ -170,12 +170,14 @@ test("one request per run rotates through all ten stations and wraps within one 
   };
   const env = { WEATHER_LAT: "", WEATHER_LON: "" };
   const expected = ["Sapporo", "Tel Aviv", "Davos", "Ushuaia", "Jerusalem", "Tórshavn", "Haifa", "Kyoto", "Dubai", "New York", "Sapporo"];
+  const played = new Set();
   for (const [i, station] of expected.entries()) {
-    const date = new Date(i * 2 * 3600_000);
-    const result = await renderProfile({ outputDir, date, env, fetchImpl });
+    const now = new Date(i * 2 * 3600_000);
+    const result = await renderProfile({ outputDir, now, env, fetchImpl });
     assert.equal(result.station, station);
     assert.equal(result.temp, 10 + i % stations.length);
-    assert.equal(result.track, tracks[0]);
+    played.add(result.track.appleId);
+    assert.equal(played.size, i + 1);
     assert.equal(calls, i + 1);
   }
 });
@@ -364,6 +366,7 @@ for (const [weather, world] of Object.entries(worlds)) {
         assert.ok(!/<script|(?:href|src)="https?:|url\(https?:|undefined|NaN/i.test(markup), file);
         if (panel === "daily-rotation") {
           assert.ok(svg.includes(tracks[0].track) && svg.includes(tracks[0].artist));
+          assert.ok(svg.includes('id="shuffle"'));
           assert.ok(!svg.includes(palette.name.toUpperCase()) && !svg.includes(label));
           assert.equal(svg.match(/class="bar"/g).length, 27);
         } else {
@@ -397,7 +400,7 @@ test("the CLI writes only the six README assets and re-renders identical inputs 
     cli, `--output-dir=${dir}`, "--weather=rain", "--phase=dusk", "--at=1970-01-02T09:00:00Z", "--temp=0",
   ]);
   const { stdout } = await run();
-  assert.ok(stdout.includes("dusk / city / rain / 0°C") && stdout.includes(tracks[1].track));
+  assert.ok(stdout.includes("dusk / city / rain / 0°C") && tracks.some(t => stdout.includes(t.track)));
   assert.deepEqual((await readdir(dir)).sort(), names.sort());
   const first = await Promise.all(names.map(name => readFile(join(dir, name))));
   await run();

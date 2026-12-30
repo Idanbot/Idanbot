@@ -5,6 +5,8 @@ import { parseArgs } from "node:util";
 import palettes from "../config/palettes.json" with { type: "json" };
 import tracks from "../config/tracks.json" with { type: "json" };
 import { phases, stationTime } from "./lib/daylight.mjs";
+import { drawTrack } from "./lib/rotation.mjs";
+import { randomSequence } from "./lib/svg.mjs";
 import { nextWeatherState, resolveWeather } from "./lib/weather.mjs";
 import { loadScene, renderHeader } from "./lib/render-header.mjs";
 import { listeningPage, recordArt, renderMusicPlayer } from "./lib/render-music-player.mjs";
@@ -47,7 +49,7 @@ async function loadState(file, warn) {
 export async function renderProfile({
   outputDir = resolve(root, "generated/designs"),
   now = new Date(),
-  date = now,
+  date,
   phase: phaseOverride,
   season,
   scheduled = false,
@@ -67,8 +69,22 @@ export async function renderProfile({
   const lighting = painted
     ? { ...phases[phase], mode: phase === "dusk" ? "dark" : "light", curves: null, painted: true }
     : phases[phase];
-  const index = rotationIndex(date, tracks.length);
-  const track = tracks[index];
+  let rotation = previous.rotation;
+  let track;
+  if (date) {
+    // Explicit catalog previews don't consume a shuffle draw.
+    track = tracks[rotationIndex(date, tracks.length)];
+  } else {
+    // Carry the last daily track into the first bag when upgrading existing state.
+    if (!rotation && Number.isFinite(Date.parse(previous.lastSuccessSlot))) {
+      const index = rotationIndex(new Date(previous.lastSuccessSlot), tracks.length);
+      rotation = { slot: previous.lastSuccessSlot, played: [tracks[index].appleId] };
+    }
+    // Stateless previews are repeatable; published rotations use a random draw.
+    const pick = stateFile ? undefined : randomSequence(Date.parse(slot));
+    rotation = drawTrack(tracks, rotation, slot, pick);
+    track = tracks.find(item => item.appleId === rotation.played.at(-1));
+  }
   const cover = await recordArt(track);
   const image = await loadScene(conditions.scene ?? conditions.world, lighting.mode, undefined, warn, clock);
   await mkdir(outputDir, { recursive: true });
@@ -76,7 +92,7 @@ export async function renderProfile({
     const state = { ...conditions, clock, phase, lighting, theme, palette: palettes[conditions.weather][theme] };
     const files = {
       "profile-header": renderHeader(state, image),
-      "daily-rotation": renderMusicPlayer(state, track, cover, index + 1, tracks.length),
+      "daily-rotation": renderMusicPlayer(state, track, cover),
       "profile-footer": renderFooter(state),
     };
     await Promise.all(Object.entries(files).map(([name, content]) =>
@@ -86,6 +102,8 @@ export async function renderProfile({
   if (stateFile) {
     // A manual scene counts as displayed, but is never a weather observation.
     const state = nextWeatherState(previous, conditions.weather, reading);
+    // A weather fallback can be published and retried in the same music slot.
+    state.rotation = rotation;
     // A cached/clear fallback is publishable, but let the next attempt seek a live reading.
     state.lastSuccessSlot = reading ? slot : previous.lastSuccessSlot;
     await mkdir(dirname(stateFile), { recursive: true });
@@ -113,7 +131,7 @@ async function main() {
   });
   const now = values.at === undefined ? new Date() : new Date(values.at);
   if (!Number.isFinite(+now)) throw new Error("Expected --at to be a valid date and time");
-  const date = values.date === undefined ? now : parseDate(values.date);
+  const date = values.date === undefined ? undefined : parseDate(values.date);
   const result = await renderProfile({
     now,
     scheduled: values.scheduled,
@@ -128,7 +146,7 @@ async function main() {
   const { station, weather, world, temp, track, phase } = result;
   if (values["song-page"]) await writeFile(values["song-page"], listeningPage(track));
   const label = [station, phase, world, weather, temp == null ? null : `${temp}°C`].filter(Boolean).join(" / ");
-  console.log(`${date.toISOString().slice(0, 10)}: ${label} | ${track.track} - ${track.artist}`);
+  console.log(`${(date ?? now).toISOString().slice(0, 10)}: ${label} | ${track.track} - ${track.artist}`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

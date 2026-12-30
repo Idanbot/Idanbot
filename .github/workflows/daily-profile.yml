@@ -20,7 +20,7 @@ on:
         default: auto
         options: [auto, clear, partly_cloudy, fog, rain, thunderstorm, snow]
       date_override:
-        description: UTC rotation date (YYYY-MM-DD)
+        description: Optional catalog preview date (YYYY-MM-DD); leaves the shuffle bag unchanged
         required: false
         type: string
       temp_override:
@@ -50,7 +50,7 @@ jobs:
           node-version: "22"
           check-latest: true
 
-      - name: Checkout published assets and previous weather
+      - name: Checkout published assets and rotation state
         uses: actions/checkout@v6
         with:
           ref: generated-assets
@@ -83,7 +83,7 @@ jobs:
         if: steps.render.outputs.publish == 'true'
         run: node scripts/check-profile.mjs
 
-      - name: Publish changed SVGs and weather state together
+      - name: Publish SVGs, listening page, weather and shuffle state together
         if: steps.render.outputs.publish == 'true'
         working-directory: generated-assets
         run: |
@@ -96,5 +96,5 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "profile: refresh weather artwork and daily music"
+          git commit -m "profile: refresh weather artwork and shuffled track"
           git push origin HEAD:generated-assets
