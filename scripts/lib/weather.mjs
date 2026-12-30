@@ -1,4 +1,5 @@
 import stations from "../../config/stations.json" with { type: "json" };
+import { hourlyForecast, metForecast, requestJson, withRetries } from "./forecast.mjs";
 
 export const worlds = {
   clear: "coastal",
@@ -57,7 +58,7 @@ export function nextWeatherState(previous, weather, reading) {
   return { lastWeather: weather, lastGood: previous.lastGood, recent };
 }
 
-function selectReading(locations, data, previous) {
+function selectReading(locations, data, previous, now) {
   const records = Array.isArray(data) ? data : [data];
   const readings = [];
   for (const [i, record] of records.entries()) {
@@ -66,7 +67,10 @@ function selectReading(locations, data, previous) {
     const weather = weatherFromCode(current?.weather_code);
     if (!station || !weather) continue;
     const temp = Number.isFinite(current.temperature_2m) ? current.temperature_2m : null;
-    readings.push({ station, weather, temp, daily: record.daily, timeZone: record.timezone });
+    readings.push({
+      station, weather, temp, daily: record.daily, timeZone: record.timezone,
+      forecast: hourlyForecast(record.hourly, now),
+    });
   }
   if (!readings.length) throw new Error("missing or unknown WMO codes");
   // Unused stations sort first. Skipping a duplicate effect never costs a station its turn.
@@ -81,21 +85,20 @@ function validReading(reading, locations) {
     && (reading.temp === null || Number.isFinite(reading.temp));
 }
 
-async function fetchReading(locations, previous, fetchImpl) {
+async function fetchReading(locations, previous, fetchImpl, now) {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
     latitude: locations.map(s => s.latitude).join(","),
     longitude: locations.map(s => s.longitude).join(","),
     current: "weather_code,temperature_2m",
+    hourly: "temperature_2m,precipitation_probability",
     daily: "sunrise,sunset",
     timeformat: "unixtime",
     past_days: 1,
     forecast_days: 2,
     timezone: "auto",
   });
-  const response = await fetchImpl(url, { signal: AbortSignal.timeout(8000) });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return selectReading(locations, await response.json(), previous);
+  return selectReading(locations, await requestJson(url, fetchImpl), previous, now);
 }
 
 export async function resolveWeather({
@@ -105,6 +108,8 @@ export async function resolveWeather({
   previous = {},
   env = process.env,
   fetchImpl = globalThis.fetch,
+  now = new Date(),
+  sleep,
   warn = console.warn,
 } = {}) {
   const selected = stations.find(s => s.scene === station);
@@ -117,21 +122,36 @@ export async function resolveWeather({
 
   const locations = stationList(env, selected);
   try {
-    const { daily, timeZone, ...reading } = await fetchReading(locations, previous, fetchImpl);
+    const { daily, timeZone, forecast, ...reading } = await withRetries(
+      () => fetchReading(locations, previous, fetchImpl, now), sleep
+    );
     return {
       weather: reading.weather, ...scenery(reading.station, reading.weather),
-      temp: override ?? reading.temp, reading, daily, timeZone,
+      temp: override ?? reading.temp, reading, daily, timeZone, forecast,
     };
   } catch (error) {
+    const recent = recentStations(previous);
+    const backup = locations.toSorted((a, b) => recent.indexOf(a.name) - recent.indexOf(b.name))[0];
+    let failure = `Open-Meteo unavailable (${error.message})`;
+    try {
+      const { forecast, ...reading } = await metForecast(backup, now, fetchImpl);
+      warn(`${failure}; using MET Norway for ${backup.name}.`);
+      return {
+        weather: reading.weather, ...scenery(backup.name, reading.weather),
+        temp: override ?? reading.temp, reading, forecast, provider: reading.provider,
+      };
+    } catch (cause) {
+      failure += `, MET Norway unavailable (${cause.message})`;
+    }
     const last = previous.lastGood;
     if (validReading(last, locations)) {
-      warn(`Open-Meteo unavailable (${error.message}); reusing the last reading from ${last.station}.`);
+      warn(`${failure}; reusing the last reading from ${last.station}.`);
       return {
         weather: last.weather, ...scenery(last.station, last.weather),
         temp: override ?? last.temp, cached: true,
       };
     }
-    warn(`Open-Meteo unavailable (${error.message}); using clear weather.`);
+    warn(`${failure}; using clear weather.`);
     const pinned = locations.length === 1 ? locations[0].name : undefined;
     return { weather: "clear", ...scenery(pinned, "clear"), temp: override };
   }

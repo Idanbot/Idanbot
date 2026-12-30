@@ -53,7 +53,12 @@ async function check(source) {
   if (root.localName !== "svg" || root.querySelector("parsererror")) throw Error("Invalid XML");
   await draw(root);
   // Fine-grained color variation on the desk also verifies the embedded WebP decoded.
-  const header = !!root.querySelector("image");
+  const header = !!root.querySelector("#window-weather");
+  if (root.querySelector(".track")) {
+    const cover = new Set(new Uint32Array(ctx.getImageData(70, 26, 80, 80).data.buffer));
+    if (cover.size < 150) throw Error("Missing album artwork");
+  }
+  if (header && !root.querySelector("#screens .history")) throw Error("Missing forecast overlays");
   const sample = header ? [300, 505, 960, 110] : [0, 0, canvas.width, canvas.height];
   const colors = new Set(new Uint32Array(ctx.getImageData(...sample).data.buffer));
   if (colors.size < (header ? 2000 : 80)) throw Error("Blank or missing artwork");

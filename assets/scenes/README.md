@@ -4,8 +4,9 @@ The renderer embeds one static WebP per header. SVG layers add glass effects,
 desk lighting, scrolling logs, charts, indicators and coffee steam. Rendering
 uses only Node.js 22. The separate visual checks use Chrome.
 
-The [rotating stations](../../config/stations.json) each have a day and night
-pair named `<scene>-light.webp` and `<scene>-dark.webp`. The station determines
+The [rotating stations](../../config/stations.json) each have four painted
+views: `<scene>-light.webp`, `<scene>-dark.webp`, `<scene>-sunrise.webp` and
+`<scene>-dusk.webp`. The station determines
 the view, pixel horizon and local time. Both GitHub themes show the same time
 of day. GitHub's theme controls the frame, labels, player and footer palette.
 
@@ -21,6 +22,19 @@ of day. GitHub's theme controls the frame, labels, player and footer palette.
 | `kyoto` | Yasaka Pagoda and Higashiyama rooftops | City |
 | `dubai` | Burj Khalifa and Dubai Fountain | City |
 | `new-york` | Midtown Manhattan across the East River | City |
+
+The renderer picks the season from the station's local calendar, reversing
+the seasons for Ushuaia. This changes the landscape independently of the
+weather. Kyoto has four sets of foliage. Davos, Sapporo and New York have
+additional winter scenes. Other stations use seasonal light and vegetation
+where appropriate. The station list identifies seasonal overrides named
+`<scene>-<season>-<view>.webp`. Kyoto's base day/night views are spring,
+while its base sunrise/dusk views are summer.
+
+The [landscape layer](../../scripts/lib/landscape.mjs) runs behind the
+monitors. The footer adds the Sapporo train and Haifa harbor crane. Monitor
+overlays use the next 12 hourly temperature and precipitation probability
+samples, leaving the underlying artwork visible when data is missing.
 
 The original generic views remain as fallbacks for custom coordinates,
 missing assets, and manual weather previews without a station:
@@ -60,6 +74,7 @@ From the repository root, using Node.js 22:
 node --test
 node scripts/check-profile.mjs
 node scripts/render-profile.mjs --station=kyoto --weather=rain --phase=twilight --temp=19
+node scripts/render-profile.mjs --station=kyoto --weather=clear --season=autumn --phase=sunrise
 node scripts/render-profile.mjs --station=haifa --weather=auto
 node scripts/render-profile.mjs --weather=auto --output-dir=generated/designs
 ```
@@ -69,6 +84,9 @@ output directory is ignored by Git. Append `#still` to an SVG URL to freeze
 its motion. The artwork also honors reduced-motion preferences.
 
 - `--station`: optional station ID from the table above. Omit for normal rotation.
+- `--season`: optional `winter`, `spring`, `summer` or `autumn` override.
+- `--at`: ISO time, e.g. `2026-12-29T08:11:00Z`, for deterministic offline
+  previews. This does not request a historical forecast.
 - `--phase`: `auto` (default) or any phase from the table below. The workflow
   also accepts a manual `phase_override`.
 - `--weather`: `auto` (default), `clear`, `partly_cloudy`, `fog`, `rain`,
@@ -76,25 +94,40 @@ its motion. The artwork also honors reduced-motion preferences.
 - `--temp`: optional Celsius override. A missing temperature is omitted.
 - `--date`: UTC day for the [track rotation](../../config/tracks.json); it
   does not request historical weather.
+- `--song-page`: optional output path for the track's Markdown listening page.
+- `--scheduled`: skip a two-hour slot already published with live weather.
 - `--state-file`: location of the rotation history. Auto mode defaults to
   `.weather.json` in the output directory. Manual previews leave this history
   untouched unless you explicitly pass a state file.
 
 The offline browser check samples all stations, phases and effects across
-both themes and all three panels. It checks that the images decode, text fits and the window mask
+both themes, and checks every track and cover. It checks that the images decode, text fits and the window mask
 keeps weather off both monitors and the rack. Set `CHROME_BIN` if your
 Chrome or Chromium executable is not named `google-chrome`.
 
 ## Weather and publishing
 
-Weather data by [Open-Meteo](https://open-meteo.com/), licensed under
+Weather data by [Open-Meteo](https://open-meteo.com/) and
+[MET Norway](https://api.met.no/weatherapi/locationforecast/2.0/documentation), licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The renderer
 rounds temperatures and groups weather codes into six animated effects.
 
-The [Daily profile workflow](../../.github/workflows/daily-profile.yml) runs
-at minute 11 of every even UTC hour (`11 */2 * * *`) or on manual dispatch.
-The track changes once per UTC day. The header shows the weather station,
-not the profile owner's location.
+The [Daily profile workflow](../../.github/workflows/daily-profile.yml)
+targets minute 11 of every even UTC hour. GitHub Actions also schedules
+retries 30 and 70 minutes later, e.g. 00:11, 00:41 and 01:21 UTC. GitHub
+can delay or drop triggers. Each run checks the actual time against
+`lastSuccessSlot` in the published state. A duplicate skips weather, testing
+and publication. A cached/default render leaves the slot open. Dispatching
+manually bypasses the check. No external scheduler or token is required.
+
+The track changes once per UTC day. The player links to the listening page
+published with that track; the page links to Apple Music and Spotify search.
+The [30 original pixel covers](../records/) use the corresponding catalog ID
+as a filename. No streaming service is contacted during rendering.
+
+The header shows the weather station, not the profile owner's location.
+`LOCAL` is the local render time, not a running clock. The footer leaves out
+sunset or temperature when that value is unavailable.
 
 The renderer compares the actual run time with the selected station's sunrise
 and sunset. These are estimates for the art, not astronomical twilight times.
@@ -115,24 +148,26 @@ and cached readings. Without a known location or API time zone, it uses UTC.
 Adjacent days cover transitions across midnight. Dawn takes precedence on
 short summer nights. The [lighting presets](../../scripts/lib/daylight.mjs)
 use SVG color curves, directional light behind the glass and matching desk
-reflections to create five intermediate views from each day/night pair.
+reflections for dawn, twilight and evening. Sunrise and dusk have their own artwork.
 
 One [forecast request](https://open-meteo.com/en/docs) retrieves current
-conditions and solar times for all [ten stations](../../config/stations.json).
+conditions, hourly predictions and solar times for all [ten stations](../../config/stations.json).
 The renderer prefers a different
 effect, not just a different WMO code. Among eligible stations it picks the
 least recently shown, so skipped stations keep their turn. If all match the previous
 effect, the station advances without inventing weather. Leave `WEATHER_LAT`
 and `WEATHER_LON` unset for rotation; supplying both pins a single location.
 
-On failure or an 8-second timeout, the header marks the last good reading
-`CACHED`. With no valid saved reading, the renderer defaults to clear coastal
-weather without a temperature. Neither manual values nor fallback data can
-overwrite the last real observation. [Palettes](../../config/palettes.json)
-follow the displayed weather in both themes.
+Open-Meteo gets up to three attempts for transient errors (8 seconds per
+request, 0.5 and 1 second backoffs). A short Retry-After is honored. Permanent
+errors or a wait longer than 4 seconds go straight to a single MET Norway
+forecast for the least recently displayed station or the pinned location.
+Both sources are keyless. If both fail, the renderer marks the last good
+reading `CACHED`. Without one it falls back to clear weather without a
+temperature. Manual values and defaults never replace a real reading.
 
 After merging the renderer to `main`, run **Actions > Daily profile > Run
 workflow** once to populate the new README links. The six SVGs in
-`generated/designs/` and the rotation state in `generated/weather.json` are
+`generated/designs/`, `generated/rotation.md` and `generated/weather.json` are
 published together on `generated-assets` only when changed. Do not merge that
 branch back into `main`.

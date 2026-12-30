@@ -1,47 +1,50 @@
 import masks from "../../config/scene-masks.json" with { type: "json" };
-import { randomSequence, repeat } from "./svg.mjs";
 
 export const workspaceCss = `
   @keyframes logs { to { transform:translateY(-48px) } }
-  @keyframes history { to { transform:translateX(-50%) } }
-  @keyframes sample { 0%,100% { transform:scaleY(.24) } 45% { transform:scaleY(1) } 80% { transform:scaleY(.55) } }
-  .logs { animation:logs 16s steps(8) infinite }
-  .history { transform-box:fill-box; animation:history 12s linear infinite }
-  .sample { transform-box:fill-box; transform-origin:bottom; animation:sample 3s steps(8) infinite }`;
+  @keyframes history { 0%,100% {opacity:.65} 50% {opacity:1} }
+  .logs { animation:logs 24s steps(8) infinite }
+  .history { animation:history 6s ease-in-out infinite }
+  .sample { animation:history 5s ease-in-out infinite }`;
 
-function logStream(p, ink) {
-  const routes = ["/health", "/api/jobs", "/status", "/metrics", "/api/logs", "/health", "/api/tasks", "/ready"];
-  const rows = routes.map((route, i) => `<g transform="translate(0 ${i * 6})">
+function logStream(p, ink, forecast, zone) {
+  const time = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", minute: "2-digit" });
+  const rows = forecast.slice(0, 8).map(({ time: at, temp, rain }, i) => `<g transform="translate(0 ${i * 6})">
     <rect x="2" y="1" width="3" height="3" fill="${i % 3 ? p.ledPrimary : p.ledSecondary}"/>
-    <text x="9" y="4.5" fill="${ink}">GET  ${route}</text>
-    <text x="79" y="4.5" fill="${p.accent}">200</text>
-    <text x="103" y="4.5" fill="${ink}">${(13 * i) % 17 + 1}ms</text>
+    <text x="9" y="4.5" fill="${ink}">${time.format(at * 1000)}</text>
+    <text x="49" y="4.5" fill="${p.accent}">${temp.toFixed(1)}°C</text>
+    <text x="95" y="4.5" fill="${ink}">${rain === null ? "" : rain + "%"}</text>
   </g>`).join("");
-  // Two identical sequences make the last animated frame line up with the first.
   return `<g class="logs" font-size="4.8">${rows}<g transform="translate(0 48)">${rows}</g></g>`;
 }
 
-function trace(p, { width, height }, random) {
-  const values = Array.from({ length: 36 }, (_, i) => i % 9 === 4 ? 2 + random(7) : height - 3 - random(8));
-  const line = repeat(73, i => `${(width * i / 36).toFixed(1)},${values[i % 36]} `);
+function trace(p, { width, height }, forecast) {
+  const temps = forecast.map(row => row.temp);
+  const min = Math.min(...temps) - 1;
+  const range = Math.max(...temps) + 1 - min;
+  const line = temps.map((t, i) => {
+    const x = width * i / (temps.length - 1);
+    return `${x.toFixed(1)},${(height * (1 - (t - min) / range)).toFixed(1)}`;
+  }).join(" ");
   return `<g class="history">
-    <polygon points="0,${height} ${line}${width * 2},${height}" fill="${p.accent}" opacity=".18"/>
+    <polygon points="0,${height} ${line} ${width},${height}" fill="${p.accent}" opacity=".18"/>
     <polyline points="${line}" stroke="${p.ledPrimary}" stroke-width="1.6" fill="none"/>
   </g>`;
 }
 
-function bars(p, { width, height }, random) {
-  return repeat(Math.floor(width / 3), i => {
-    const h = 5 + random(height - 5);
-    return `<rect class="sample" x="${i * 3}" y="${height - h}" width="2" height="${h}"
-      fill="${i % 8 ? p.ledPrimary : p.accentAlt}" style="animation-delay:-${random(3000)}ms;animation-duration:${2200 + random(1800)}ms"/>`;
-  });
+function bars(p, { width, height }, forecast) {
+  const step = width / forecast.length;
+  return forecast.map(({ rain }, i) => {
+    const h = Math.max(1, Math.round(height * rain / 100));
+    return `<rect class="sample" x="${i * step}" y="${height - h}" width="${step - 2}" height="${h}"
+      fill="${p.ledPrimary}" style="animation-delay:-${i * .2}s"/>`;
+  }).join("");
 }
 
-export function monitors({ palette, lighting }) {
+export function monitors({ palette, lighting, clock, forecast = [] }) {
+  if (forecast.length < 2) return "";
   const dark = lighting.mode === "dark";
   const panels = masks.monitors;
-  const random = randomSequence(521);
   function panel({ x, y, width, height, skew = 0 }, contents) {
     return `<g transform="translate(${x} ${y}) skewY(${skew})">
       <svg width="${width}" height="${height}" overflow="hidden">
@@ -51,9 +54,9 @@ export function monitors({ palette, lighting }) {
     </g>`;
   }
   return `<g id="screens" opacity=".94">
-    ${panel(panels.logs, logStream(palette, dark ? "#b8ced9" : "#445057"))}
-    ${panel(panels.trace, trace(palette, panels.trace, random))}
-    ${panel(panels.bars, bars(palette, panels.bars, random))}
+    ${forecast.length >= 8 ? panel(panels.logs, logStream(palette, dark ? "#b8ced9" : "#445057", forecast, clock.zone)) : ""}
+    ${panel(panels.trace, trace(palette, panels.trace, forecast))}
+    ${forecast.every(row => row.rain !== null) ? panel(panels.bars, bars(palette, panels.bars, forecast)) : ""}
   </g>`;
 }
 

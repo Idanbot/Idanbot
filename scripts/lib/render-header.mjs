@@ -6,6 +6,7 @@ import stations from "../../config/stations.json" with { type: "json" };
 import { conditions, escapeXml, repeat, svg } from "./svg.mjs";
 import { glassCss, glassDetails } from "./glass.mjs";
 import { skyLight, workstationImage } from "./daylight.mjs";
+import { landscape, landscapeCss } from "./landscape.mjs";
 import { ambientLight, monitors, workspaceCss } from "./workspace.mjs";
 import { weatherCss, weatherLayer } from "./weather-layer.mjs";
 
@@ -16,34 +17,46 @@ const formats = {
   jpg: (b) => b.toString("hex", 0, 3) === "ffd8ff",
 };
 
-export async function loadScene(requested, theme, dir = sceneDir, warn = console.warn) {
-  const fallback = stations.find(s => s.scene === requested)?.world;
-  const order = new Set([requested, fallback, "coastal", "city", "alpine"].filter(Boolean));
+export async function loadScene(requested, theme, dir = sceneDir, warn = console.warn, clock = {}) {
+  const station = stations.find(s => s.scene === requested);
+  const order = new Set([requested, station?.world, "coastal", "city", "alpine"].filter(Boolean));
+  const candidates = [];
+  if (station && ["sunrise", "dusk"].includes(clock.phase)) {
+    if ((station.solarSeasons ?? station.seasonal)?.includes(clock.season)) {
+      candidates.push(`${requested}-${clock.season}-${clock.phase}`);
+    }
+    candidates.push(`${requested}-${clock.phase}`);
+  }
+  if (station?.seasonal?.includes(clock.season)) {
+    candidates.push(`${requested}-${clock.season}-${theme}`);
+  }
   for (const mode of [theme, theme === "dark" ? "light" : "dark"]) {
-    for (const scene of order) {
-      for (const [extension, valid] of Object.entries(formats)) {
-        const file = `${scene}-${mode}.${extension}`;
-        let bytes;
-        try {
-          bytes = await readFile(join(dir, file));
-        } catch (error) {
-          if (error.code === "ENOENT") continue;
-          throw error;
-        }
-        if (bytes.length < 24 || !valid(bytes) || bytes.length >= 400_000) {
-          warn(`Skipping ${file}: expected a valid ${extension} under 400 KB.`);
-          continue;
-        }
-        if (scene !== requested || mode !== theme) warn(`Missing ${requested}-${theme}; using ${file}.`);
-        const mime = extension === "jpg" ? "jpeg" : extension;
-        return `data:image/${mime};base64,${bytes.toString("base64")}`;
+    for (const scene of order) candidates.push(`${scene}-${mode}`);
+  }
+  for (const base of candidates) {
+    for (const [extension, valid] of Object.entries(formats)) {
+      const file = `${base}.${extension}`;
+      let bytes;
+      try {
+        bytes = await readFile(join(dir, file));
+      } catch (error) {
+        if (error.code === "ENOENT") continue;
+        throw error;
       }
+      if (bytes.length < 24 || !valid(bytes) || bytes.length >= 400_000) {
+        warn(`Skipping ${file}: expected a valid ${extension} under 400 KB.`);
+        continue;
+      }
+      if (base !== candidates[0]) warn(`Missing ${candidates[0]}; using ${file}.`);
+      const mime = extension === "jpg" ? "jpeg" : extension;
+      return `data:image/${mime};base64,${bytes.toString("base64")}`;
     }
   }
   throw new Error("No usable workstation scene. See assets/scenes/README.md.");
 }
 
 const css = `${weatherCss}
+  ${landscapeCss}
   ${glassCss}
   ${workspaceCss}
   @keyframes activity { 0%,27%,43%,65%,100% { opacity:.2 } 29%,40%,68%,80% { opacity:1 } }
@@ -84,7 +97,8 @@ function windowWeather(state) {
     ${Object.values(occluders).map((points) => `<polygon points="${points.join(" ")}" fill="black"/>`).join("")}
   </mask></defs>
   <g id="window-weather" mask="url(#glass)">
-    ${skyLight(state.lighting)}
+    ${state.lighting.painted ? "" : skyLight(state.lighting)}
+    ${landscape(state)}
     ${overcast(state)}
     <g transform="translate(${x} ${y})">${weatherLayer(state, right.x + right.width - x, height)}</g>
     ${glassDetails(state.weather, windowPanes)}

@@ -4,13 +4,20 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import palettes from "../config/palettes.json" with { type: "json" };
 import tracks from "../config/tracks.json" with { type: "json" };
-import { phases, resolvePhase } from "./lib/daylight.mjs";
+import { phases, stationTime } from "./lib/daylight.mjs";
 import { nextWeatherState, resolveWeather } from "./lib/weather.mjs";
 import { loadScene, renderHeader } from "./lib/render-header.mjs";
-import { renderMusicPlayer } from "./lib/render-music-player.mjs";
+import { listeningPage, recordArt, renderMusicPlayer } from "./lib/render-music-player.mjs";
 import { renderFooter } from "./lib/render-footer.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+
+// All three cron attempts share one slot, based on real start time rather than queue time.
+export function publicationSlot(now) {
+  const offset = 11 * 60_000;
+  const span = 2 * 3600_000;
+  return new Date(Math.floor((+now - offset) / span) * span + offset).toISOString();
+}
 
 export function rotationIndex(date, count) {
   if (!Number.isInteger(count) || count < 1) throw new Error("Rotation requires at least one track");
@@ -42,23 +49,34 @@ export async function renderProfile({
   now = new Date(),
   date = now,
   phase: phaseOverride,
+  season,
+  scheduled = false,
   weather = "auto",
   stateFile = weather === "auto" ? resolve(outputDir, ".weather.json") : null,
   warn = console.warn,
   ...weatherOptions
 } = {}) {
   const previous = await loadState(stateFile, warn);
-  const { reading, daily, timeZone, ...conditions } = await resolveWeather({ ...weatherOptions, previous, weather, warn });
-  const phase = resolvePhase({ override: phaseOverride, now, scene: conditions.scene, daily, timeZone });
-  const lighting = phases[phase];
-  const track = tracks[rotationIndex(date, tracks.length)];
-  const image = await loadScene(conditions.scene ?? conditions.world, lighting.mode, undefined, warn);
+  const slot = publicationSlot(now);
+  if (scheduled && previous.lastSuccessSlot === slot) return { skipped: true, slot };
+  const { reading, daily, timeZone, ...conditions } = await resolveWeather({ ...weatherOptions, previous, weather, warn, now });
+  const clock = stationTime({ override: phaseOverride, now, scene: conditions.scene, daily, timeZone, season });
+  const { phase } = clock;
+  // The dedicated panoramas already contain their own horizon, shadows and highlights.
+  const painted = conditions.scene && ["sunrise", "dusk"].includes(phase);
+  const lighting = painted
+    ? { ...phases[phase], mode: phase === "dusk" ? "dark" : "light", curves: null, painted: true }
+    : phases[phase];
+  const index = rotationIndex(date, tracks.length);
+  const track = tracks[index];
+  const cover = await recordArt(track);
+  const image = await loadScene(conditions.scene ?? conditions.world, lighting.mode, undefined, warn, clock);
   await mkdir(outputDir, { recursive: true });
   for (const theme of ["dark", "light"]) {
-    const state = { ...conditions, phase, lighting, theme, palette: palettes[conditions.weather][theme] };
+    const state = { ...conditions, clock, phase, lighting, theme, palette: palettes[conditions.weather][theme] };
     const files = {
       "profile-header": renderHeader(state, image),
-      "daily-rotation": renderMusicPlayer(state, track),
+      "daily-rotation": renderMusicPlayer(state, track, cover, index + 1, tracks.length),
       "profile-footer": renderFooter(state),
     };
     await Promise.all(Object.entries(files).map(([name, content]) =>
@@ -68,11 +86,13 @@ export async function renderProfile({
   if (stateFile) {
     // A manual scene counts as displayed, but is never a weather observation.
     const state = nextWeatherState(previous, conditions.weather, reading);
+    // A cached/clear fallback is publishable, but let the next attempt seek a live reading.
+    state.lastSuccessSlot = reading ? slot : previous.lastSuccessSlot;
     await mkdir(dirname(stateFile), { recursive: true });
     await writeFile(`${stateFile}.tmp`, JSON.stringify(state, null, 2) + "\n");
     await rename(`${stateFile}.tmp`, stateFile);
   }
-  return { ...conditions, phase, track };
+  return { ...conditions, phase, clock, track };
 }
 
 async function main() {
@@ -80,18 +100,33 @@ async function main() {
     options: {
       "output-dir": { type: "string" },
       "state-file": { type: "string" },
+      "song-page": { type: "string" },
+      scheduled: { type: "boolean" },
       date: { type: "string" },
+      at: { type: "string" },
       phase: { type: "string" },
+      season: { type: "string" },
       weather: { type: "string", default: "auto" },
       station: { type: "string" },
       temp: { type: "string" },
     },
   });
-  const date = parseDate(values.date);
-  const { station, weather, world, temp, track, phase } = await renderProfile({
+  const now = values.at === undefined ? new Date() : new Date(values.at);
+  if (!Number.isFinite(+now)) throw new Error("Expected --at to be a valid date and time");
+  const date = values.date === undefined ? now : parseDate(values.date);
+  const result = await renderProfile({
+    now,
+    scheduled: values.scheduled,
+    season: values.season,
     outputDir: values["output-dir"], stateFile: values["state-file"], date,
     weather: values.weather, station: values.station, temp: values.temp, phase: values.phase,
   });
+  if (result.skipped) {
+    console.log(`Already published for ${result.slot}; skipping scheduled retry.`);
+    return;
+  }
+  const { station, weather, world, temp, track, phase } = result;
+  if (values["song-page"]) await writeFile(values["song-page"], listeningPage(track));
   const label = [station, phase, world, weather, temp == null ? null : `${temp}°C`].filter(Boolean).join(" / ");
   console.log(`${date.toISOString().slice(0, 10)}: ${label} | ${track.track} - ${track.artist}`);
 }

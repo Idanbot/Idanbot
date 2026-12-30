@@ -1,0 +1,161 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import stations from "../config/stations.json" with { type: "json" };
+import tracks from "../config/tracks.json" with { type: "json" };
+import { stationTime } from "../scripts/lib/daylight.mjs";
+import { listeningPage, recordArt } from "../scripts/lib/render-music-player.mjs";
+import { resolveWeather } from "../scripts/lib/weather.mjs";
+import { renderProfile, publicationSlot } from "../scripts/render-profile.mjs";
+
+async function tempDir(t) {
+  const dir = await mkdtemp(join(tmpdir(), "rotation-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+const now = new Date("2026-12-29T08:11:00Z");
+const current = () => Response.json({ current: { weather_code: 1, temperature_2m: 10 } });
+const down = () => new Response(null, { status: 503 });
+const offline = { now, env: {}, warn() {}, sleep() {} };
+
+test("delayed retries rotate at most once per UTC slot, but manual runs still work", async t => {
+  const options = { ...offline, scheduled: true, outputDir: await tempDir(t) };
+  assert.equal(publicationSlot(new Date("2026-12-30T00:10:59Z")), "2026-12-29T22:11:00.000Z");
+  let count = 0;
+  const run = (minutes, scheduled = true) => renderProfile({
+    ...options, scheduled, now: new Date(+now + minutes * 60000),
+    fetchImpl: async () => { count++; return current(); },
+  });
+  await run(0);
+  for (const minute of [30, 70, 119]) assert.equal((await run(minute)).skipped, true);
+  assert.equal(count, 1);
+  await run(120);
+  await run(125, false);
+  assert.equal(count, 3);
+});
+
+test("a failed slot remains open for recovery", async t => {
+  const options = { ...offline, scheduled: true, outputDir: await tempDir(t) };
+  await renderProfile({ ...options, fetchImpl: down });
+  assert.equal((await renderProfile({ ...options, fetchImpl: current })).station, "Sapporo");
+});
+
+test("transient failures respect short Retry-After before recovering from the primary", async () => {
+  const delays = [];
+  let calls = 0;
+  const result = await resolveWeather({
+    ...offline, sleep: ms => delays.push(ms),
+    fetchImpl: async () => {
+      calls++;
+      if (calls === 1) throw new DOMException("Timed out", "TimeoutError");
+      if (calls === 2) return new Response(null, { status: 429, headers: { "Retry-After": "2" } });
+      return current();
+    },
+  });
+  assert.deepEqual(delays, [500, 2000]);
+  assert.equal(result.weather, "clear");
+  assert.equal(calls, 3);
+});
+
+function met(time = "2026-12-29T08:00:00Z") {
+  return Response.json({ properties: { timeseries: [{
+    time, data: {
+      instant: { details: { air_temperature: 8.3 } },
+      next_1_hours: { summary: { symbol_code: "lightrainshowersandthunder_day" } },
+    },
+  }] } });
+}
+
+test("bounded failures use one keyless MET forecast for the next eligible station", async () => {
+  for (const [status, attempts] of [[503, 3], [403, 1], [429, 1]]) {
+    const requests = [];
+    const result = await resolveWeather({
+      ...offline, previous: { recent: ["Sapporo"] },
+      fetchImpl: async (url, options) => {
+        requests.push({ url, options });
+        return url.hostname === "api.met.no" ? met() : new Response(null, {
+          status, headers: status === 429 ? { "Retry-After": "60" } : {},
+        });
+      },
+    });
+    assert.equal(requests.length, attempts + 1);
+    const { url, options } = requests.at(-1);
+    assert.equal(url.hostname, "api.met.no");
+    assert.deepEqual(Object.fromEntries(url.searchParams), { lat: "32.0853", lon: "34.7818" });
+    assert.match(options.headers["User-Agent"], /github.com\/Idanbot/);
+    assert.equal(result.station, "Tel Aviv");
+    assert.equal(result.weather, "thunderstorm");
+    assert.equal(result.temp, 8.3);
+    assert.equal(result.provider, "MET Norway");
+  }
+});
+
+test("stale backup forecasts never supersede the last good reading", async () => {
+  const result = await resolveWeather({
+    ...offline, previous: { lastGood: { station: "Dubai", weather: "fog", temp: 19 } },
+    fetchImpl: async url => url.hostname === "api.met.no" ? met("2026-12-28T03:00:00Z") : down(),
+  });
+  assert.equal(result.cached, true);
+  assert.equal(result.station, "Dubai");
+});
+
+test("telemetry uses the station forecast and sunset in local time", async t => {
+  const outputDir = await tempDir(t);
+  const times = Array.from({ length: 24 }, (_, i) => Date.parse("2026-12-29T00:00:00Z") / 1000 + i * 3600);
+  const result = await renderProfile({
+    ...offline, outputDir, station: "kyoto",
+    fetchImpl: async () => Response.json({
+      current: { weather_code: 0, temperature_2m: 12 },
+      daily: { sunrise: [times[0] - 7200], sunset: [times[8] - 480] },
+      hourly: { time: times, temperature_2m: times.map((_, i) => i + .5), precipitation_probability: times.map((_, i) => i) },
+    }),
+  });
+  assert.equal(result.forecast.length, 12);
+  const header = await readFile(join(outputDir, "profile-header-dark.svg"), "utf8");
+  assert.match(header, /8\.5°C/);
+  assert.match(header, /8%<\/text>/);
+  assert.match(header, /class="history"/);
+  assert.equal(header.match(/class="sample"/g).length, 12);
+  const footer = await readFile(join(outputDir, "profile-footer-light.svg"), "utf8");
+  assert.match(footer, /KYOTO \/ JP/);
+  assert.match(footer, /SUNSET 16:52 · LOCAL 17:11 · 12°C/);
+});
+
+test("seasons follow local dates and reverse south of the equator", async t => {
+  const boundary = new Date("2026-02-28T16:30Z");
+  assert.equal(stationTime({ now: boundary, scene: "kyoto" }).season, "spring");
+  assert.equal(stationTime({ now: boundary, scene: "new-york" }).season, "winter");
+  assert.equal(stationTime({ now, scene: "ushuaia" }).season, "summer");
+  assert.equal(stationTime({ now: new Date("2026-06-28"), scene: "ushuaia" }).season, "winter");
+  assert.throws(() => stationTime({ now, season: "../bad" }), /--season/);
+  const outputDir = await tempDir(t);
+  for (const { scene, seasonal = [], solarSeasons = seasonal } of stations) {
+    for (const season of new Set([...seasonal, ...solarSeasons])) {
+      const samples = [];
+      if (seasonal.includes(season)) samples.push(["daylight", "light"], ["night", "dark"]);
+      if (solarSeasons.includes(season)) samples.push(["sunrise", "sunrise"], ["dusk", "dusk"]);
+      for (const [phase, mode] of samples) {
+        await renderProfile({ outputDir, station: scene, weather: "clear", season, phase });
+        const file = new URL(`../assets/scenes/${scene}-${season}-${mode}.webp`, import.meta.url);
+        const image = await readFile(file);
+        assert.ok(image.length < 400_000);
+        const svg = await readFile(join(outputDir, "profile-header-light.svg"), "utf8");
+        assert.ok(svg.includes(image.toString("base64")));
+      }
+    }
+  }
+});
+
+test("every track has a distinct local cover and the listening page points to the same track", async () => {
+  assert.equal(new Set(tracks.map(t => t.appleId)).size, 30);
+  for (const track of tracks) {
+    const image = await recordArt(track);
+    assert.match(image, /^data:image\/webp;base64,UklGR/);
+    const page = listeningPage(track);
+    assert.ok(page.includes(track.track) && page.includes(track.artist));
+    assert.ok(page.includes(`https://music.apple.com/us/song/${track.appleId}`));
+  }
+});

@@ -27,16 +27,19 @@ export const phases = {
   night: { start: 22, mode: "dark", sky: ["#081333", "#31456c"] },
 };
 
-function solarPhase(daily, now, timeZone) {
-  if (!Array.isArray(daily?.sunrise) || !Array.isArray(daily.sunset)) return;
+function sunTimes(daily, now, timeZone) {
+  if (!Array.isArray(daily?.sunrise) || !Array.isArray(daily.sunset)) return {};
   const calendar = new Intl.DateTimeFormat("en-CA", { timeZone });
   const today = calendar.format(now);
   const days = daily.sunrise.map((rise, i) => ({ rise, set: daily.sunset[i] }))
     .filter(({ rise, set }) => Number.isInteger(rise) && Number.isInteger(set)
       && rise < set && set - rise < 86400 && Math.abs(rise - now / 1000) < 2 * 86400);
   const current = days.find(({ rise }) => calendar.format(rise * 1000) === today);
-  if (!current) return;
+  return { current, days };
+}
 
+function solarPhase({ current, days }, now) {
+  if (!current) return;
   // Work in absolute seconds: DST and twilight across midnight need no offset arithmetic.
   const t = now / 1000;
   const span = 2 * 3600;
@@ -53,17 +56,34 @@ function solarPhase(daily, now, timeZone) {
   return "night";
 }
 
-export function resolvePhase({ override = "auto", now, scene, daily, timeZone }) {
+export const seasons = ["winter", "spring", "summer", "autumn"];
+
+export function stationTime({ override = "auto", now, scene, daily, timeZone, season }) {
+  const station = stations.find(s => s.scene === scene);
+  const zone = station?.timeZone ?? timeZone ?? "UTC";
+  const sun = sunTimes(daily, now, zone);
+  const clock = new Intl.DateTimeFormat("en-GB", {
+    timeZone: zone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const local = clock.format(now);
+  const month = Number(new Intl.DateTimeFormat("en-US", { timeZone: zone, month: "numeric" }).format(now));
+  const shift = station?.latitude < 0 ? 2 : 0;
+  const localSeason = seasons[(Math.floor(month / 3) + shift) % seasons.length];
+  if (season !== undefined && !seasons.includes(season)) throw new Error(`Unknown --season: ${season}`);
+  const hour = Number(local.slice(0, 2));
+  let phase = solarPhase(sun, now) ?? Object.keys(phases).findLast(key => phases[key].start <= hour) ?? "night";
   if (override !== "auto") {
     if (!Object.hasOwn(phases, override)) throw new Error(`Unknown --phase: ${override}`);
-    return override;
+    phase = override;
   }
-  const zone = stations.find(s => s.scene === scene)?.timeZone ?? timeZone ?? "UTC";
-  const solar = solarPhase(daily, now, zone);
-  if (solar) return solar;
-  const clock = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hour: "2-digit", hourCycle: "h23" });
-  const hour = Number(clock.format(now));
-  return Object.keys(phases).findLast(key => phases[key].start <= hour) ?? "night";
+  return {
+    phase, local, zone, country: station?.country, season: season ?? localSeason,
+    sunset: sun.current ? clock.format(sun.current.set * 1000) : null,
+  };
+}
+
+export function resolvePhase(options) {
+  return stationTime(options).phase;
 }
 
 export function workstationImage(image, { curves }) {

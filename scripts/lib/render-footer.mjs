@@ -2,6 +2,8 @@ import { randomSequence, repeat, svg } from "./svg.mjs";
 import { weatherCss, weatherLayer } from "./weather-layer.mjs";
 
 const css = `${weatherCss}
+  @keyframes rail { from { transform:translateX(-110px) } to { transform:translateX(820px) } }
+  @keyframes hoist { to { transform:translateX(-18px) } }
   @keyframes beacon { 0%,100% { opacity:.12 } 40% { opacity:.9 } }
   @keyframes shimmer { 0%,100% { opacity:.12 } 50% { opacity:.9; transform:translateX(5px) } }
   .beacon { animation:beacon 6s ease-in-out infinite }
@@ -9,7 +11,6 @@ const css = `${weatherCss}
 
 function city(p, random, scene) {
   if (scene === "jerusalem") return oldCity(p, random);
-  if (scene === "kyoto") return kyoto(p, random);
   const skyline = repeat(42, (i) => {
     const x = i * 20;
     const y = Math.max(19 + random(42), i >= 26 && i <= 30 ? 43 : 0);
@@ -43,28 +44,64 @@ function city(p, random, scene) {
     <path d="M-9 29h18M-12 52h24M-6 36l11 10M5 36l-11 10" stroke="${p.ledPrimary}" stroke-width="2"/>`,
   };
   if (!landmarks[scene]) return skyline + towers;
+  const train = scene === "sapporo" ? `<path d="M0 77h820" stroke="${p.textSecondary}" stroke-width="2"/>
+    <g fill="${p.textSecondary}"><g style="animation:rail 27s linear -9s infinite">
+      ${repeat(3, i => `<g transform="translate(${i * 35} 68)">
+        <path d="M0 0h30l4 4v4H0Z"/>
+        <path d="M3 3h26" stroke="${p.bg}" stroke-width="3" stroke-dasharray="4 2"/>
+        <path d="M0 6h33" stroke="${p.accentAlt}"/>
+      </g>`)}
+    </g></g>` : "";
   return skyline + towers + `<g transform="translate(572 0)" fill="${p.accentAlt}">
     ${landmarks[scene]}
     <rect class="pulse" x="-2" y="4" width="4" height="4" fill="${p.ledSecondary}"/>
-  </g>`;
+  </g>${train}`;
 }
 
-function kyoto(p, random) {
-  const houses = repeat(24, i => `<g transform="translate(${i * 35} ${54 + random(12)})">
-    <path fill="${p.surface}" d="M0 29V0h34v29Z"/>
-    <path fill="${p.bg}" d="M-4 3L6-7h21L38 3Z"/>
-    <path stroke="${p.ledSecondary}" stroke-width="7" stroke-dasharray="3 2" d="M5 10h23"/>
-  </g>`);
-  return `<path fill="${p.border}" d="M0 20L87 38 158 22 260 51 321 35 420 45 497 27 622 49 733 25 820 32V84H0Z"/>
-    ${houses}
-    <g transform="translate(627 0)">
-      <path stroke="${p.accentAlt}" stroke-width="3" d="M0 4v79"/>
-      ${repeat(5, i => `<g transform="translate(0 ${14 + i * 13})">
-        <path fill="${p.surfaceAlt}" d="M-14 6h28v11h-28Z"/>
-        <path stroke="${p.ledSecondary}" stroke-width="3" stroke-dasharray="4 2" d="M-11 11h22"/>
-        <path fill="${p.bg}" stroke="${p.accent}" d="M0 -3L${18 + 3 * i} 5l6-2-5 5h-${38 + 6 * i}l-5-5 6 2Z"/>
-      </g>`)}
+function kyoto(p, random, dark, season) {
+  const tile = dark ? p.bg : p.textPrimary;
+  const timber = dark ? p.surface : p.textSecondary;
+  const leaves = { spring: "#eaa4b5", summer: "#548463", autumn: "#ca633b", winter: "#b4cbdf" }[season];
+  const roofs = repeat(27, i => {
+    const x = i * 31;
+    const y = 53 + random(12) + (Math.abs(x - 625) < 60 ? 13 : 0);
+    return `<g transform="translate(${x} ${y})">
+      <path fill="${timber}" d="M0 0h32v31H0Z"/>
+      <path fill="${tile}" d="M-4 2l8-6v-2h21v2l10 6h-5v2H0V2Z"/>
+      <path stroke="#ffcf8a" stroke-width="5" stroke-dasharray="3 2" opacity="${i % 3 ? .8 : .35}" d="M5 9h18"/>
     </g>`;
+  });
+  const trees = [0, 56, 364, 568, 701, 804].map((x, i) => `<g transform="translate(${x} ${i % 2 ? 70 : 63})">
+    <path fill="${tile}" d="M-26 21V3h6v-7h10v-6H2v5h12v7h9v19Z"/>
+    <path fill="${leaves}" opacity=".8" d="M-22-1v-3h4v-3h5v2h4v-6h5v-2h6v4h6v3h6v3h5v4h-7v-3H6v3H0v-5h-6v3h-4v3h-7v-3Z"/>
+  </g>`).join("");
+
+  // Keep the floors connected behind the eaves, with a steeper crown on the top tier.
+  const tiers = repeat(5, i => {
+    const half = 8 + i;
+    const span = 16 + i * 2;
+    const peak = i === 0 ? -10 : -5;
+    return `<g transform="translate(0 ${24 + 11 * i})">
+      <rect x="-${half}" width="${half * 2}" height="13" fill="#813c2d"/>
+      <path stroke="#ffd68a" stroke-width="4" stroke-dasharray="2 2" d="M-${half - 2} 5h${2 * half - 4}"/>
+      <path stroke="${tile}" stroke-width="2" d="M-${half + 2} 8h${2 * half + 4}"/>
+      <g transform="scale(${span / 20} 1)">
+        <path fill="${tile}" d="M0 ${peak}Q10 0 20-3l-4 5h-32l-4-5Q-10 0 0 ${peak}Z"/>
+        <path fill="none" stroke="${p.textSecondary}" opacity=".6" d="M-20-3Q-10 0 0 ${peak}Q10 0 20-3"/>
+        <path stroke="#e09955" d="M-17 2h34"/>
+      </g>
+    </g>`;
+  });
+  return `<path fill="${p.border}" opacity=".7" d="M0 15L57 24 102 17 238 36 310 26 365 33 461 17 568 38 637 46 746 24 820 15V84H0Z"/>
+    <path fill="${timber}" opacity=".56" d="M0 34L86 44 167 30 242 48 296 41 422 53 506 37 614 59 737 46 820 31V84H0Z"/>
+    ${roofs}${trees}
+    <g id="yasaka-pagoda" transform="translate(642 0)" fill="${tile}">
+      <path fill="${p.textSecondary}" d="M-1 4h2v11h-2ZM-2 6h4v1h-4Zm0 3h4v1h-4Zm-1 3h6v1h-6Z"/>
+      <rect x="-1" y="3" width="2" height="2" fill="#ffc778"/>
+      ${tiers}
+      <path d="M-13 80v-2h26v2h5v3h-36v-3Z"/>
+    </g>
+    <path fill="${tile}" d="M0 83V73l43 4 61-6 64 8 63-6 102 4 75-7 126 8 108 2 96-4 82-8v15Z"/>`;
 }
 
 function oldCity(p, random) {
@@ -89,7 +126,13 @@ function oldCity(p, random) {
 
 function coastalLandmark(p, scene, random) {
   if (scene === "haifa") {
-    return `<g transform="translate(684 0)">
+    return `<g stroke="${p.textPrimary}" stroke-width="2" fill="none" transform="translate(149 14)">
+      <path d="M-4 36V14L4 0l33 14H-8L4 0l3 36m-11-9H7"/>
+      <g style="animation:hoist 13s ease-in-out infinite alternate">
+        <path d="M29 14v18"/>
+        <rect x="22" y="32" width="14" height="6" fill="${p.accentAlt}" stroke="none"/>
+      </g>
+    </g><g transform="translate(684 0)">
       <path fill="${p.surface}" d="M-28 58V32h56v26Z"/>
       <path fill="${p.ledSecondary}" d="M-24 32v-6h4v-7h5v-5h9v-3h5V5h2v6h5v3h9v5h5v7h4v6Z"/>
       <path stroke="${p.accent}" stroke-width="15" stroke-dasharray="4 4" d="M-22 44h44"/>
@@ -187,14 +230,21 @@ export function renderFooter(state) {
   const { palette: p, world, theme } = state;
   const random = randomSequence(411);
   const dark = theme === "dark";
-  const scene = world === "city" ? city(p, random, state.scene)
+  const scene = state.scene === "kyoto" ? kyoto(p, random, dark, state.clock.season)
+    : world === "city" ? city(p, random, state.scene)
     : world === "alpine" ? alpine(p, dark, random, state.scene)
     : coastal(p, dark, random, state.scene);
-  const status = `${state.station ?? world} · ${state.phase}`.toUpperCase();
+  const { country, sunset, local } = state.clock;
+  const status = [state.station ?? world, country].filter(Boolean).join(" / ").toUpperCase();
+  const fields = [
+    sunset && `SUNSET ${sunset}`,
+    `LOCAL ${local}`,
+    state.temp == null ? null : `${Math.round(state.temp)}°C`,
+  ].filter(Boolean);
   const [zenith, horizon] = state.lighting.sky;
   return svg({
     width: 820, height: 110, scale: 10,
-    title: `${status} · ${p.name}`, css,
+    title: `${status} · ${state.phase.toUpperCase()} · ${fields.join(" · ")}`, css,
     body: `<defs>
       <linearGradient id="sky" x2="0" y2="1">
         <stop stop-color="${zenith}"/><stop offset=".62" stop-color="${horizon}"/><stop offset="1" stop-color="${p.glow}"/>
@@ -207,9 +257,9 @@ export function renderFooter(state) {
       ${weatherLayer(state, 820, 84)}
       <rect y="83" width="820" height="27" fill="${p.bg}"/>
       <path d="M0 83h820" stroke="${p.border}"/>
-      <g font-size="11.5" fill="${p.textSecondary}">
-        <text x="14" y="101"><tspan fill="${p.accent}" font-weight="700">&gt;_</tspan> ${status}</text>
-        <text x="806" y="101" text-anchor="end">THEME: <tspan fill="${p.textPrimary}">${p.name.toUpperCase()}</tspan></text>
+      <g font-size="13" fill="${p.textSecondary}">
+        <text x="14" y="101"><tspan fill="${p.accent}" font-weight="700">&gt;_</tspan> <tspan fill="${p.textPrimary}">${status}</tspan> · ${state.phase.toUpperCase()}</text>
+        <text x="806" y="101" text-anchor="end">${fields.join("   ·   ")}</text>
       </g>
     </g>
     <rect x=".75" y=".75" width="818.5" height="108.5" rx="7" fill="none" stroke="${p.border}" stroke-width="1.5"/>`,

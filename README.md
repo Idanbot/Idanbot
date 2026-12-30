@@ -5,7 +5,7 @@
     <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=animated" width="820" alt="Idan's workstation with a view that changes with the weather and time of day"/>
   </picture>
   <br>
-  <sub><a href="./assets/scenes/README.md#weather-and-publishing">Ten rotating weather stations</a> &middot; Updated every 2 hours</sub>
+  <sub><a href="./assets/scenes/README.md#weather-and-publishing">Ten rotating weather stations</a> &middot; Two-hour schedule</sub>
 </p>
 
 <h1 align="center"><code>&gt;_ idanbot</code></h1>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  I'm a Cloud Architect and DevOps engineer. I build resilient deployment pipelines for AWS and Google Cloud, ship backend services and tinker with a self-hosted Kubernetes homelab.
+  I build cloud infrastructure and backend services across AWS and Google Cloud. At home, I run a Kubernetes cluster and build tools I use.
 </p>
 
 <p align="center">
@@ -86,16 +86,16 @@ A self-hosted task board with calendar scheduling and SQLite full-text search.
 <br>
 
 <p align="center">
-  <picture>
+  <a href="https://github.com/Idanbot/Idanbot/blob/generated-assets/generated/rotation.md"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-dark.svg?motion=animated#gh-dark-mode-only"/>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated" width="820" alt="On rotation: today's track and artist"/>
-  </picture>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/daily-rotation-light.svg?motion=animated" width="820" alt="On rotation: today's track and listening links"/>
+  </picture></a>
   <br>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-dark.svg?motion=animated#gh-dark-mode-only"/>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-light.svg?motion=animated#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-light.svg?motion=animated" width="820" alt="Pixel horizon and current palette"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-footer-light.svg?motion=animated" width="820" alt="Pixel horizon, station, sunset, local render time and temperature"/>
   </picture>
 </p>
 

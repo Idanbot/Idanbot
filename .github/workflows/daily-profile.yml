@@ -3,6 +3,8 @@ name: Daily profile
 on:
   schedule:
     - cron: "11 */2 * * *"
+    - cron: "41 */2 * * *"
+    - cron: "21 1-23/2 * * *"
   workflow_dispatch:
     inputs:
       phase_override:
@@ -48,12 +50,6 @@ jobs:
           node-version: "22"
           check-latest: true
 
-      - name: Test renderer
-        run: node --test
-
-      - name: Check stations, lighting, weather and themes
-        run: node scripts/check-profile.mjs
-
       - name: Checkout published assets and previous weather
         uses: actions/checkout@v6
         with:
@@ -61,6 +57,7 @@ jobs:
           path: generated-assets
 
       - name: Render daily profile
+        id: render
         env:
           WEATHER_LAT: ${{ vars.WEATHER_LAT }}
           WEATHER_LON: ${{ vars.WEATHER_LON }}
@@ -70,16 +67,29 @@ jobs:
           TEMP_OVERRIDE: ${{ inputs.temp_override }}
         run: |
           args=(--output-dir="$RUNNER_TEMP/profile" --weather="$WEATHER" --phase="$PHASE" --state-file=generated-assets/generated/weather.json)
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--scheduled); fi
           if [[ -n "$DATE_OVERRIDE" ]]; then args+=(--date="$DATE_OVERRIDE"); fi
           if [[ -n "$TEMP_OVERRIDE" ]]; then args+=(--temp="$TEMP_OVERRIDE"); fi
-          node scripts/render-profile.mjs "${args[@]}"
+          node scripts/render-profile.mjs "${args[@]}" --song-page=generated-assets/generated/rotation.md
+          if [[ -s "$RUNNER_TEMP/profile/profile-header-dark.svg" ]]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Test renderer
+        if: steps.render.outputs.publish == 'true'
+        run: node --test test/*.test.mjs
+
+      - name: Check stations, lighting, weather and themes
+        if: steps.render.outputs.publish == 'true'
+        run: node scripts/check-profile.mjs
 
       - name: Publish changed SVGs and weather state together
+        if: steps.render.outputs.publish == 'true'
         working-directory: generated-assets
         run: |
           mkdir -p generated/designs
           cp "$RUNNER_TEMP"/profile/*.svg generated/designs/
-          git add -- generated/designs/*.svg generated/weather.json
+          git add -- generated/designs/*.svg generated/weather.json generated/rotation.md
           if git diff --cached --quiet -- generated; then
             exit 0
           fi

@@ -117,7 +117,7 @@ test("the chosen station supplies its own sun times, independent of the track da
   assert.equal(next.station, "Kyoto");
   assert.equal(next.phase, "night");
   assert.equal(first.track, next.track);
-  const cached = await renderProfile({ ...options, fetchImpl: async () => readings(null), warn() {} });
+  const cached = await renderProfile({ ...options, fetchImpl: async () => readings(null), warn() {}, sleep() {} });
   assert.equal(cached.phase, "evening");
 });
 
@@ -125,7 +125,7 @@ test("a pinned city retains its scenery and local fallback without a first readi
   const result = await renderProfile({
     outputDir: await tempDir(t), now: new Date("2026-12-21T02:11Z"),
     env: { WEATHER_LAT: "32.7940", WEATHER_LON: "34.9896" },
-    fetchImpl: async () => new Response(null, { status: 503 }), warn() {},
+    fetchImpl: async () => new Response(null, { status: 503 }), warn() {}, sleep() {},
   });
   assert.equal(result.station, "Haifa");
   assert.equal(result.phase, "dawn");
@@ -148,6 +148,7 @@ test("one Open-Meteo reading drives the complete render", async (t) => {
     latitude: "0", longitude: "-65.5", timezone: "auto",
     current: "weather_code,temperature_2m",
     daily: "sunrise,sunset", timeformat: "unixtime", past_days: "1", forecast_days: "2",
+    hourly: "temperature_2m,precipitation_probability",
   });
   assert.ok(options.signal instanceof AbortSignal);
   assert.equal(result.weather, "thunderstorm");
@@ -195,14 +196,15 @@ test("skip unavailable and matching effects, even when WMO codes differ", async 
 
 test("each station keeps its own view, even when the weather suggests another world", async (t) => {
   const outputDir = await tempDir(t);
-  for (const { name, scene, world } of stations) {
+  for (const { name, scene, country, world } of stations) {
     const weather = world === "alpine" ? "clear" : "snow";
     const sources = new Set();
     for (const [phase, { mode }] of Object.entries(phases)) {
-      const result = await renderProfile({ outputDir, station: scene, weather, phase });
+      const result = await renderProfile({ outputDir, station: scene, weather, phase, season: "spring" });
       assert.equal(result.world, world);
       assert.equal(result.station, name);
-      const file = `${scene}-${mode}.webp`;
+      const solar = ["sunrise", "dusk"].includes(phase);
+      const file = `${scene}${scene === "kyoto" && solar ? "-spring" : ""}-${solar ? phase : mode}.webp`;
       const bytes = await readFile(join(scenes, file));
       assert.ok(bytes.length < 400_000, file);
       for (const theme of themes) {
@@ -211,7 +213,8 @@ test("each station keeps its own view, even when the weather suggests another wo
         assert.ok(header.includes(bytes.toString("base64")), file);
         if (theme === "dark") sources.add(header);
         assert.ok(header.includes(`${name.toUpperCase()} · ${weather.toUpperCase()}`), file);
-        assert.ok(footer.includes(`${name} · ${phase}`.toUpperCase()), file);
+        assert.ok(footer.includes(`${name} / ${country} · ${phase}`.toUpperCase()), file);
+        assert.ok(header.includes(`id="landscape-${scene}"`), file);
         assert.ok(footer.includes(palettes[weather][theme].border), file);
       }
     }
@@ -243,7 +246,7 @@ test("manual overrides never replace the last good reading during an outage", as
   assert.equal(stored.lastWeather, "fog");
   assert.deepEqual(stored.lastGood, { station: "Sapporo", weather: "snow", temp: 10 });
 
-  const stale = await renderProfile({ ...options, fetchImpl: async () => new Response(null, { status: 503 }) });
+  const stale = await renderProfile({ ...options, sleep() {}, fetchImpl: async () => new Response(null, { status: 503 }) });
   assert.equal(stale.weather, "snow");
   assert.equal(stale.scene, "sapporo");
   assert.equal(stale.world, "city");
@@ -267,7 +270,7 @@ test("corrupt persisted state cannot stop a first render or inject markup", asyn
   assert.equal(result.station, "Sapporo");
   assert.match(warnings[0], /unreadable weather state/);
   await writeFile(stateFile, JSON.stringify({ lastGood: { station: "<script>", weather: "snow", temp: 4 } }));
-  const fallback = await renderProfile({ ...options, fetchImpl: async () => readings(null) });
+  const fallback = await renderProfile({ ...options, sleep() {}, fetchImpl: async () => readings(null) });
   assert.equal(fallback.weather, "clear");
   assert.equal(fallback.temp, null);
 });
@@ -288,7 +291,7 @@ test("API errors, timeout and missing codes warn and fall back without inventing
     async () => Response.json({ current: { weather_code: 100 } }),
   ]) {
     const warnings = [];
-    const result = await resolveWeather({ env: {}, fetchImpl, warn: message => warnings.push(message) });
+    const result = await resolveWeather({ env: {}, fetchImpl, sleep() {}, warn: message => warnings.push(message) });
     assert.deepEqual(result, { weather: "clear", world: "coastal", temp: null });
     assert.equal(warnings.length, 1);
     assert.match(warnings[0], /Open-Meteo.*clear/);
@@ -340,7 +343,7 @@ for (const [weather, world] of Object.entries(worlds)) {
         const [, width, height] = svg.match(/^<svg [^>]*width="(\d+)" height="(\d+)"/);
         assert.ok(Number(width) >= 1920 && Number(height) >= 1080, file);
         assert.ok(svg.includes(palette.border), file);
-        assert.equal(svg.includes("19°C"), panel === "profile-header", file);
+        assert.equal(svg.includes("19°C"), panel !== "daily-rotation", file);
         assert.ok(svg.includes("@keyframes") && svg.includes("prefers-reduced-motion"), file);
         const markup = svg.replace(/;base64,[^"]+/, "");
         assert.ok(!/<script|(?:href|src)="https?:|url\(https?:|undefined|NaN/i.test(markup), file);
@@ -356,12 +359,13 @@ for (const [weather, world] of Object.entries(worlds)) {
           assert.ok(svg.includes('mask="url(#glass)"') && svg.includes('id="router"'));
           assert.ok(svg.includes(`href="${await loadScene(world, "dark", scenes)}"`));
           assert.ok(svg.includes(label) && svg.includes('id="room-light"'));
-          for (const sensor of ["logs", "history", "sample"]) assert.ok(svg.includes(`class="${sensor}"`));
+          assert.ok(!svg.includes('id="screens"'), "offline runs retain the unmodified monitors");
           assert.equal(svg.includes('class="drop"'), ["rain", "thunderstorm"].includes(weather));
           assert.equal(svg.includes('id="condensation"'), weather === "fog");
           assert.equal(svg.includes('class="bank"'), weather === "snow");
         } else if (panel === "profile-footer") {
-          assert.ok(svg.includes(palette.name.toUpperCase()));
+          assert.match(svg, /LOCAL \d\d:\d\d/);
+          assert.doesNotMatch(svg, /THEME:|SUNSET/);
         }
       }
     }
@@ -375,7 +379,7 @@ test("the CLI writes only the six README assets and re-renders identical inputs 
   // A single picture per panel prevents GitHub from showing both themes at once.
   assert.equal(readme.match(/<img [^>]*width="820"/g).length, Object.keys(panels).length);
   const run = () => promisify(execFile)(process.execPath, [
-    cli, `--output-dir=${dir}`, "--weather=rain", "--phase=dusk", "--date=1970-01-02", "--temp=0",
+    cli, `--output-dir=${dir}`, "--weather=rain", "--phase=dusk", "--at=1970-01-02T09:00:00Z", "--temp=0",
   ]);
   const { stdout } = await run();
   assert.ok(stdout.includes("dusk / city / rain / 0°C") && stdout.includes(tracks[1].track));
