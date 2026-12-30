@@ -1,12 +1,11 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "New York",
-    "weather": "clear",
-    "temp": 5.8
+    "station": "Tórshavn",
+    "weather": "partly_cloudy",
+    "temp": 4.2
   },
   "recent": [
-    "Tórshavn",
     "Haifa",
     "Kyoto",
     "Dubai",
@@ -15,7 +14,8 @@
     "Davos",
     "Tel Aviv",
     "Sapporo",
-    "New York"
+    "New York",
+    "Tórshavn"
   ],
   "rotation": {
     "slot": "2026-12-30T18:11:00.000Z",
