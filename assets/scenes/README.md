@@ -142,7 +142,8 @@ At 12 updates per day a full cycle takes 2.5 days. Missed slots cost no tracks.
 `rotation`. Retries and manual refreshes in the same slot keep the song,
 even if a weather outage requires a second render. GitHub Actions publishes
 this history, both player themes and the listening page in the same commit.
-The player links to that page for Apple Music and Spotify search.
+On the [listening page](https://github.com/Idanbot/Idanbot/blob/generated-assets/generated/rotation.md),
+the player and song title open the exact Spotify track. Apple Music is also linked.
 The [30 original pixel covers](../records/) use the corresponding catalog ID
 as a filename. No streaming service is contacted during rendering.
 

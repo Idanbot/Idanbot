@@ -9,15 +9,15 @@ export async function recordArt(track) {
 // Links embedded inside an SVG image aren't interactive on GitHub. The README
 // links to this stable file on generated-assets, published alongside the player.
 export function listeningPage(track) {
-  const link = `https://music.apple.com/us/song/${track.appleId}`;
-  const search = encodeURIComponent(`${track.artist} ${track.track}`);
+  const spotify = `https://open.spotify.com/track/${track.spotifyId}`;
+  const apple = `https://music.apple.com/us/song/${track.appleId}`;
   return `# On rotation
 
-[![${track.track} by ${track.artist}](./designs/daily-rotation-dark.svg)](${link})
+[![${track.track} by ${track.artist} on Spotify](./designs/daily-rotation-dark.svg)](${spotify})
 
-**${track.track}** · ${track.artist}
+[**${track.track}**](${spotify}) · ${track.artist}
 
-[Listen on Apple Music](${link}) · [Find on Spotify](https://open.spotify.com/search/${search})
+[Listen on Spotify](${spotify}) · [Apple Music](${apple})
 `;
 }
 

@@ -231,11 +231,17 @@ test("every station has four distinct views per season without falling back", as
 
 test("every track has a distinct local cover and the listening page points to the same track", async () => {
   assert.equal(new Set(tracks.map(t => t.appleId)).size, 30);
+  assert.equal(new Set(tracks.map(t => t.spotifyId)).size, tracks.length);
   for (const track of tracks) {
     const image = await recordArt(track);
     assert.match(image, /^data:image\/webp;base64,UklGR/);
     const page = listeningPage(track);
-    assert.ok(page.includes(track.track) && page.includes(track.artist));
+    assert.match(track.spotifyId, /^[A-Za-z0-9]{22}$/);
+    const spotify = `https://open.spotify.com/track/${track.spotifyId}`;
+    assert.ok(page.includes(`(./designs/daily-rotation-dark.svg)](${spotify})`));
+    assert.ok(page.includes(`[**${track.track}**](${spotify}) · ${track.artist}`));
+    assert.ok(page.includes(`[Listen on Spotify](${spotify})`));
+    assert.ok(!page.includes("open.spotify.com/search"));
     assert.ok(page.includes(`https://music.apple.com/us/song/${track.appleId}`));
   }
 });
