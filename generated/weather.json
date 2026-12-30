@@ -1,21 +1,21 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Davos",
-    "weather": "partly_cloudy",
-    "temp": 3.4
+    "station": "Tel Aviv",
+    "weather": "clear",
+    "temp": 16
   },
   "recent": [
     "Sapporo",
     "Tórshavn",
-    "Tel Aviv",
     "Haifa",
     "Kyoto",
     "New York",
     "Dubai",
     "Jerusalem",
     "Ushuaia",
-    "Davos"
+    "Davos",
+    "Tel Aviv"
   ],
-  "lastSuccessSlot": "2026-12-30T12:11:00.000Z"
+  "lastSuccessSlot": "2026-12-30T14:11:00.000Z"
 }
