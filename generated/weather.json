@@ -1,13 +1,12 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "rain",
   "lastGood": {
-    "station": "Jerusalem",
-    "weather": "partly_cloudy",
-    "temp": 8.8
+    "station": "Ushuaia",
+    "weather": "rain",
+    "temp": 5
   },
   "recent": [
     "Davos",
-    "Ushuaia",
     "Sapporo",
     "Tórshavn",
     "Tel Aviv",
@@ -15,6 +14,7 @@
     "Kyoto",
     "New York",
     "Dubai",
-    "Jerusalem"
+    "Jerusalem",
+    "Ushuaia"
   ]
 }
