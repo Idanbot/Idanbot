@@ -1,12 +1,12 @@
 [
-  { "name": "Sapporo", "country": "JP", "scene": "sapporo", "seasonal": ["winter"], "world": "city", "timeZone": "Asia/Tokyo", "latitude": 43.0618, "longitude": 141.3545 },
+  { "name": "Sapporo", "country": "JP", "scene": "sapporo", "world": "city", "timeZone": "Asia/Tokyo", "latitude": 43.0618, "longitude": 141.3545 },
   { "name": "Tel Aviv", "country": "IL", "scene": "tel-aviv", "world": "coastal", "timeZone": "Asia/Jerusalem", "latitude": 32.0853, "longitude": 34.7818 },
-  { "name": "Davos", "country": "CH", "scene": "davos", "seasonal": ["winter"], "world": "alpine", "timeZone": "Europe/Zurich", "latitude": 46.8027, "longitude": 9.8360 },
+  { "name": "Davos", "country": "CH", "scene": "davos", "world": "alpine", "timeZone": "Europe/Zurich", "latitude": 46.8027, "longitude": 9.8360 },
   { "name": "Ushuaia", "country": "AR", "scene": "ushuaia", "world": "coastal", "timeZone": "America/Argentina/Ushuaia", "latitude": -54.8019, "longitude": -68.3030 },
   { "name": "Jerusalem", "country": "IL", "scene": "jerusalem", "world": "city", "timeZone": "Asia/Jerusalem", "latitude": 31.7683, "longitude": 35.2137 },
   { "name": "Tórshavn", "country": "FO", "scene": "torshavn", "world": "coastal", "timeZone": "Atlantic/Faroe", "latitude": 62.0079, "longitude": -6.7900 },
   { "name": "Haifa", "country": "IL", "scene": "haifa", "world": "coastal", "timeZone": "Asia/Jerusalem", "latitude": 32.7940, "longitude": 34.9896 },
-  { "name": "Kyoto", "country": "JP", "scene": "kyoto", "solarSeasons": ["spring", "autumn", "winter"], "seasonal": ["summer", "autumn", "winter"], "world": "city", "timeZone": "Asia/Tokyo", "latitude": 35.0116, "longitude": 135.7681 },
+  { "name": "Kyoto", "country": "JP", "scene": "kyoto", "world": "city", "timeZone": "Asia/Tokyo", "latitude": 35.0116, "longitude": 135.7681 },
   { "name": "Dubai", "country": "AE", "scene": "dubai", "world": "city", "timeZone": "Asia/Dubai", "latitude": 25.2048, "longitude": 55.2708 },
-  { "name": "New York", "country": "US", "scene": "new-york", "seasonal": ["winter"], "world": "city", "timeZone": "America/New_York", "latitude": 40.7128, "longitude": -74.0060 }
+  { "name": "New York", "country": "US", "scene": "new-york", "world": "city", "timeZone": "America/New_York", "latitude": 40.7128, "longitude": -74.0060 }
 ]

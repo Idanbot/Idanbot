@@ -9,7 +9,7 @@ import tracks from "../config/tracks.json" with { type: "json" };
 import palettes from "../config/palettes.json" with { type: "json" };
 import { recordArt, renderMusicPlayer } from "./lib/render-music-player.mjs";
 import { worlds } from "./lib/weather.mjs";
-import { phases } from "./lib/daylight.mjs";
+import { phases, seasons } from "./lib/daylight.mjs";
 import { renderProfile } from "./render-profile.mjs";
 
 const dir = await mkdtemp(join(tmpdir(), "profile-visual-"));
@@ -25,20 +25,21 @@ try {
     precipitation_probability: [0, 0, 15, 20, 60, 95, 100, 98, 75, 20, 10, 0],
   };
   const codes = { clear: 0, partly_cloudy: 2, fog: 45, rain: 61, thunderstorm: 95, snow: 71 };
-  const samples = Math.max(stations.length, effects.length, times.length);
+  const samples = Math.max(stations.length, effects.length, times.length, seasons.length);
   for (let i = 0; i < samples; i++) {
     const phase = times[i % times.length];
+    const season = seasons[i % seasons.length];
     const weather = effects[i % effects.length];
     const station = stations[i % stations.length].scene;
     await renderProfile({
-      outputDir: dir, station, phase, now, stateFile: null, date: new Date(i * 86_400_000),
+      outputDir: dir, station, season, phase, now, stateFile: null, date: new Date(i * 86_400_000),
       fetchImpl: async () => Response.json({
         current: { temperature_2m: -12, weather_code: codes[weather] }, hourly,
         daily: { sunrise: [hour - 3600], sunset: [hour + 3600] },
       }),
     });
     for (const name of await readdir(dir)) {
-      cases[`${station}/${phase}/${weather}/${name}`] = await readFile(join(dir, name), "utf8");
+      cases[`${station}/${season}/${phase}/${weather}/${name}`] = await readFile(join(dir, name), "utf8");
     }
   }
   for (let i = samples; i < tracks.length; i++) {

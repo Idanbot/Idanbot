@@ -204,7 +204,7 @@ test("each station keeps its own view, even when the weather suggests another wo
       assert.equal(result.world, world);
       assert.equal(result.station, name);
       const solar = ["sunrise", "dusk"].includes(phase);
-      const file = `${scene}${scene === "kyoto" && solar ? "-spring" : ""}-${solar ? phase : mode}.webp`;
+      const file = `${scene}-spring-${solar ? phase : mode}.webp`;
       const bytes = await readFile(join(scenes, file));
       assert.ok(bytes.length < 400_000, file);
       for (const theme of themes) {
@@ -296,6 +296,21 @@ test("API errors, timeout and missing codes warn and fall back without inventing
     assert.equal(warnings.length, 1);
     assert.match(warnings[0], /Open-Meteo.*clear/);
   }
+});
+
+test("missing seasonal views keep the station and prefer the correct season", async (t) => {
+  const dir = await tempDir(t);
+  const warnings = [];
+  const clock = { phase: "sunrise", season: "winter" };
+  const load = () => loadScene("haifa", "light", dir, message => warnings.push(message), clock);
+  for (const file of ["coastal-light.webp", "haifa-summer-sunrise.webp"]) {
+    await copyFile(join(scenes, file), join(dir, file));
+  }
+  await load();
+  assert.match(warnings.at(-1), /Missing haifa-winter-sunrise; using haifa-summer-sunrise.webp/);
+  await copyFile(join(scenes, "haifa-winter-light.webp"), join(dir, "haifa-winter-light.webp"));
+  await load();
+  assert.match(warnings.at(-1), /Missing haifa-winter-sunrise; using haifa-winter-light.webp/);
 });
 
 test("invalid, oversize or missing images fall back to another scene in the same theme", async (t) => {

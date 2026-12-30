@@ -1,3 +1,4 @@
+import masks from "../../config/scene-masks.json" with { type: "json" };
 import { randomSequence, repeat } from "./svg.mjs";
 
 export const landscapeCss = `
@@ -39,11 +40,12 @@ function kyoto(season) {
 }
 
 // Positions use the workstation viewBox; the glass mask also clips moving objects.
-function landmark({ scene, clock, phase, lighting }) {
+function landmark({ scene, clock, lighting }) {
   const lit = lighting.mode === "dark";
+  const anchor = masks.landmarks[scene]?.[clock.season];
   switch (scene) {
     case "haifa":
-      return `<g transform="translate(604 183)" style="opacity:.92">
+      return `<g transform="translate(604 ${anchor.shipY})" style="opacity:.92">
         <g style="animation:crossing 75s linear -40s infinite alternate">
           <path d="M-4 0h49l-6 5H2Z" fill="#222e43"/>
           <path d="M0 0v-4h10v4m2 0v-6h12v6m2 0v-4h7v4" fill="#aa4831"/>
@@ -53,18 +55,19 @@ function landmark({ scene, clock, phase, lighting }) {
         </g>
       </g>`;
     case "tel-aviv":
-      return `<g transform="translate(322 308)">
+      return `<g transform="translate(322 350)">
         <g style="animation:crossing 56s ease-in-out -17s infinite alternate">
           <path fill="${lit ? "#d6dcee" : "#fff5e3"}" d="M-8 0L0-20V0ZM2 0V-16L9 0Z"/>
           <path d="M-12 2H12L8 6H-8Z" fill="#452b2c"/>
         </g>
-      </g>${ripples(264,330)}`;
+      </g>${ripples(264,365)}`;
     case "jerusalem":
       return `<g class="haze" fill="#fff6e7" opacity="${lit ? .1 : .36}">
         <path d="M577 106h24v-4h24v-4h34v4h46v4h21v3H577Zm233-18h48v-4h38v3h24v3H810Z"/>
       </g>${wink(1190,286,"#ffe39a")}${wink(1321,302,"#ffbf69",1.8)}`;
     case "sapporo":
-      return wink(1224,72,"#ff4433") + wink(1224,148,"#ffc48f",1.6);
+      return wink(anchor.towerX, anchor.antennaY, "#ff4433")
+        + wink(anchor.towerX, anchor.deckY, "#ffc48f", 1.6);
     case "davos":
       return `<path d="M430 88l670 122" stroke="#293549" stroke-width="1.6" opacity=".7"/>
         <g transform="translate(430 88)"><g style="animation:tram 41s linear -19s infinite alternate">
@@ -73,13 +76,15 @@ function landmark({ scene, clock, phase, lighting }) {
           <path d="M-10 14h8v8h-8Zm12 0h8v8H2Z" fill="${lit ? "#ffce78" : "#badaec"}"/>
         </g></g>`;
     case "kyoto": return kyoto(clock.season);
-    case "dubai":
+    case "dubai": {
+      const [x, y] = anchor.spire;
       return `<g stroke="#c9f5ff" fill="none" opacity=".76">
         ${repeat(7, i => `<path class="jet" d="M1132 409q${i * 4 - 12} -${94 - Math.abs(i - 3) * 18} ${i * 9 - 27} 0"
           stroke-width="2" style="animation-delay:-${i * .22}s"/>`)}
-      </g>${wink(1250,69,"#ff794a")}${repeat(7,i=>wink(1249,161+i*14,"#fff3c2",i*.14))}`;
+      </g>${wink(x, y, "#ff794a")}${repeat(7, i => wink(x, y + 92 + i * 14, "#fff3c2", i * .14))}`;
+    }
     case "new-york":
-      return `<g transform="translate(257 295) rotate(6)">
+      return `<g transform="translate(257 ${anchor.roadY}) rotate(6)">
         ${repeat(4,i=>`<g class="crossing" style="animation-duration:9s;animation-delay:-${i * 2.24}s">
           <path fill="${i%2 ? "#ffe4ae" : "#ff825e"}" d="M0 0h4v2H0Zm6 0h3v2H6Z"/>
         </g>`)}
@@ -89,8 +94,8 @@ function landmark({ scene, clock, phase, lighting }) {
         ${wink(0,0,"#ff654e")}
       </g></g>`;
     case "ushuaia": {
-      const y = phase === "sunrise" || phase === "dusk" ? 267 : 238;
-      return `<g transform="translate(1238 ${y})" style="animation:sweep 7s linear infinite">
+      const [x, y] = anchor.beacon;
+      return `<g transform="translate(${x} ${y})" style="animation:sweep 7s linear infinite">
         <path fill="#ffe69a" opacity="${lit ? .37 : .17}" d="M0 0l-245-36v56Z"/>
         <circle r="5" fill="#fffadb"/>
       </g>${ripples(264,399)}`;

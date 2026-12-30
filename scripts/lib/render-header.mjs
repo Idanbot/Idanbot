@@ -5,7 +5,7 @@ import masks from "../../config/scene-masks.json" with { type: "json" };
 import stations from "../../config/stations.json" with { type: "json" };
 import { conditions, escapeXml, repeat, svg } from "./svg.mjs";
 import { glassCss, glassDetails } from "./glass.mjs";
-import { skyLight, workstationImage } from "./daylight.mjs";
+import { seasons, skyLight, workstationImage } from "./daylight.mjs";
 import { landscape, landscapeCss } from "./landscape.mjs";
 import { ambientLight, monitors, workspaceCss } from "./workspace.mjs";
 import { weatherCss, weatherLayer } from "./weather-layer.mjs";
@@ -19,19 +19,19 @@ const formats = {
 
 export async function loadScene(requested, theme, dir = sceneDir, warn = console.warn, clock = {}) {
   const station = stations.find(s => s.scene === requested);
-  const order = new Set([requested, station?.world, "coastal", "city", "alpine"].filter(Boolean));
+  const worlds = new Set([station?.world ?? requested, "coastal", "city", "alpine"]);
   const candidates = [];
-  if (station && ["sunrise", "dusk"].includes(clock.phase)) {
-    if ((station.solarSeasons ?? station.seasonal)?.includes(clock.season)) {
-      candidates.push(`${requested}-${clock.season}-${clock.phase}`);
+  if (station) {
+    const season = seasons.includes(clock.season) ? clock.season : "summer";
+    const solar = ["sunrise", "dusk"].includes(clock.phase);
+    // Keep the correct season and landmark before trying other seasons or generic worlds.
+    for (const variant of new Set([season, "summer", ...seasons])) {
+      if (solar) candidates.push(`${requested}-${variant}-${clock.phase}`);
+      candidates.push(`${requested}-${variant}-${theme}`);
     }
-    candidates.push(`${requested}-${clock.phase}`);
-  }
-  if (station?.seasonal?.includes(clock.season)) {
-    candidates.push(`${requested}-${clock.season}-${theme}`);
   }
   for (const mode of [theme, theme === "dark" ? "light" : "dark"]) {
-    for (const scene of order) candidates.push(`${scene}-${mode}`);
+    for (const world of worlds) candidates.push(`${world}-${mode}`);
   }
   for (const base of candidates) {
     for (const [extension, valid] of Object.entries(formats)) {

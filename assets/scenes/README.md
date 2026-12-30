@@ -4,11 +4,19 @@ The renderer embeds one static WebP per header. SVG layers add glass effects,
 desk lighting, scrolling logs, charts, indicators and coffee steam. Rendering
 uses only Node.js 22. The separate visual checks use Chrome.
 
-The [rotating stations](../../config/stations.json) each have four painted
-views: `<scene>-light.webp`, `<scene>-dark.webp`, `<scene>-sunrise.webp` and
-`<scene>-dusk.webp`. The station determines
-the view, pixel horizon and local time. Both GitHub themes show the same time
-of day. GitHub's theme controls the frame, labels, player and footer palette.
+Each of the ten [rotating stations](../../config/stations.json) has 16 painted
+views: four seasons with four lighting conditions each, for 160 images total.
+Files follow `<scene>-<season>-<view>.webp`, for example `haifa-winter-sunrise.webp`.
+
+| View | Local phases |
+| --- | --- |
+| `light` | Daylight |
+| `dark` | Night, plus dawn, twilight and evening with SVG lighting |
+| `sunrise` | Sunrise |
+| `dusk` | Dusk |
+
+Both GitHub themes show the same season and time of day. GitHub's theme
+controls the frame, labels, player and footer palette.
 
 | Station ID | Panorama | Horizon |
 | --- | --- | --- |
@@ -23,13 +31,12 @@ of day. GitHub's theme controls the frame, labels, player and footer palette.
 | `dubai` | Burj Khalifa and Dubai Fountain | City |
 | `new-york` | Midtown Manhattan across the East River | City |
 
-The renderer picks the season from the station's local calendar, reversing
-the seasons for Ushuaia. This changes the landscape independently of the
-weather. Kyoto has four sets of foliage. Davos, Sapporo and New York have
-additional winter scenes. Other stations use seasonal light and vegetation
-where appropriate. The station list identifies seasonal overrides named
-`<scene>-<season>-<view>.webp`. Kyoto's base day/night views are spring,
-while its base sunrise/dusk views are summer.
+The renderer uses the station's local calendar. In the northern hemisphere
+winter starts in December, spring in March, summer in June and autumn in
+September. Ushuaia is six months out of phase. The season changes the
+landscape independently of the weather: for example, winter means greener
+terraces in Haifa and snow-covered mountains in Davos. Live weather effects
+are added on top.
 
 The [landscape layer](../../scripts/lib/landscape.mjs) runs behind the
 monitors. The footer adds the Sapporo train and Haifa harbor crane. Monitor
@@ -59,12 +66,16 @@ missing assets, and manual weather previews without a station:
   weather; the named occluder polygons cut holes for the foreground. LED and steam
   coordinates are centers. Monitor panels and cursors use top-left positions.
   Desk cutouts keep the window reflections off the hardware and chair.
+  If a landmark moves between seasons, adjust its animation anchor under
+  `landmarks` for that station and season.
 - Optimize the source image to **less than 400,000 bytes** before committing.
   The renderer checks file signatures and size in `.webp`, `.png`, `.jpg` order.
   The inline base64 in the resulting SVG is about a third larger.
-- If a station image is missing or unusable, the renderer tries its generic
-  world, another world in the same lighting, then the opposite lighting, with a warning. The palette and weather
-  stay unchanged. No usable images is a build error.
+- If a sunrise or dusk image is missing, the renderer tries the same station's
+  daylight or night view for that season. It then tries other seasons at that
+  station, starting with summer, before using generic worlds in the requested
+  or opposite lighting. A fallback emits a warning without changing the
+  weather or palette. No usable images is a build error.
 
 ## Rendering locally
 
@@ -100,9 +111,11 @@ its motion. The artwork also honors reduced-motion preferences.
   `.weather.json` in the output directory. Manual previews leave this history
   untouched unless you explicitly pass a state file.
 
-The offline browser check samples all stations, phases and effects across
-both themes, and checks every track and cover. It checks that the images decode, text fits and the window mask
-keeps weather off both monitors and the rack. Set `CHROME_BIN` if your
+The Node tests check every station, season and painted view for missing,
+duplicate or oversized files. The offline browser check samples all stations,
+seasons, phases and effects across both themes, and checks every track and
+cover. It checks that the images decode, text fits and the window mask keeps
+weather off both monitors and the rack. Set `CHROME_BIN` if your
 Chrome or Chromium executable is not named `google-chrome`.
 
 ## Weather and publishing

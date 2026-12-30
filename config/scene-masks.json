@@ -11,6 +11,38 @@
     "rack": [[1151, 406], [1272, 405], [1315, 423], [1315, 520], [1151, 510]],
     "rightSpeaker": [[1331, 404], [1363, 393], [1431, 398], [1431, 499], [1331, 500]]
   },
+  "landmarks": {
+    "dubai": {
+      "winter": { "spire": [1251, 64] },
+      "spring": { "spire": [1248, 64] },
+      "summer": { "spire": [1250, 68] },
+      "autumn": { "spire": [1222, 90] }
+    },
+    "haifa": {
+      "winter": { "shipY": 158 },
+      "spring": { "shipY": 170 },
+      "summer": { "shipY": 183 },
+      "autumn": { "shipY": 170 }
+    },
+    "new-york": {
+      "winter": { "roadY": 295 },
+      "spring": { "roadY": 269 },
+      "summer": { "roadY": 295 },
+      "autumn": { "roadY": 269 }
+    },
+    "sapporo": {
+      "winter": { "towerX": 1225, "antennaY": 78, "deckY": 153 },
+      "spring": { "towerX": 1240, "antennaY": 101, "deckY": 161 },
+      "summer": { "towerX": 1225, "antennaY": 78, "deckY": 153 },
+      "autumn": { "towerX": 1240, "antennaY": 76, "deckY": 130 }
+    },
+    "ushuaia": {
+      "winter": { "beacon": [1232, 282] },
+      "spring": { "beacon": [1235, 222] },
+      "summer": { "beacon": [1239, 265] },
+      "autumn": { "beacon": [1232, 259] }
+    }
+  },
   "hardwareLeds": {
     "rack": [[1252, 443], [1258, 443], [1264, 443], [1276, 443], [1252, 467], [1258, 467], [1264, 467], [1276, 467], [1252, 489], [1258, 489], [1264, 489], [1276, 489]],
     "pi": [[1363, 569], [1391, 592]],

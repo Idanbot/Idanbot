@@ -1,11 +1,14 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import test from "node:test";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import stations from "../config/stations.json" with { type: "json" };
 import tracks from "../config/tracks.json" with { type: "json" };
-import { stationTime } from "../scripts/lib/daylight.mjs";
+import { phases, seasons, stationTime } from "../scripts/lib/daylight.mjs";
+import { landscape } from "../scripts/lib/landscape.mjs";
+import { loadScene } from "../scripts/lib/render-header.mjs";
 import { listeningPage, recordArt } from "../scripts/lib/render-music-player.mjs";
 import { resolveWeather } from "../scripts/lib/weather.mjs";
 import { renderProfile, publicationSlot } from "../scripts/render-profile.mjs";
@@ -124,26 +127,41 @@ test("telemetry uses the station forecast and sunset in local time", async t => 
   assert.match(footer, /SUNSET 16:52 · LOCAL 17:11 · 12°C/);
 });
 
-test("seasons follow local dates and reverse south of the equator", async t => {
+test("seasons follow local dates and reverse south of the equator", () => {
   const boundary = new Date("2026-02-28T16:30Z");
   assert.equal(stationTime({ now: boundary, scene: "kyoto" }).season, "spring");
   assert.equal(stationTime({ now: boundary, scene: "new-york" }).season, "winter");
   assert.equal(stationTime({ now, scene: "ushuaia" }).season, "summer");
   assert.equal(stationTime({ now: new Date("2026-06-28"), scene: "ushuaia" }).season, "winter");
   assert.throws(() => stationTime({ now, season: "../bad" }), /--season/);
-  const outputDir = await tempDir(t);
-  for (const { scene, seasonal = [], solarSeasons = seasonal } of stations) {
-    for (const season of new Set([...seasonal, ...solarSeasons])) {
-      const samples = [];
-      if (seasonal.includes(season)) samples.push(["daylight", "light"], ["night", "dark"]);
-      if (solarSeasons.includes(season)) samples.push(["sunrise", "sunrise"], ["dusk", "dusk"]);
-      for (const [phase, mode] of samples) {
-        await renderProfile({ outputDir, station: scene, weather: "clear", season, phase });
-        const file = new URL(`../assets/scenes/${scene}-${season}-${mode}.webp`, import.meta.url);
-        const image = await readFile(file);
-        assert.ok(image.length < 400_000);
-        const svg = await readFile(join(outputDir, "profile-header-light.svg"), "utf8");
-        assert.ok(svg.includes(image.toString("base64")));
+});
+
+test("landmark animations have valid coordinates in every season and phase", () => {
+  for (const { scene } of stations) {
+    for (const season of seasons) {
+      for (const [phase, lighting] of Object.entries(phases)) {
+        const layer = landscape({ scene, clock: { season }, phase, lighting });
+        assert.doesNotMatch(layer, /undefined|NaN|Infinity/, `${scene}/${season}/${phase}`);
+      }
+    }
+  }
+});
+
+test("every station has four distinct views per season without falling back", async () => {
+  const views = { daylight: "light", night: "dark", sunrise: "sunrise", dusk: "dusk" };
+  const seen = new Set();
+  for (const { scene } of stations) {
+    for (const season of seasons) {
+      for (const [phase, view] of Object.entries(views)) {
+        const name = `${scene}-${season}-${view}.webp`;
+        const image = await readFile(new URL(`../assets/scenes/${name}`, import.meta.url));
+        assert.ok(image.length < 400_000, name);
+        const digest = createHash("sha256").update(image).digest("hex");
+        assert.ok(!seen.has(digest), `Duplicate artwork: ${name}`);
+        seen.add(digest);
+        const mode = phase === "night" || phase === "dusk" ? "dark" : "light";
+        const uri = await loadScene(scene, mode, undefined, assert.fail, { phase, season });
+        assert.ok(uri === `data:image/webp;base64,${image.toString("base64")}`, name);
       }
     }
   }
