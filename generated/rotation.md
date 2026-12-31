@@ -1,7 +1,7 @@
 # On rotation
 
-[![Seven Nation Army by The White Stripes on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/3dPQuX8Gs42Y7b454ybpMR)
+[![Go With the Flow by Queens of the Stone Age on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/0wzRcekWyVCSyPtlPOeJau)
 
-[**Seven Nation Army**](https://open.spotify.com/track/3dPQuX8Gs42Y7b454ybpMR) · The White Stripes
+[**Go With the Flow**](https://open.spotify.com/track/0wzRcekWyVCSyPtlPOeJau) · Queens of the Stone Age
 
-[Listen on Spotify](https://open.spotify.com/track/3dPQuX8Gs42Y7b454ybpMR) · [Apple Music](https://music.apple.com/us/song/1533513537)
+[Listen on Spotify](https://open.spotify.com/track/0wzRcekWyVCSyPtlPOeJau) · [Apple Music](https://music.apple.com/us/song/1440759940)
