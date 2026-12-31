@@ -3,6 +3,7 @@ import { randomSequence, repeat } from "./svg.mjs";
 export const weatherCss = `
   @keyframes drift { from { transform:translateX(-8%) } to { transform:translateX(8%) } }
   @keyframes shower { to { transform:translate(-48px, 180px) } }
+  @keyframes showerGust { to { transform:translate(-72px, 180px) } }
   @keyframes snowfall {
     0% { transform:translate(0, 0) }
     50% { transform:translate(17px, 90px) }
@@ -51,24 +52,27 @@ function fog(width, height) {
   )}`;
 }
 
-function precipitation(width, height, random, snow, storm) {
+function precipitation(width, height, random, snow, storm, wind) {
+  const gusty = !snow && wind != null && wind >= 25;
+  const skew = snow ? 0 : gusty ? -21.8 : -14.93;
+  const anim = snow ? "snowfall" : gusty ? "showerGust" : "shower";
   // Repeat each particle tile by exactly the distance it travels in one cycle.
   return repeat(2, (i) => {
     const count = snow ? 22 : storm ? 47 : 27;
-    const speed = snow ? [7.6, 4.6] : [.88, .56];
+    const speed = snow ? [7.6, 4.6] : gusty ? [.72, .46] : [.88, .56];
     const mark = snow
       ? (i ? "h4v4h-4Z" : "h2v2h-2Z")
       : (i ? "h2v15h-2Z" : "h2v8h-2Z");
     const tile = repeat(count, () => `M${random(234)} ${random(162)}${mark}`);
-    return `<defs><pattern id="fall${i}" width="240" height="180" patternUnits="userSpaceOnUse" patternTransform="skewX(${snow ? 0 : -14.93})">
+    return `<defs><pattern id="fall${i}" width="240" height="180" patternUnits="userSpaceOnUse" patternTransform="skewX(${skew})">
       <path fill="#ffffff" shape-rendering="crispEdges" d="${tile}"/>
     </pattern></defs>
-    <rect x="-24" y="-180" width="${width + 88}" height="${height + 180}" fill="url(#fall${i})"
-      opacity="${snow ? .67 + i * .26 : .35 + i * .3}" style="animation:${snow ? "snowfall" : "shower"} ${speed[i]}s linear infinite"/>`;
+    <rect x="-24" y="-180" width="${width + 112}" height="${height + 180}" fill="url(#fall${i})"
+      opacity="${snow ? .67 + i * .26 : .35 + i * .3}" style="animation:${anim} ${speed[i]}s linear infinite"/>`;
   });
 }
 
-export function weatherLayer({ weather, lighting, palette }, width, height) {
+export function weatherLayer({ weather, lighting, palette, wind }, width, height) {
   const random = randomSequence(896);
   const glint = `<path class="glint" d="M${width * .67} 0h${width * .05}l${-height * .55} ${height}h${-width * .05}Z" fill="#ffffff" fill-opacity=".11"/>`;
   switch (weather) {
@@ -79,12 +83,12 @@ export function weatherLayer({ weather, lighting, palette }, width, height) {
     case "fog":
       return `<rect width="${width}" height="${height}" fill="${palette.textSecondary}" opacity=".23"/>` + fog(width, height);
     case "snow":
-      return precipitation(width, height, random, true, false);
+      return precipitation(width, height, random, true, false, wind);
     case "rain":
     case "thunderstorm": {
       const storm = weather === "thunderstorm";
       const flash = `<rect class="flash" width="${width}" height="${height}" fill="#d7f8ff"/>`;
-      return precipitation(width, height, random, false, storm) + glint + (storm ? flash : "");
+      return precipitation(width, height, random, false, storm, wind) + glint + (storm ? flash : "");
     }
   }
 }

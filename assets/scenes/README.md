@@ -1,7 +1,12 @@
 # Workstation scenes
 
-The renderer embeds one static WebP per header. SVG layers add glass effects,
-desk lighting, scrolling logs, charts, indicators and coffee steam. Rendering
+The renderer composites two right-sized WebP layers per header: a shared
+alpha-cutout room foreground (`room-dark.webp` or `room-light.webp`, `1640 x 700`)
+layered cleanly over a window-only panorama (`1128 x 408`, 2× Retina for
+GitHub's `820 x 350` display). SVG layers sandwich sky lighting, animated
+landmarks, weather and glass effects behind the foreground, then animate both
+monitors (in-place IDE/mesh telemetry + a 3-view CSS tab carousel), desk
+reflections, bookshelf lamp glow, hardware LEDs and coffee steam. Rendering
 uses only Node.js 22. The separate visual checks use Chrome.
 
 Each of the ten [rotating stations](../../config/stations.json) has 16 painted
@@ -54,23 +59,26 @@ missing assets, and manual weather previews without a station:
 
 ## Replacing the artwork
 
-- Use **3280 x 1400** raster images. This is exactly twice the **1640 x 700**
-  SVG coordinate system in each dimension, displayed at **820 x 350** on GitHub.
-  Keep the 82:35 aspect ratio to avoid cropping. The player and horizon are
-  entirely vector; their viewBoxes are 820 x 132 and 820 x 110.
-- Keep the camera and desk fixed. Swap the view inside the three panes, leaving
-  the monitors, arms, speakers and rack in front. Do not bake in weather effects
-  or labels. Dark is night and light is day.
+- Generate **window-only panoramas** using the locked camera & landmark prompt
+  manifest in [scene-prompts.json](../../config/scene-prompts.json), then run
+  `python3 scripts/split-scenes.py --panorama input.png --out assets/scenes/<name>.webp`
+  to resize and optimize to **1128 x 408** WebP (typically **60–115 KB**, well
+  under the 200 KB budget). Legacy full-frame `1640 x 700` or `3280 x 1400`
+  images remain supported automatically.
+- The two shared foreground layers (`room-dark.webp`, `room-light.webp`) are
+  `1640 x 700` RGBA WebP images with transparent window panes; `scripts/split-scenes.py`
+  can regenerate them from any full-frame set and cleans static mug steam.
+- The stack rack (`820 x 174`), player (`820 x 132`) and horizon (`820 x 110`)
+  are entirely vector, rendered at 2× (`scale = 2`).
 - [scene-masks.json](../../config/scene-masks.json) uses **1640 x 700** coordinates.
-  Divide measurements on the full raster by two. White window rectangles admit
-  weather; the named occluder polygons cut holes for the foreground. LED and steam
-  coordinates are centers. Monitor panels and cursors use top-left positions.
-  Desk cutouts keep the window reflections off the hardware and chair.
-  If a landmark moves between seasons, adjust its animation anchor under
-  `landmarks` for that station and season.
-- Optimize the source image to **less than 400,000 bytes** before committing.
-  The renderer checks file signatures and size in `.webp`, `.png`, `.jpg` order.
-  The inline base64 in the resulting SVG is about a third larger.
+  White window rectangles and occluder polygons serve as both the weather mask
+  and fallback for full-frame images. LED and steam coordinates are centers.
+  Monitor panels use top-left positions. Desk cutouts keep window reflections
+  off the hardware and chair. If a landmark moves between seasons, adjust its
+  animation anchor under `landmarks` for that station and season.
+- Optimize panoramas to **less than 200,000 bytes** (400,000 bytes hard cap)
+  before committing. The renderer checks file signatures and size in `.webp`,
+  `.png`, `.jpg` order.
 - If a sunrise or dusk image is missing, the renderer tries the same station's
   daylight or night view for that season. It then tries other seasons at that
   station, starting with summer, before using generic worlds in the requested

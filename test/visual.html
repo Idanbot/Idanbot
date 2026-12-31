@@ -20,7 +20,7 @@ function checkText(root) {
   root.style.height = `${root.viewBox.baseVal.height}px`;
   document.body.appendChild(root);
   for (const text of root.querySelectorAll("text")) {
-    if (text.closest(".logs")) continue; // The log intentionally scrolls beyond its viewport.
+    if (text.closest(".logs, .scroll-stream")) continue; // Scrolling feeds intentionally exceed their viewport.
     const box = text.getBoundingClientRect();
     const panel = text.closest("svg").getBoundingClientRect();
     if (!box.width || box.left < panel.left - 1 || box.right > panel.right + 1 ||

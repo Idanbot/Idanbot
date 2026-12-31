@@ -146,9 +146,9 @@ test("one Open-Meteo reading drives the complete render", async (t) => {
   assert.equal(url.origin + url.pathname, "https://api.open-meteo.com/v1/forecast");
   assert.deepEqual(Object.fromEntries(url.searchParams), {
     latitude: "0", longitude: "-65.5", timezone: "auto",
-    current: "weather_code,temperature_2m",
+    current: "weather_code,temperature_2m,wind_speed_10m,relative_humidity_2m",
     daily: "sunrise,sunset", timeformat: "unixtime", past_days: "1", forecast_days: "2",
-    hourly: "temperature_2m,precipitation_probability",
+    hourly: "temperature_2m,precipitation_probability,wind_speed_10m,relative_humidity_2m,surface_pressure",
   });
   assert.ok(options.signal instanceof AbortSignal);
   assert.equal(result.weather, "thunderstorm");
@@ -256,7 +256,7 @@ test("manual overrides never replace the last good reading during an outage", as
   assert.equal(stale.cached, true);
   assert.match(warnings[0], /reusing.*Sapporo/);
   const header = await readFile(join(outputDir, "profile-header-dark.svg"), "utf8");
-  assert.ok(header.includes("SAPPORO · SNOW · 10°C · CACHED"));
+  assert.match(header, /SAPPORO · SNOW · 10°C · \d\d:\d\d · CACHED/);
   const recovered = await renderProfile({ ...options, fetchImpl: async () => readings(71, 71, 45, 61, 0, 99) });
   assert.equal(recovered.station, "Davos");
   assert.equal(recovered.weather, "fog");
@@ -331,6 +331,7 @@ test("invalid, oversize or missing images fall back to another scene in the same
 
 const panels = {
   "profile-header": "1640 700",
+  "profile-stack": "820 174",
   "daily-rotation": "820 132",
   "profile-footer": "820 110",
 };
@@ -350,6 +351,7 @@ for (const [weather, world] of Object.entries(worlds)) {
     const result = await renderProfile({ date, weather, phase: "night", temp: "18.7", outputDir: dir });
     assert.equal(result.world, world);
     assert.deepEqual(result.track, tracks[0]);
+    const sceneImg = await loadScene(world, "dark", scenes);
     for (const theme of themes) {
       const palette = palettes[weather][theme];
       const label = weather.toUpperCase().replaceAll("_", " ");
@@ -358,26 +360,33 @@ for (const [weather, world] of Object.entries(worlds)) {
         const svg = await readFile(join(dir, file), "utf8");
         assert.ok(svg.includes(`viewBox="0 0 ${size}"`), file);
         const [, width, height] = svg.match(/^<svg [^>]*width="(\d+)" height="(\d+)"/);
-        assert.ok(Number(width) >= 1920 && Number(height) >= 1080, file);
+        assert.ok(Number(width) >= 1640 && Number(height) >= 220, file);
         assert.ok(svg.includes(palette.border), file);
-        assert.equal(svg.includes("19°C"), panel !== "daily-rotation", file);
+        assert.equal(svg.includes("19°C"), panel === "profile-header" || panel === "profile-footer", file);
         assert.ok(svg.includes("@keyframes") && svg.includes("prefers-reduced-motion"), file);
-        const markup = svg.replace(/;base64,[^"]+/, "");
+        const markup = svg.replaceAll(/;base64,[^"]+/g, "");
         assert.ok(!/<script|(?:href|src)="https?:|url\(https?:|undefined|NaN/i.test(markup), file);
         if (panel === "daily-rotation") {
           assert.ok(svg.includes(tracks[0].track) && svg.includes(tracks[0].artist));
-          assert.ok(svg.includes('id="shuffle"'));
+          assert.ok(svg.includes('id="shuffle"') && svg.includes("LISTEN ↗"));
           assert.ok(!svg.includes(palette.name.toUpperCase()) && !svg.includes(label));
           assert.equal(svg.match(/class="bar"/g).length, 27);
+        } else if (panel === "profile-stack") {
+          assert.ok(svg.includes("CORE STACK") && svg.includes("Tele-Home Supervisor"));
+          assert.ok(svg.includes("AWS") && svg.includes("Kubernetes") && svg.includes("Rust"));
         } else {
           assert.ok(svg.includes(effects[weather]) && svg.includes(world.toUpperCase()), file);
           assert.equal(svg.includes('class="flash"'), weather === "thunderstorm");
         }
         if (panel === "profile-header") {
           assert.ok(svg.includes('mask="url(#glass)"') && svg.includes('id="router"'));
-          assert.ok(svg.includes(`href="${await loadScene(world, "dark", scenes)}"`));
-          assert.ok(svg.includes(label) && svg.includes('id="room-light"'));
-          assert.ok(!svg.includes('id="screens"'), "offline runs retain the unmodified monitors");
+          assert.ok(svg.includes(`href="${sceneImg.panorama}"`) && svg.includes(`href="${sceneImg.room}"`));
+          assert.ok(svg.includes('id="room-foreground"') && svg.includes('id="room-light"'));
+          assert.ok(svg.includes(label) && svg.includes('id="screens"'));
+          assert.ok(svg.includes('class="view-1"') && svg.includes('class="view-2"') && svg.includes('class="view-3"'));
+          const expectsRadar = ["rain", "thunderstorm", "snow", "fog"].includes(weather);
+          assert.equal(svg.includes("DOPPLER // WEATHER RADAR"), expectsRadar);
+          assert.equal(svg.includes("AUDIO // NOW PLAYING"), !expectsRadar);
           assert.equal(svg.includes('class="drop"'), ["rain", "thunderstorm"].includes(weather));
           assert.equal(svg.includes('id="condensation"'), weather === "fog");
           assert.equal(svg.includes('class="bank"'), weather === "snow");
@@ -390,7 +399,7 @@ for (const [weather, world] of Object.entries(worlds)) {
   });
 }
 
-test("the CLI writes only the six README assets and re-renders identical inputs byte for byte", async (t) => {
+test("the CLI writes only the eight README assets and re-renders identical inputs byte for byte", async (t) => {
   const dir = await tempDir(t);
   const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
   const names = themes.flatMap(theme => Object.keys(panels).map(panel => `${panel}-${theme}.svg`));

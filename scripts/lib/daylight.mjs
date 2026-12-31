@@ -94,8 +94,19 @@ export function workstationImage(image, { curves }) {
       </feComponentTransfer>
     </filter>
   </defs>` : "";
+  const attr = curves ? 'filter="url(#exposure)"' : "";
+  if (typeof image === "object" && image.room) {
+    return `${filter}<image x="256" y="60" width="1128" height="408" preserveAspectRatio="xMidYMid slice"
+    ${attr} href="${image.panorama}"/>`;
+  }
+  const href = typeof image === "object" ? image.panorama : image;
   return `${filter}<image width="1640" height="700" preserveAspectRatio="xMidYMid slice"
-    ${curves ? 'filter="url(#exposure)"' : ""} href="${image}"/>`;
+    ${attr} href="${href}"/>`;
+}
+
+export function roomForeground(image) {
+  if (typeof image !== "object" || !image.room) return "";
+  return `<image id="room-foreground" width="1640" height="700" href="${image.room}"/>`;
 }
 
 // Keep the horizon glow inside the glass and below the weather layer.

@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { escapeXml, repeat, svg } from "./svg.mjs";
+import { escapeXml, randomSequence, repeat, svg } from "./svg.mjs";
 
 export async function recordArt(track) {
   const file = new URL(`../../assets/records/${track.appleId}.webp`, import.meta.url);
@@ -61,11 +61,17 @@ function rackEar(p, x) {
   </g>`;
 }
 
-function waveform(p) {
+function waveform(p, seed = 411) {
+  const random = randomSequence((Number(seed) >>> 0) || 411);
+  const phase = (random(628) / 100);
+  const freq = 0.85 + random(90) / 100;
   const bars = repeat(27, (i) => {
     const envelope = Math.sin(i * Math.PI / 26);
-    const h = Math.round(6 + 45 * envelope * (.28 + .72 * Math.abs(Math.sin(1.29 * i))));
-    return `<rect class="bar" x="${548 + 7.5 * i}" y="${50 - h / 2}" width="5" height="${h}" rx="2.5" style="animation-duration:${940 + i * 149 % 980}ms;animation-delay:-${i * 217}ms"/>`;
+    const shape = .24 + .76 * Math.abs(Math.sin(freq * i + phase)) * (.72 + random(28) / 100);
+    const h = Math.round(6 + 45 * envelope * shape);
+    const dur = 860 + (i * 149 + random(240)) % 980;
+    const delay = i * 193 + random(300);
+    return `<rect class="bar" x="${548 + 7.5 * i}" y="${50 - h / 2}" width="5" height="${h}" rx="2.5" style="animation-duration:${dur}ms;animation-delay:-${delay}ms"/>`;
   });
   return `<defs>
     <linearGradient id="spectrum" gradientUnits="userSpaceOnUse" x1="548" x2="748">
@@ -91,12 +97,13 @@ export function renderMusicPlayer(state, track, cover) {
   const p = state.palette;
   const { title, size } = fitTitle(track.track);
   return svg({
-    width: 820, height: 132, scale: 10,
+    width: 820, height: 132, scale: 2,
     title: `On rotation: ${track.track} by ${track.artist}`, css,
     body: `<defs>
       <linearGradient id="chassis" x2="0" y2="1">
         <stop stop-color="${p.surfaceAlt}"/><stop offset=".4" stop-color="${p.surface}"/><stop offset="1" stop-color="${p.surfaceAlt}"/>
       </linearGradient>
+      <clipPath id="cover-clip"><rect x="68" y="24" width="84" height="84" rx="5"/></clipPath>
     </defs>
     <rect x="1" y="1" width="818" height="130" rx="7" fill="url(#chassis)" stroke="${p.border}" stroke-width="2"/>
     ${rackEar(p, 19)}${rackEar(p, 801)}
@@ -107,9 +114,13 @@ export function renderMusicPlayer(state, track, cover) {
       <rect x="57" y="13" width="466" height="106" rx="7"/>
       <rect x="533" y="13" width="228" height="106" rx="7"/>
     </g>
-    ${cover ? `<image x="68" y="24" width="84" height="84" href="${cover}"/>` : ""}
+    ${cover ? `<image x="68" y="24" width="84" height="84" clip-path="url(#cover-clip)" href="${cover}"/><rect x="68" y="24" width="84" height="84" rx="5" fill="none" stroke="${p.border}" stroke-opacity=".75"/>` : ""}
     <circle cx="170" cy="34" r="3.6" fill="${p.accent}"/>
     <text x="181" y="38" font-size="12" font-weight="bold" fill="${p.accent}">ON ROTATION</text>
+    <g transform="translate(410 24)">
+      <rect width="64" height="18" rx="4" fill="${p.surfaceAlt}" stroke="${p.border}" stroke-opacity=".7"/>
+      <text x="32" y="12.5" text-anchor="middle" font-size="9.5" fill="${p.textSecondary}">LISTEN ↗</text>
+    </g>
     <g id="shuffle" transform="translate(484 26) scale(2)" shape-rendering="crispEdges" fill="${p.accent}">
       <path d="M0 1h3v1H0zM3 2h1v1H3zM4 3h1v1H4zM6 5h1v1H6zM7 6h3v1H7z"/>
       <path d="M0 6h3v1H0zM3 5h1v1H3zM4 4h1v1H4zM5 3h1v1H5zM6 2h1v1H6zM7 1h3v1H7z"/>
@@ -121,6 +132,6 @@ export function renderMusicPlayer(state, track, cover) {
     </svg>
     <rect x="166" y="102" width="${titleWidth}" height="3" fill="${p.surfaceAlt}" rx="1.5"/>
     <rect class="progress" x="166" y="102" width="${titleWidth}" height="3" fill="${p.accent}" rx="1.5"/>
-    ${waveform(p)}`,
+    ${waveform(p, track.appleId)}`,
   });
 }

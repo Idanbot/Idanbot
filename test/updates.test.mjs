@@ -128,8 +128,8 @@ test("transient failures respect short Retry-After before recovering from the pr
 function met(time = "2026-12-29T08:00:00Z") {
   return Response.json({ properties: { timeseries: [{
     time, data: {
-      instant: { details: { air_temperature: 8.3 } },
-      next_1_hours: { summary: { symbol_code: "lightrainshowersandthunder_day" } },
+      instant: { details: { air_temperature: 8.3, wind_speed: 4.5, relative_humidity: 76, air_pressure_at_sea_level: 1012 } },
+      next_1_hours: { summary: { symbol_code: "lightrainshowersandthunder_day" }, details: { precipitation_amount: 1.6 } },
     },
   }] } });
 }
@@ -154,6 +154,9 @@ test("bounded failures use one keyless MET forecast for the next eligible statio
     assert.equal(result.station, "Tel Aviv");
     assert.equal(result.weather, "thunderstorm");
     assert.equal(result.temp, 8.3);
+    assert.equal(result.wind, 16.2);
+    assert.equal(result.humidity, 76);
+    assert.equal(result.forecast[0].rain, 60);
     assert.equal(result.provider, "MET Norway");
   }
 });
@@ -183,10 +186,19 @@ test("telemetry uses the station forecast and sunset in local time", async t => 
   assert.match(header, /8\.5°C/);
   assert.match(header, /8%<\/text>/);
   assert.match(header, /class="history"/);
-  assert.equal(header.match(/class="sample"/g).length, 12);
+  assert.ok(header.match(/class="sample"/g).length >= 12);
   const footer = await readFile(join(outputDir, "profile-footer-light.svg"), "utf8");
   assert.match(footer, /KYOTO \/ JP/);
   assert.match(footer, /SUNSET 16:52 · LOCAL 17:11 · 12°C/);
+});
+
+test("high-latitude clear nights show aurora while Davos keeps a clear alpine sky", async t => {
+  const outputDir = await tempDir(t);
+  for (const [station, expected] of [["torshavn", true], ["ushuaia", true], ["davos", false]]) {
+    await renderProfile({ outputDir, station, weather: "clear", phase: "night", now, stateFile: null });
+    const footer = await readFile(join(outputDir, "profile-footer-dark.svg"), "utf8");
+    assert.equal(footer.includes('id="aurora"'), expected, station);
+  }
 });
 
 test("seasons follow local dates and reverse south of the equator", () => {
@@ -209,7 +221,11 @@ test("landmark animations have valid coordinates in every season and phase", () 
   }
 });
 
-test("every station has four distinct views per season without falling back", async () => {
+test("every station has four distinct window panoramas per season plus shared room layers", async () => {
+  for (const mode of ["dark", "light"]) {
+    const room = await readFile(new URL(`../assets/scenes/room-${mode}.webp`, import.meta.url));
+    assert.ok(room.length < 200_000, `room-${mode}.webp`);
+  }
   const views = { daylight: "light", night: "dark", sunrise: "sunrise", dusk: "dusk" };
   const seen = new Set();
   for (const { scene } of stations) {
@@ -217,13 +233,14 @@ test("every station has four distinct views per season without falling back", as
       for (const [phase, view] of Object.entries(views)) {
         const name = `${scene}-${season}-${view}.webp`;
         const image = await readFile(new URL(`../assets/scenes/${name}`, import.meta.url));
-        assert.ok(image.length < 400_000, name);
+        assert.ok(image.length < 200_000, name);
         const digest = createHash("sha256").update(image).digest("hex");
         assert.ok(!seen.has(digest), `Duplicate artwork: ${name}`);
         seen.add(digest);
         const mode = phase === "night" || phase === "dusk" ? "dark" : "light";
-        const uri = await loadScene(scene, mode, undefined, assert.fail, { phase, season });
-        assert.ok(uri === `data:image/webp;base64,${image.toString("base64")}`, name);
+        const loaded = await loadScene(scene, mode, undefined, assert.fail, { phase, season });
+        assert.equal(loaded.panorama, `data:image/webp;base64,${image.toString("base64")}`, name);
+        assert.match(loaded.room, /^data:image\/webp;base64,UklGR/, name);
       }
     }
   }

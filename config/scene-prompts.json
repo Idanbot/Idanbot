@@ -1,0 +1,71 @@
+{
+  "$schema_note": "Canonical prompt manifest for generating window-only station panoramas (1128x408 @ 2x Retina, or 2256x816 master). Generate ONLY the outdoor panorama without room/desk/monitors; scripts/split-scenes.py composites and optimizes against room-dark.webp / room-light.webp.",
+  "canvas": {
+    "window": { "x": 256, "y": 60, "width": 1128, "height": 408 },
+    "targetResolution": [1128, 408],
+    "masterResolution": [2256, 816],
+    "format": "webp",
+    "maxBytes": 200000
+  },
+  "styleBase": "Crisp stylized 2D digital illustration with clean dark outlines and subtle pixel-art texture, wide architectural panorama viewed from an elevated apartment window, rich atmospheric depth, no interior window frames, no monitors, no text, no weather precipitation or rain streaks, no HUD labels.",
+  "compositionRules": [
+    "Lock the horizon line at ~58% from the top of the 1128x408 panorama so foreground monitors sit below the skyline silhouette.",
+    "Place the signature city landmark in the right third (normalized x: 0.78-0.90) so it frames cleanly inside the right window pane.",
+    "Keep the center third (x: 0.28-0.72) open sky and midground skyline so the curved ultrawide monitor does not hide the primary landmark.",
+    "Reuse the summer-light silhouette via ControlNet edge/depth lock when generating the other 3 seasons and 3 lighting views so landmark coordinates never drift."
+  ],
+  "lighting": {
+    "light": "Bright clear midday daylight, crisp blue sky with soft scattered wisps, clean sunlit architectural facades, natural shadows.",
+    "dark": "Clear deep midnight navy sky sprinkled with faint stars, glowing warm amber interior windows, illuminated landmarks and street lamps.",
+    "sunrise": "Early golden sunrise, pastel peach and violet-blue gradient sky, low warm sun near the left-center horizon casting long rose-gold highlights.",
+    "dusk": "Dramatic magenta, deep purple and tangerine sunset sky, low warm glow toward the right-center horizon, city lights and landmark uplighting just switching on."
+  },
+  "seasons": {
+    "winter": "Crisp winter atmosphere; snow-dusted rooftops and evergreens for alpine/northern cities, lush winter greenery for Mediterranean climates.",
+    "spring": "Fresh spring foliage and blossoms (sakura pink in Japan, flowering coastal shrubs in Mediterranean and southern cities).",
+    "summer": "Vibrant high-summer foliage, bright sun-drenched water and warm Mediterranean/coastal tones.",
+    "autumn": "Rich autumn maple reds, amber and copper foliage framing the edges and hills."
+  },
+  "stations": {
+    "sapporo": {
+      "subject": "Odori Park boulevard in Sapporo looking toward the Sapporo TV Tower centered in the right third, flanked by modern Hokkaido city blocks and distant mountains.",
+      "landmarkAnchor": { "x": 1225, "antennaY": 78, "deckY": 153 }
+    },
+    "tel-aviv": {
+      "subject": "Tel Aviv Mediterranean beachfront promenade curving into the distance, modern white Bauhaus and glass beachfront hotels on the right, calm turquoise sea and sailboats on the left.",
+      "landmarkAnchor": { "sailY": 350 }
+    },
+    "davos": {
+      "subject": "Panoramic Swiss Alpine valley of Davos with jagged peaks across the skyline, chalet roofs below, and the tall pointed church spire with clock face positioned in the right third.",
+      "landmarkAnchor": { "cableStart": [430, 88] }
+    },
+    "ushuaia": {
+      "subject": "Beagle Channel waters with rugged snow-capped Martial Mountains spanning the backdrop, colorful Patagonian town roofs on the shore, and the iconic red-and-white Les Éclaireurs lighthouse on a rocky islet in the right third.",
+      "landmarkAnchor": { "beacon": [1235, 265] }
+    },
+    "jerusalem": {
+      "subject": "Jerusalem stone skyline overlooking the Old City walls, olive-lined hills, and the golden Dome of the Rock framed prominently in the right third.",
+      "landmarkAnchor": { "domeLights": [[1190, 286], [1321, 302]] }
+    },
+    "torshavn": {
+      "subject": "Tórshavn harbor in the Faroe Islands with steep emerald volcanic headlands, North Atlantic fjord waters, and traditional red and black timber houses with grass-turf roofs in the right third.",
+      "landmarkAnchor": { "waterY": 375 }
+    },
+    "haifa": {
+      "subject": "Sweeping vista of Haifa Bay and container port curving along the Mediterranean on the left, Mount Carmel terraced Bahá'í Gardens and the golden Shrine of the Báb framed in the right third.",
+      "landmarkAnchor": { "shipY": 170 }
+    },
+    "kyoto": {
+      "subject": "Higashiyama district tiled wooden machiya rooftops descending toward mist-blue Kyoto mountains, with the five-story Yasaka Pagoda illuminated in the right third and overhanging seasonal maple/sakura branches at the top-left.",
+      "landmarkAnchor": { "pagodaLights": [[1253, 284], [1191, 330]] }
+    },
+    "dubai": {
+      "subject": "Downtown Dubai waterfront lagoon and Dubai Fountain arcs below, illuminated skyscrapers across the horizon, and the soaring Burj Khalifa spire centered in the right third.",
+      "landmarkAnchor": { "spire": [1250, 68] }
+    },
+    "new-york": {
+      "subject": "Midtown Manhattan skyline across the East River, Queensboro Bridge spanning the left third, Chrysler Building in the center-right, and the Empire State Building towering in the right third.",
+      "landmarkAnchor": { "roadY": 295 }
+    }
+  }
+}

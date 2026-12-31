@@ -23,6 +23,9 @@ try {
     time: Array.from({ length: 12 }, (_, i) => hour + i * 3600),
     temperature_2m: [-6, -4, -2, -1, 0, 2, 2, 1, 0, 0, -1, -1],
     precipitation_probability: [0, 0, 15, 20, 60, 95, 100, 98, 75, 20, 10, 0],
+    wind_speed_10m: [8, 12, 15, 19, 26, 31, 28, 22, 18, 14, 11, 9],
+    relative_humidity_2m: [62, 64, 68, 74, 82, 91, 94, 89, 83, 76, 70, 68],
+    surface_pressure: [1018, 1017, 1016, 1014, 1012, 1010, 1011, 1013, 1015, 1016, 1017, 1018],
   };
   const codes = { clear: 0, partly_cloudy: 2, fog: 45, rain: 61, thunderstorm: 95, snow: 71 };
   const samples = Math.max(stations.length, effects.length, times.length, seasons.length);
@@ -34,7 +37,7 @@ try {
     await renderProfile({
       outputDir: dir, station, season, phase, now, stateFile: null, date: new Date(i * 86_400_000),
       fetchImpl: async () => Response.json({
-        current: { temperature_2m: -12, weather_code: codes[weather] }, hourly,
+        current: { temperature_2m: -12, weather_code: codes[weather], wind_speed_10m: 28, relative_humidity_2m: 84 }, hourly,
         daily: { sunrise: [hour - 3600], sunset: [hour + 3600] },
       }),
     });

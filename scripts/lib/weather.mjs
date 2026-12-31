@@ -67,9 +67,15 @@ function selectReading(locations, data, previous, now) {
     const weather = weatherFromCode(current?.weather_code);
     if (!station || !weather) continue;
     const temp = Number.isFinite(current.temperature_2m) ? current.temperature_2m : null;
+    const wind = Number.isFinite(current.wind_speed_10m) ? current.wind_speed_10m : null;
+    const humidity = Number.isFinite(current.relative_humidity_2m) ? current.relative_humidity_2m : null;
+    const forecast = hourlyForecast(record.hourly, now);
     readings.push({
-      station, weather, temp, daily: record.daily, timeZone: record.timezone,
-      forecast: hourlyForecast(record.hourly, now),
+      station, weather, temp,
+      wind: wind ?? forecast[0]?.wind ?? null,
+      humidity: humidity ?? forecast[0]?.humidity ?? null,
+      pressure: forecast[0]?.pressure ?? null,
+      daily: record.daily, timeZone: record.timezone, forecast,
     });
   }
   if (!readings.length) throw new Error("missing or unknown WMO codes");
@@ -90,8 +96,8 @@ async function fetchReading(locations, previous, fetchImpl, now) {
   url.search = new URLSearchParams({
     latitude: locations.map(s => s.latitude).join(","),
     longitude: locations.map(s => s.longitude).join(","),
-    current: "weather_code,temperature_2m",
-    hourly: "temperature_2m,precipitation_probability",
+    current: "weather_code,temperature_2m,wind_speed_10m,relative_humidity_2m",
+    hourly: "temperature_2m,precipitation_probability,wind_speed_10m,relative_humidity_2m,surface_pressure",
     daily: "sunrise,sunset",
     timeformat: "unixtime",
     past_days: 1,
@@ -122,23 +128,23 @@ export async function resolveWeather({
 
   const locations = stationList(env, selected);
   try {
-    const { daily, timeZone, forecast, ...reading } = await withRetries(
+    const { daily, timeZone, forecast, wind, humidity, pressure, ...reading } = await withRetries(
       () => fetchReading(locations, previous, fetchImpl, now), sleep
     );
     return {
       weather: reading.weather, ...scenery(reading.station, reading.weather),
-      temp: override ?? reading.temp, reading, daily, timeZone, forecast,
+      temp: override ?? reading.temp, wind, humidity, pressure, reading, daily, timeZone, forecast,
     };
   } catch (error) {
     const recent = recentStations(previous);
     const backup = locations.toSorted((a, b) => recent.indexOf(a.name) - recent.indexOf(b.name))[0];
     let failure = `Open-Meteo unavailable (${error.message})`;
     try {
-      const { forecast, ...reading } = await metForecast(backup, now, fetchImpl);
+      const { forecast, wind, humidity, pressure, ...reading } = await metForecast(backup, now, fetchImpl);
       warn(`${failure}; using MET Norway for ${backup.name}.`);
       return {
         weather: reading.weather, ...scenery(backup.name, reading.weather),
-        temp: override ?? reading.temp, reading, forecast, provider: reading.provider,
+        temp: override ?? reading.temp, wind, humidity, pressure, reading, forecast, provider: reading.provider,
       };
     } catch (cause) {
       failure += `, MET Norway unavailable (${cause.message})`;

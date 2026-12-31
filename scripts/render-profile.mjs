@@ -11,6 +11,8 @@ import { nextWeatherState, resolveWeather } from "./lib/weather.mjs";
 import { loadScene, renderHeader } from "./lib/render-header.mjs";
 import { listeningPage, recordArt, renderMusicPlayer } from "./lib/render-music-player.mjs";
 import { renderFooter } from "./lib/render-footer.mjs";
+import { renderStackRack } from "./lib/render-stack-rack.mjs";
+import { fetchGitHubActivity } from "./lib/github-stats.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
@@ -55,6 +57,7 @@ export async function renderProfile({
   scheduled = false,
   weather = "auto",
   stateFile = weather === "auto" ? resolve(outputDir, ".weather.json") : null,
+  github: fetchGitHub = false,
   warn = console.warn,
   ...weatherOptions
 } = {}) {
@@ -85,13 +88,20 @@ export async function renderProfile({
     rotation = drawTrack(tracks, rotation, slot, pick);
     track = tracks.find(item => item.appleId === rotation.played.at(-1));
   }
+  const github = fetchGitHub
+    ? await fetchGitHubActivity({ fetchImpl: weatherOptions.fetchImpl, warn })
+    : { projects: undefined, commits: [] };
   const cover = await recordArt(track);
   const image = await loadScene(conditions.scene ?? conditions.world, lighting.mode, undefined, warn, clock);
   await mkdir(outputDir, { recursive: true });
   for (const theme of ["dark", "light"]) {
-    const state = { ...conditions, clock, phase, lighting, theme, palette: palettes[conditions.weather][theme] };
+    const state = {
+      ...conditions, clock, phase, lighting, theme, track, github,
+      palette: palettes[conditions.weather][theme],
+    };
     const files = {
       "profile-header": renderHeader(state, image),
+      "profile-stack": renderStackRack(state, github),
       "daily-rotation": renderMusicPlayer(state, track, cover),
       "profile-footer": renderFooter(state),
     };
@@ -120,6 +130,7 @@ async function main() {
       "state-file": { type: "string" },
       "song-page": { type: "string" },
       scheduled: { type: "boolean" },
+      github: { type: "boolean" },
       date: { type: "string" },
       at: { type: "string" },
       phase: { type: "string" },
@@ -135,6 +146,7 @@ async function main() {
   const result = await renderProfile({
     now,
     scheduled: values.scheduled,
+    github: values.github,
     season: values.season,
     outputDir: values["output-dir"], stateFile: values["state-file"], date,
     weather: values.weather, station: values.station, temp: values.temp, phase: values.phase,

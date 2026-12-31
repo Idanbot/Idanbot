@@ -9,21 +9,43 @@ const css = `${weatherCss}
   .beacon { animation:beacon 6s ease-in-out infinite }
   .wave { animation:shimmer 4s ease-in-out infinite }`;
 
+function sceneSeed(name) {
+  if (!name) return 411;
+  let h = 411;
+  for (const ch of name) h = (Math.imul(h, 31) + ch.charCodeAt(0)) >>> 0;
+  return h;
+}
+
+function auroraBand(p, random, dark) {
+  const lights = repeat(205, i => {
+    const edge = Math.round(15 + 8 * Math.sin(i / 16) + 5 * Math.sin(i / 7));
+    const h = 14 + random(16);
+    return `<rect x="${i * 4}" y="${edge - h}" width="4" height="${h}" opacity=".${4 + random(6)}"/>`;
+  });
+  return `<defs><linearGradient id="aurora" x2="0" y2="1">
+      <stop stop-color="${p.accent}" stop-opacity="0"/>
+      <stop offset=".8" stop-color="${p.accentAlt}"/>
+      <stop offset="1" stop-color="${p.accentAlt}" stop-opacity="0"/>
+    </linearGradient></defs>
+    <g fill="url(#aurora)" opacity="${dark ? .86 : .28}"><g class="pulse">${lights}</g></g>`;
+}
+
 function city(p, random, scene) {
   if (scene === "jerusalem") return oldCity(p, random);
+  const cityRand = randomSequence(sceneSeed(scene));
   const skyline = repeat(42, (i) => {
     const x = i * 20;
-    const y = Math.max(19 + random(42), i >= 26 && i <= 30 ? 43 : 0);
-    return `<path fill="${p.border}" opacity=".55" d="M${x} 84V${y}h${17 + random(15)}V84Z"/>`;
+    const y = Math.max(19 + cityRand(42), i >= 26 && i <= 30 ? 43 : 0);
+    return `<path fill="${p.border}" opacity=".55" d="M${x} 84V${y}h${17 + cityRand(15)}V84Z"/>`;
   });
   const towers = repeat(27, (i) => {
     const behindTower = scene && i >= 17 && i <= 19;
-    const y = behindTower ? 65 : ([4, 18, 22].includes(i) ? 15 : 29 + random(35));
+    const y = behindTower ? 65 : ([4, 18, 22].includes(i) ? 15 : 29 + cityRand(35));
     const rows = Math.floor((80 - y) / 7);
     const windows = repeat(rows * 4, (j) => {
-      if (random(3) === 0) return "";
-      const blink = random(6) === 0 ? `class="pulse" style="animation-delay:-${random(35) / 10}s"` : "";
-      return `<rect ${blink} x="${4 + j % 4 * 6}" y="${y + 5 + Math.floor(j / 4) * 7}" width="3" height="3" fill="${random(3) ? p.ledPrimary : p.ledSecondary}"/>`;
+      if (cityRand(3) === 0) return "";
+      const blink = cityRand(6) === 0 ? `class="pulse" style="animation-delay:-${cityRand(35) / 10}s"` : "";
+      return `<rect ${blink} x="${4 + j % 4 * 6}" y="${y + 5 + Math.floor(j / 4) * 7}" width="3" height="3" fill="${cityRand(3) ? p.ledPrimary : p.ledSecondary}"/>`;
     });
     return `<g transform="translate(${i * 31} 0)">
       <path fill="${p.surface}" d="M0 84V${y}h27v4h3V84Z"/>
@@ -168,14 +190,18 @@ function coastalLandmark(p, scene, random) {
   </g>`;
 }
 
-function coastal(p, dark, random, scene) {
+function coastal(p, dark, random, scene, lighting, weather) {
   const shadow = dark ? p.bg : p.border;
   const waves = repeat(56, () =>
     `<rect class="wave" x="${random(810)}" y="${57 + random(26)}" width="${3 + random(20)}" height="2" style="animation-delay:-${random(40) / 10}s" fill="${random(2) ? p.glow : p.accent}"/>`
   );
+  // Show aurora borealis / australis on clear high-latitude nights (Tórshavn 62°N, Ushuaia 54.8°S).
+  const highLat = ["torshavn", "ushuaia"].includes(scene);
+  const showAurora = highLat && lighting?.mode === "dark" && ["clear", "partly_cloudy"].includes(weather);
   return `<defs><linearGradient id="beam">
       <stop stop-color="${p.accentAlt}" stop-opacity="0"/><stop offset="1" stop-color="${p.ledSecondary}"/>
     </linearGradient></defs>
+    ${showAurora ? auroraBand(p, randomSequence(sceneSeed(scene) ^ 7), dark) : ""}
     ${scene === "ushuaia" ? `<g transform="scale(1 .65)">${mountains(p)}</g>` : ""}
     <path fill="${p.border}" opacity=".72" d="M0 55V24h32v8h37v-3h21v7h27v5h43v6h39v4h30v4Zm540 0v-5h50v-6h28v-6h80v-4h39v-8h33v-6h50v35Z"/>
     <path fill="${shadow}" d="M0 64V34h42v7h21v5h37v4h33v6h75v8Z"/>
@@ -204,17 +230,8 @@ function alpine(p, dark, random, scene) {
     const color = i % 2 ? p.surfaceAlt : (dark ? p.bg : p.border);
     return `<path transform="translate(${i * 14} ${y})" fill="${color}" d="M0 0l9 15H5l9 12H7l11 15v8h-36v-8l11-15h-7l9-12h-4Z"/>`;
   });
-  const lights = repeat(205, i => {
-    const edge = Math.round(15 + 8 * Math.sin(i / 16) + 5 * Math.sin(i / 7));
-    const h = 14 + random(16);
-    return `<rect x="${i * 4}" y="${edge - h}" width="4" height="${h}" opacity=".${4 + random(6)}"/>`;
-  });
-  return `<defs><linearGradient id="aurora" x2="0" y2="1">
-      <stop stop-color="${p.accent}" stop-opacity="0"/>
-      <stop offset=".8" stop-color="${p.accentAlt}"/>
-      <stop offset="1" stop-color="${p.accentAlt}" stop-opacity="0"/>
-    </linearGradient></defs>
-    <g fill="url(#aurora)" opacity="${dark ? .88 : .32}"><g class="pulse">${lights}</g></g>
+  // Generic alpine fallback keeps the northern aurora; Davos (46.8°N) gets a clean alpine sky.
+  return `${scene === "davos" ? "" : auroraBand(p, random, dark)}
     ${mountains(p)}${forest}
     ${scene === "davos" ? `<g transform="translate(645 0)">
       <path fill="${p.surface}" stroke="${p.border}" stroke-width="2" d="M0 80V41h19v19h39v20Z"/>
@@ -233,17 +250,18 @@ export function renderFooter(state) {
   const scene = state.scene === "kyoto" ? kyoto(p, random, dark, state.clock.season)
     : world === "city" ? city(p, random, state.scene)
     : world === "alpine" ? alpine(p, dark, random, state.scene)
-    : coastal(p, dark, random, state.scene);
+    : coastal(p, dark, random, state.scene, state.lighting, state.weather);
   const { country, sunset, local } = state.clock;
   const status = [state.station ?? world, country].filter(Boolean).join(" / ").toUpperCase();
   const fields = [
     sunset && `SUNSET ${sunset}`,
     `LOCAL ${local}`,
+    state.wind != null ? `${Math.round(state.wind)} KM/H` : null,
     state.temp == null ? null : `${Math.round(state.temp)}°C`,
   ].filter(Boolean);
   const [zenith, horizon] = state.lighting.sky;
   return svg({
-    width: 820, height: 110, scale: 10,
+    width: 820, height: 110, scale: 2,
     title: `${status} · ${state.phase.toUpperCase()} · ${fields.join(" · ")}`, css,
     body: `<defs>
       <linearGradient id="sky" x2="0" y2="1">
