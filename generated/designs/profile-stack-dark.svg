@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="still" width="1640" height="348" viewBox="0 0 820 174" role="img" aria-labelledby="title">
-<title id="title">Idanbot core stack and featured repositories</title>
+<title id="title">Idanbot core stack and live weather telemetry for Davos</title>
 <style>
   text { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace }
   @keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
@@ -8,140 +8,153 @@
   @keyframes bus { 0%,100% { opacity:.25 } 20%,45% { opacity:1 } }
   .bus { animation:bus 2.8s steps(1) infinite }
   .label { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif }
+  .emoji { font-family:"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif }
   #still:target * { animation:none!important }
   @media (prefers-reduced-motion:reduce) { * { animation:none!important } }
 </style>
 <defs>
       <linearGradient id="rack-chassis" x2="0" y2="1">
-        <stop stop-color="#25375B"/><stop offset=".4" stop-color="#192543"/><stop offset="1" stop-color="#25375B"/>
+        <stop stop-color="#213D55"/><stop offset=".4" stop-color="#112A40"/><stop offset="1" stop-color="#213D55"/>
       </linearGradient>
     </defs>
-    <rect x="1" y="1" width="818" height="172" rx="7" fill="url(#rack-chassis)" stroke="#445A84" stroke-width="2"/>
+    <rect x="1" y="1" width="818" height="172" rx="7" fill="url(#rack-chassis)" stroke="#3D6581" stroke-width="2"/>
     <g transform="translate(19 0)">
-    <rect x="-18" y="1" width="36" height="172" rx="6" fill="#25375B" stroke="#445A84"/>
+    <rect x="-18" y="1" width="36" height="172" rx="6" fill="#213D55" stroke="#3D6581"/>
     <g transform="translate(0 22)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#101831" stroke="#445A84"/>
-      <circle r="5" fill="#25375B" stroke="#BCCBE4" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#BCCBE4" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#091B2F" stroke="#3D6581"/>
+      <circle r="5" fill="#213D55" stroke="#AFCEE0" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#AFCEE0" stroke-width="1.6"/>
     </g><g transform="translate(0 152)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#101831" stroke="#445A84"/>
-      <circle r="5" fill="#25375B" stroke="#BCCBE4" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#BCCBE4" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#091B2F" stroke="#3D6581"/>
+      <circle r="5" fill="#213D55" stroke="#AFCEE0" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#AFCEE0" stroke-width="1.6"/>
     </g>
-    <rect x="-7" y="54" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="63" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="72" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="90" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="99" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="108" width="14" height="3" rx="1.5" fill="#101831"/>
+    <rect x="-7" y="54" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="63" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="72" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="90" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="99" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="108" width="14" height="3" rx="1.5" fill="#091B2F"/>
   </g><g transform="translate(801 0)">
-    <rect x="-18" y="1" width="36" height="172" rx="6" fill="#25375B" stroke="#445A84"/>
+    <rect x="-18" y="1" width="36" height="172" rx="6" fill="#213D55" stroke="#3D6581"/>
     <g transform="translate(0 22)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#101831" stroke="#445A84"/>
-      <circle r="5" fill="#25375B" stroke="#BCCBE4" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#BCCBE4" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#091B2F" stroke="#3D6581"/>
+      <circle r="5" fill="#213D55" stroke="#AFCEE0" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#AFCEE0" stroke-width="1.6"/>
     </g><g transform="translate(0 152)">
-      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#101831" stroke="#445A84"/>
-      <circle r="5" fill="#25375B" stroke="#BCCBE4" stroke-opacity=".5"/>
-      <path d="M-2.5 2.5l5-5" stroke="#BCCBE4" stroke-width="1.6"/>
+      <rect x="-11" y="-6" width="22" height="12" rx="6" fill="#091B2F" stroke="#3D6581"/>
+      <circle r="5" fill="#213D55" stroke="#AFCEE0" stroke-opacity=".5"/>
+      <path d="M-2.5 2.5l5-5" stroke="#AFCEE0" stroke-width="1.6"/>
     </g>
-    <rect x="-7" y="54" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="63" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="72" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="90" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="99" width="14" height="3" rx="1.5" fill="#101831"/><rect x="-7" y="108" width="14" height="3" rx="1.5" fill="#101831"/>
+    <rect x="-7" y="54" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="63" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="72" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="81" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="90" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="99" width="14" height="3" rx="1.5" fill="#091B2F"/><rect x="-7" y="108" width="14" height="3" rx="1.5" fill="#091B2F"/>
   </g>
-    <path d="M39 5h742" stroke="#BCCBE4" stroke-opacity=".23"/>
-    <circle class="pulse" cx="47" cy="23" r="6" fill="#FFA687" opacity=".22"/>
-    <circle cx="47" cy="23" r="2.8" fill="#FFA687"/>
-    <rect x="57" y="13" width="466" height="148" rx="7" fill="#101831" stroke="#445A84"/>
-    <circle cx="72" cy="29" r="3.2" fill="#FF9488"/>
-    <text x="82" y="33" font-size="11" font-weight="700" fill="#FF9488">CORE STACK // INFRA &amp; RUNTIME</text>
-    <text x="511" y="33" text-anchor="end" font-size="9.5" fill="#BCCBE4">GCP PCA · K8S · IAC</text>
-    <path d="M67 38h445" stroke="#445A84" stroke-opacity=".5"/>
-    <text x="67" y="61" font-size="9.5" font-weight="700" fill="#BCCBE4">CLOUD</text><g transform="translate(109 46)">
-        <rect width="42" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+    <path d="M39 5h742" stroke="#AFCEE0" stroke-opacity=".23"/>
+    <circle class="pulse" cx="47" cy="23" r="6" fill="#87DEFF" opacity=".22"/>
+    <circle cx="47" cy="23" r="2.8" fill="#87DEFF"/>
+    <rect x="57" y="13" width="466" height="148" rx="7" fill="#091B2F" stroke="#3D6581"/>
+    <circle cx="72" cy="29" r="3.2" fill="#8AE6FF"/>
+    <text x="82" y="33" font-size="11" font-weight="700" fill="#8AE6FF">CORE STACK // INFRA &amp; RUNTIME</text>
+    <text x="511" y="33" text-anchor="end" font-size="9.5" fill="#AFCEE0">GCP PCA · K8S · IAC</text>
+    <path d="M67 38h445" stroke="#3D6581" stroke-opacity=".5"/>
+    <text x="67" y="61" font-size="9.5" font-weight="700" fill="#AFCEE0">CLOUD</text><g transform="translate(109 46)">
+        <rect width="42" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#FF9900"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">AWS</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">AWS</text>
       </g><g transform="translate(156 46)">
-        <rect width="42" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="42" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#4285F4"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">GCP</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">GCP</text>
       </g><g transform="translate(203 46)">
-        <rect width="72" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="72" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#997AFF"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Terraform</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Terraform</text>
       </g><g transform="translate(280 46)">
-        <rect width="77" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="77" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#5888FF"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Kubernetes</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Kubernetes</text>
       </g><g transform="translate(362 46)">
-        <rect width="56" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="56" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#2496ED"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Docker</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Docker</text>
       </g><g transform="translate(423 46)">
-        <rect width="63" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="63" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#EF7B4D"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Argo CD</text>
-      </g><text x="67" y="96" font-size="9.5" font-weight="700" fill="#BCCBE4">LANGS</text><g transform="translate(109 81)">
-        <rect width="45" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Argo CD</text>
+      </g><text x="67" y="96" font-size="9.5" font-weight="700" fill="#AFCEE0">LANGS</text><g transform="translate(109 81)">
+        <rect width="45" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#F18752"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Rust</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Rust</text>
       </g><g transform="translate(159 81)">
-        <rect width="35" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="35" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#00ADD8"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Go</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Go</text>
       </g><g transform="translate(199 81)">
-        <rect width="76" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="76" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#4596E0"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">TypeScript</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">TypeScript</text>
       </g><g transform="translate(280 81)">
-        <rect width="56" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="56" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#FFD343"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Python</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Python</text>
       </g><g transform="translate(341 81)">
-        <rect width="45" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="45" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#F89820"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Java</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Java</text>
       </g><g transform="translate(391 81)">
-        <rect width="48" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="48" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#FCC624"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Linux</text>
-      </g><text x="67" y="131" font-size="9.5" font-weight="700" fill="#BCCBE4">DATA</text><g transform="translate(109 116)">
-        <rect width="80" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Linux</text>
+      </g><text x="67" y="131" font-size="9.5" font-weight="700" fill="#AFCEE0">DATA</text><g transform="translate(109 116)">
+        <rect width="80" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#6699C7"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">PostgreSQL</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">PostgreSQL</text>
       </g><g transform="translate(194 116)">
-        <rect width="48" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="48" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#F45245"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Redis</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Redis</text>
       </g><g transform="translate(247 116)">
-        <rect width="64" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="64" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#6CD5E7"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">ScyllaDB</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">ScyllaDB</text>
       </g><g transform="translate(316 116)">
-        <rect width="64" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="64" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#47A248"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">MongoDB</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">MongoDB</text>
       </g><g transform="translate(385 116)">
-        <rect width="50" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="50" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#9BA8B4"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">Kafka</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">Kafka</text>
       </g><g transform="translate(440 116)">
-        <rect width="67" height="23" rx="5" fill="#192543" stroke="#445A84" stroke-opacity=".8"/>
+        <rect width="67" height="23" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".8"/>
         <circle cx="9" cy="11.5" r="2.8" fill="#FF6600"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F6F4FF">RabbitMQ</text>
+        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="#F1FCFF">RabbitMQ</text>
       </g>
-    <rect x="533" y="13" width="228" height="148" rx="7" fill="#101831" stroke="#445A84"/>
-    <circle class="pulse" cx="548" cy="29" r="3.2" fill="#71FFD5"/>
-    <text x="558" y="33" font-size="11" font-weight="700" fill="#71FFD5">HOMELAB // REPOS</text>
-    <path d="M544 38h206" stroke="#445A84" stroke-opacity=".5"/>
-    <g transform="translate(544 46)">
-      <rect width="206" height="26" rx="4" fill="#192543" stroke="#445A84" stroke-opacity=".7"/>
-      <rect class="bus" x="7" y="10" width="5" height="5" rx="1" fill="#71FFD5" style="animation-delay:-0s"/>
-      <text class="label" x="18" y="16.5" font-size="10.8" font-weight="600" fill="#F6F4FF">Tele-Home Supervisor</text>
-      <text x="199" y="16" text-anchor="end" font-size="9.2" fill="#6EE5C1">Python</text>
-    </g><g transform="translate(544 78)">
-      <rect width="206" height="26" rx="4" fill="#192543" stroke="#445A84" stroke-opacity=".7"/>
-      <rect class="bus" x="7" y="10" width="5" height="5" rx="1" fill="#FFA687" style="animation-delay:-0.7s"/>
-      <text class="label" x="18" y="16.5" font-size="10.8" font-weight="600" fill="#F6F4FF">Orange Echo</text>
-      <text x="199" y="16" text-anchor="end" font-size="9.2" fill="#6EE5C1">Workers</text>
-    </g><g transform="translate(544 110)">
-      <rect width="206" height="26" rx="4" fill="#192543" stroke="#445A84" stroke-opacity=".7"/>
-      <rect class="bus" x="7" y="10" width="5" height="5" rx="1" fill="#71FFD5" style="animation-delay:-1.4s"/>
-      <text class="label" x="18" y="16.5" font-size="10.8" font-weight="600" fill="#F6F4FF">The Monastery</text>
-      <text x="199" y="16" text-anchor="end" font-size="9.2" fill="#6EE5C1">TypeScript</text>
+    <rect x="533" y="13" width="228" height="148" rx="7" fill="#091B2F" stroke="#3D6581"/>
+    <circle class="pulse" cx="548" cy="29" r="3.2" fill="#74F6BB"/>
+    <text x="558" y="33" font-size="11" font-weight="700" fill="#74F6BB">WEATHER // LIVE</text>
+    <text x="750" y="33" text-anchor="end" font-size="9" fill="#AFCEE0">WMO 73</text>
+    <path d="M544 38h206" stroke="#3D6581" stroke-opacity=".5"/>
+    <g transform="translate(544 44)">
+      <rect width="206" height="35" rx="5" fill="#112A40" stroke="#3D6581" stroke-opacity=".75"/>
+      <text class="emoji" x="10" y="23.5" font-size="16">❄️</text>
+      <text class="label" x="34" y="15.5" font-size="11" font-weight="700" fill="#F1FCFF">Davos, CH</text>
+      <text x="34" y="28" font-size="8.5" fill="#AFCEE0">Snow · Dusk</text>
+      <text x="198" y="23" text-anchor="end" font-size="14.5" font-weight="700" fill="#8AE6FF">-3°C</text>
     </g>
-    <rect class="bus" x="546" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-0s"/><rect class="bus" x="563" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-0.23s"/><rect class="bus" x="580" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-0.46s"/><rect class="bus" x="597" y="148" width="11" height="4" rx="1.5" fill="#FFA687" style="animation-delay:-0.6900000000000001s"/><rect class="bus" x="614" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-0.92s"/><rect class="bus" x="631" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-1.1500000000000001s"/><rect class="bus" x="648" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-1.3800000000000001s"/><rect class="bus" x="665" y="148" width="11" height="4" rx="1.5" fill="#FFA687" style="animation-delay:-1.61s"/><rect class="bus" x="682" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-1.84s"/><rect class="bus" x="699" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-2.0700000000000003s"/><rect class="bus" x="716" y="148" width="11" height="4" rx="1.5" fill="#71FFD5" style="animation-delay:-2.3000000000000003s"/><rect class="bus" x="733" y="148" width="11" height="4" rx="1.5" fill="#FFA687" style="animation-delay:-2.5300000000000002s"/>
+    <g transform="translate(544 85)">
+      <rect width="100" height="21" rx="4" fill="#112A40" stroke="#3D6581" stroke-opacity=".7"/>
+      <text x="7" y="13.5" font-size="8.2" fill="#AFCEE0">WIND</text>
+      <text x="93" y="13.5" text-anchor="end" font-size="8.8" font-weight="700" fill="#F1FCFF">6 km/h</text>
+    </g><g transform="translate(650 85)">
+      <rect width="100" height="21" rx="4" fill="#112A40" stroke="#3D6581" stroke-opacity=".7"/>
+      <text x="7" y="13.5" font-size="8.2" fill="#AFCEE0">HUMID</text>
+      <text x="93" y="13.5" text-anchor="end" font-size="8.8" font-weight="700" fill="#F1FCFF">89%</text>
+    </g><g transform="translate(544 111)">
+      <rect width="100" height="21" rx="4" fill="#112A40" stroke="#3D6581" stroke-opacity=".7"/>
+      <text x="7" y="13.5" font-size="8.2" fill="#AFCEE0">LOCAL</text>
+      <text x="93" y="13.5" text-anchor="end" font-size="8.8" font-weight="700" fill="#F1FCFF">15:37</text>
+    </g><g transform="translate(650 111)">
+      <rect width="100" height="21" rx="4" fill="#112A40" stroke="#3D6581" stroke-opacity=".7"/>
+      <text x="7" y="13.5" font-size="8.2" fill="#AFCEE0">SUNSET</text>
+      <text x="93" y="13.5" text-anchor="end" font-size="8.8" font-weight="700" fill="#F1FCFF">16:41</text>
+    </g>
+    <g transform="translate(544 139)">
+      <rect class="bus" x="2" y="5" width="5" height="5" rx="1.2" fill="#74F6BB"/>
+      <text x="12" y="10.5" font-size="8.4" fill="#AFCEE0">UPDATED 12-31 14:37 UTC</text>
+    </g>
 </svg>
