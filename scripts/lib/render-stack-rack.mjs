@@ -1,10 +1,10 @@
 import { escapeXml, repeat, svg } from "./svg.mjs";
-import { featuredProjects } from "./github-stats.mjs";
 
 const css = `
   @keyframes bus { 0%,100% { opacity:.25 } 20%,45% { opacity:1 } }
   .bus { animation:bus 2.8s steps(1) infinite }
-  .label { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif }`;
+  .label { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif }
+  .emoji { font-family:"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif }`;
 
 const stackRows = [
   {
@@ -41,6 +41,29 @@ const stackRows = [
     ],
   },
 ];
+
+export function weatherEmoji(weather, weatherCode, dark) {
+  if (Number.isInteger(weatherCode)) {
+    if (weatherCode === 0) return dark ? "🌙" : "☀️";
+    if (weatherCode === 1) return dark ? "🌙" : "🌤️";
+    if (weatherCode === 2) return dark ? "☁️" : "⛅";
+    if (weatherCode === 3) return "☁️";
+    if (weatherCode === 45 || weatherCode === 48) return "🌫️";
+    if (weatherCode >= 51 && weatherCode <= 57) return "🌦️";
+    if ((weatherCode >= 61 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) return "🌧️";
+    if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode === 85 || weatherCode === 86) return "❄️";
+    if ([95, 96, 99].includes(weatherCode)) return "⛈️";
+  }
+  switch (weather) {
+    case "clear": return dark ? "🌙" : "☀️";
+    case "partly_cloudy": return dark ? "☁️" : "⛅";
+    case "fog": return "🌫️";
+    case "rain": return "🌧️";
+    case "thunderstorm": return "⛈️";
+    case "snow": return "❄️";
+    default: return "🌡️";
+  }
+}
 
 function rackEar(p, x, height) {
   return `<g transform="translate(${x} 0)">
@@ -85,39 +108,74 @@ function stackBay(p) {
     ${rows}`;
 }
 
-function projectsBay(p, projects) {
-  const list = (projects?.length ? projects : featuredProjects).slice(0, 3);
-  const items = list.map((proj, i) => {
-    const y = 46 + i * 32;
-    const meta = Number.isInteger(proj.stars) && proj.stars > 0
-      ? `★${proj.stars} · ${proj.stack}`
-      : proj.stack;
-    return `<g transform="translate(544 ${y})">
-      <rect width="206" height="26" rx="4" fill="${p.surface}" stroke="${p.border}" stroke-opacity=".7"/>
-      <rect class="bus" x="7" y="10" width="5" height="5" rx="1" fill="${i === 1 ? p.ledSecondary : p.ledPrimary}" style="animation-delay:-${i * .7}s"/>
-      <text class="label" x="18" y="16.5" font-size="10.8" font-weight="600" fill="${p.textPrimary}">${escapeXml(proj.name)}</text>
-      <text x="199" y="16" text-anchor="end" font-size="9.2" fill="${p.accentAlt}">${escapeXml(meta)}</text>
+function formatUtc(now) {
+  const d = now instanceof Date && Number.isFinite(+now) ? now : new Date();
+  const iso = d.toISOString();
+  return `${iso.slice(5, 10)} ${iso.slice(11, 16)} UTC`;
+}
+
+function weatherBay(state) {
+  const { palette: p, weather, weatherCode, temp, wind, humidity, pressure, clock = {}, lighting = {}, cached, now } = state;
+  const dark = lighting.mode === "dark";
+  const emoji = weatherEmoji(weather, weatherCode, dark);
+  const place = state.station
+    ? `${state.station}${clock.country ? `, ${clock.country}` : ""}`
+    : (state.world ?? "Station").replace(/^./, c => c.toUpperCase());
+  const condition = weather.replaceAll("_", " ").replace(/\b\w/g, c => c.toUpperCase());
+  const phaseLabel = state.phase ? state.phase.replace(/^./, c => c.toUpperCase()) : null;
+  const subline = phaseLabel && (condition.length + phaseLabel.length + 3) <= 19
+    ? `${condition} · ${phaseLabel}`
+    : condition;
+  const placeSize = place.length > 12 ? 10 : 11;
+  const tempText = temp == null ? "—" : `${Math.round(temp)}°C`;
+  const statusTag = cached ? "CACHED" : Number.isInteger(weatherCode) ? `WMO ${weatherCode}` : (clock.season ?? "LIVE").toUpperCase();
+
+  const metrics = [
+    ["WIND", wind == null ? "—" : `${Math.round(wind)} km/h`],
+    ["HUMID", humidity == null ? "—" : `${Math.round(humidity)}%`],
+    ["LOCAL", clock.local ?? "—"],
+    clock.sunset
+      ? ["SUNSET", clock.sunset]
+      : pressure != null
+      ? ["PRESS", `${Math.round(pressure)} hPa`]
+      : ["SEASON", (clock.season ?? "—").toUpperCase()],
+  ];
+
+  const cards = metrics.map(([k, v], i) => {
+    const x = 544 + (i % 2) * 106;
+    const y = 85 + Math.floor(i / 2) * 26;
+    return `<g transform="translate(${x} ${y})">
+      <rect width="100" height="21" rx="4" fill="${p.surface}" stroke="${p.border}" stroke-opacity=".7"/>
+      <text x="7" y="13.5" font-size="8.2" fill="${p.textSecondary}">${k}</text>
+      <text x="93" y="13.5" text-anchor="end" font-size="8.8" font-weight="700" fill="${p.textPrimary}">${escapeXml(v)}</text>
     </g>`;
   }).join("");
 
-  const leds = repeat(12, (i) =>
-    `<rect class="bus" x="${546 + i * 17}" y="148" width="11" height="4" rx="1.5" fill="${i % 4 === 3 ? p.ledSecondary : p.ledPrimary}" style="animation-delay:-${i * .23}s"/>`
-  );
-
   return `<rect x="533" y="13" width="228" height="148" rx="7" fill="${p.bg}" stroke="${p.border}"/>
-    <circle class="pulse" cx="548" cy="29" r="3.2" fill="${p.ledPrimary}"/>
-    <text x="558" y="33" font-size="11" font-weight="700" fill="${p.ledPrimary}">HOMELAB // REPOS</text>
+    <circle class="pulse" cx="548" cy="29" r="3.2" fill="${cached ? p.ledSecondary : p.ledPrimary}"/>
+    <text x="558" y="33" font-size="11" font-weight="700" fill="${p.ledPrimary}">WEATHER // LIVE</text>
+    <text x="750" y="33" text-anchor="end" font-size="9" fill="${p.textSecondary}">${escapeXml(statusTag)}</text>
     <path d="M544 38h206" stroke="${p.border}" stroke-opacity=".5"/>
-    ${items}
-    ${leds}`;
+    <g transform="translate(544 44)">
+      <rect width="206" height="35" rx="5" fill="${p.surface}" stroke="${p.border}" stroke-opacity=".75"/>
+      <text class="emoji" x="10" y="23.5" font-size="16">${emoji}</text>
+      <text class="label" x="34" y="15.5" font-size="${placeSize}" font-weight="700" fill="${p.textPrimary}">${escapeXml(place)}</text>
+      <text x="34" y="28" font-size="8.5" fill="${p.textSecondary}">${escapeXml(subline)}</text>
+      <text x="198" y="23" text-anchor="end" font-size="14.5" font-weight="700" fill="${p.accent}">${escapeXml(tempText)}</text>
+    </g>
+    ${cards}
+    <g transform="translate(544 139)">
+      <rect class="bus" x="2" y="5" width="5" height="5" rx="1.2" fill="${p.ledPrimary}"/>
+      <text x="12" y="10.5" font-size="8.4" fill="${p.textSecondary}">UPDATED ${escapeXml(formatUtc(now))}</text>
+    </g>`;
 }
 
-export function renderStackRack(state, github = {}) {
+export function renderStackRack(state) {
   const p = state.palette;
   const height = 174;
   return svg({
     width: 820, height, scale: 2,
-    title: "Idanbot core stack and featured repositories", css,
+    title: `Idanbot core stack and live weather telemetry for ${state.station ?? state.world}`, css,
     body: `<defs>
       <linearGradient id="rack-chassis" x2="0" y2="1">
         <stop stop-color="${p.surfaceAlt}"/><stop offset=".4" stop-color="${p.surface}"/><stop offset="1" stop-color="${p.surfaceAlt}"/>
@@ -129,6 +187,6 @@ export function renderStackRack(state, github = {}) {
     <circle class="pulse" cx="47" cy="23" r="6" fill="${p.ledSecondary}" opacity=".22"/>
     <circle cx="47" cy="23" r="2.8" fill="${p.ledSecondary}"/>
     ${stackBay(p)}
-    ${projectsBay(p, github.projects)}`,
+    ${weatherBay(state)}`,
   });
 }

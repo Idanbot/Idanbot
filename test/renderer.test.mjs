@@ -362,7 +362,7 @@ for (const [weather, world] of Object.entries(worlds)) {
         const [, width, height] = svg.match(/^<svg [^>]*width="(\d+)" height="(\d+)"/);
         assert.ok(Number(width) >= 1640 && Number(height) >= 220, file);
         assert.ok(svg.includes(palette.border), file);
-        assert.equal(svg.includes("19°C"), panel === "profile-header" || panel === "profile-footer", file);
+        assert.equal(svg.includes("19°C"), panel !== "daily-rotation", file);
         assert.ok(svg.includes("@keyframes") && svg.includes("prefers-reduced-motion"), file);
         const markup = svg.replaceAll(/;base64,[^"]+/g, "");
         assert.ok(!/<script|(?:href|src)="https?:|url\(https?:|undefined|NaN/i.test(markup), file);
@@ -372,7 +372,7 @@ for (const [weather, world] of Object.entries(worlds)) {
           assert.ok(!svg.includes(palette.name.toUpperCase()) && !svg.includes(label));
           assert.equal(svg.match(/class="bar"/g).length, 27);
         } else if (panel === "profile-stack") {
-          assert.ok(svg.includes("CORE STACK") && svg.includes("Tele-Home Supervisor"));
+          assert.ok(svg.includes("CORE STACK") && svg.includes("WEATHER // LIVE") && svg.includes("UPDATED "));
           assert.ok(svg.includes("AWS") && svg.includes("Kubernetes") && svg.includes("Rust"));
         } else {
           assert.ok(svg.includes(effects[weather]) && svg.includes(world.toUpperCase()), file);

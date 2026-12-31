@@ -20,11 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.credly.com/badges/58dc8f3f-2958-40eb-a2be-5584dfa2a9ec"><strong>GCP Professional Cloud Architect</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Idanbot?tab=repositories"><strong>Repositories</strong></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://github.com/Idanbot?tab=followers"><strong>Follow @Idanbot</strong></a>
+  <a href="https://www.credly.com/badges/58dc8f3f-2958-40eb-a2be-5584dfa2a9ec"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/GCP_Professional_Cloud_Architect-161B22?style=flat&logo=googlecloud&logoColor=589CFF"/><img src="https://img.shields.io/badge/GCP_Professional_Cloud_Architect-EAEEF2?style=flat&logo=googlecloud&logoColor=4285F4" alt="GCP Professional Cloud Architect"/></picture></a>
 </p>
 
 ## Projects
@@ -55,7 +51,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-dark.svg?motion=animated#gh-dark-mode-only"/>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-light.svg?motion=animated#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-light.svg?motion=animated" width="820" alt="Core stack and homelab repository rack module"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-light.svg?motion=animated" width="820" alt="Core stack and live station weather telemetry rack module"/>
   </picture>
   <br>
   <a href="https://github.com/Idanbot/Idanbot/blob/generated-assets/generated/rotation.md"><picture>

@@ -96,12 +96,12 @@ export async function renderProfile({
   await mkdir(outputDir, { recursive: true });
   for (const theme of ["dark", "light"]) {
     const state = {
-      ...conditions, clock, phase, lighting, theme, track, github,
+      ...conditions, clock, phase, lighting, theme, track, github, now,
       palette: palettes[conditions.weather][theme],
     };
     const files = {
       "profile-header": renderHeader(state, image),
-      "profile-stack": renderStackRack(state, github),
+      "profile-stack": renderStackRack(state),
       "daily-rotation": renderMusicPlayer(state, track, cover),
       "profile-footer": renderFooter(state),
     };

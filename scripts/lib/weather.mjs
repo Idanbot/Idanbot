@@ -71,7 +71,7 @@ function selectReading(locations, data, previous, now) {
     const humidity = Number.isFinite(current.relative_humidity_2m) ? current.relative_humidity_2m : null;
     const forecast = hourlyForecast(record.hourly, now);
     readings.push({
-      station, weather, temp,
+      station, weather, temp, weatherCode: current.weather_code,
       wind: wind ?? forecast[0]?.wind ?? null,
       humidity: humidity ?? forecast[0]?.humidity ?? null,
       pressure: forecast[0]?.pressure ?? null,
@@ -128,12 +128,12 @@ export async function resolveWeather({
 
   const locations = stationList(env, selected);
   try {
-    const { daily, timeZone, forecast, wind, humidity, pressure, ...reading } = await withRetries(
+    const { daily, timeZone, forecast, wind, humidity, pressure, weatherCode, ...reading } = await withRetries(
       () => fetchReading(locations, previous, fetchImpl, now), sleep
     );
     return {
       weather: reading.weather, ...scenery(reading.station, reading.weather),
-      temp: override ?? reading.temp, wind, humidity, pressure, reading, daily, timeZone, forecast,
+      temp: override ?? reading.temp, wind, humidity, pressure, weatherCode, reading, daily, timeZone, forecast,
     };
   } catch (error) {
     const recent = recentStations(previous);

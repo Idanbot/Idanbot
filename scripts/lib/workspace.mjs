@@ -11,16 +11,6 @@ export const workspaceCss = `
   @keyframes loadBar { 0%,100% { transform:scaleX(.46) } 45% { transform:scaleX(.95) } 75% { transform:scaleX(.64) } }
   @keyframes packet { to { stroke-dashoffset:-36 } }
   @keyframes spin360 { to { transform:rotate(360deg) } }
-  @keyframes typeClip {
-    0%,8% { clip-path:inset(0 100% 0 0) }
-    62%,88% { clip-path:inset(0 0 0 0) }
-    96%,100% { clip-path:inset(0 100% 0 0) }
-  }
-  @keyframes caretMove {
-    0%,8% { transform:translateX(0); opacity:1 }
-    62%,88% { transform:translateX(76px); opacity:1 }
-    96%,100% { transform:translateX(0); opacity:.2 }
-  }
   @keyframes treeStep { 0%,100% { transform:translateY(0) } 33% { transform:translateY(14px) } 66% { transform:translateY(28px) } }
   @keyframes rowScan { to { transform:translateY(42px) } }
   @keyframes lampGlow { 0%,100% { opacity:.52 } 50% { opacity:.86 } }
@@ -44,8 +34,6 @@ export const workspaceCss = `
   .packet { stroke-dasharray:4 14; animation:packet 2.4s linear infinite }
   .spin { transform-box:fill-box; transform-origin:center; animation:spin360 6s linear infinite }
   .radar-sweep { transform-box:fill-box; transform-origin:center; animation:spin360 4.5s linear infinite }
-  .type-line { animation:typeClip 8s steps(19) infinite }
-  .caret { animation:caretMove 8s steps(19) infinite }
   .tree-sel { animation:treeStep 15s steps(1) infinite }
   .row-scan { animation:rowScan 14s steps(7) infinite }
   .lamp-glow { animation:lampGlow 5.4s ease-in-out infinite }
@@ -176,19 +164,12 @@ function ideLeftHalf(p, dark, station, commits = []) {
   return `
     <!-- Ultrawide IDE file explorer active highlight -->
     <rect class="tree-sel" x="617" y="274" width="39" height="6.5" rx="1" fill="${p.accent}" opacity=".2"/>
-    <!-- Ultrawide IDE code editor live typing line + git gutter -->
+    <!-- Ultrawide IDE code editor active line highlight + git gutter -->
     <g id="ide-editor">
       <rect class="row-scan" x="664" y="274" width="146" height="6" fill="${p.ledPrimary}" opacity=".09"/>
       ${[272, 294, 318, 336].map((y, i) =>
         `<rect class="pulse" x="664.5" y="${y}" width="1.8" height="8" fill="${i % 2 ? p.ledSecondary : p.ledPrimary}" style="animation-delay:-${i * .8}s"/>`
       ).join("")}
-      <g class="type-line" transform="translate(677 346)">
-        <rect width="14" height="2.6" rx="1" fill="${p.accent}"/>
-        <rect x="17" width="22" height="2.6" rx="1" fill="${p.ledPrimary}"/>
-        <rect x="42" width="12" height="2.6" rx="1" fill="${p.ledSecondary}"/>
-        <rect x="57" width="18" height="2.6" rx="1" fill="${ink}" opacity=".85"/>
-      </g>
-      <rect class="caret" x="677" y="345.2" width="3" height="4.2" fill="${p.ledPrimary}"/>
     </g>
     <!-- Ultrawide IDE bottom terminal scrolling stream -->
     <g transform="translate(664 366)">
