@@ -1,13 +1,12 @@
 {
-  "lastWeather": "rain",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Ushuaia",
-    "weather": "rain",
-    "temp": 5.4
+    "station": "Tel Aviv",
+    "weather": "clear",
+    "temp": 18.1
   },
   "recent": [
     "Davos",
-    "Tel Aviv",
     "Sapporo",
     "New York",
     "Tórshavn",
@@ -15,7 +14,8 @@
     "Haifa",
     "Kyoto",
     "Jerusalem",
-    "Ushuaia"
+    "Ushuaia",
+    "Tel Aviv"
   ],
   "rotation": {
     "slot": "2026-12-31T12:11:00.000Z",
