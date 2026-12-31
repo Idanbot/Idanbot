@@ -1,7 +1,7 @@
 # On rotation
 
-[![Innerbloom by RÜFÜS DU SOL on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6CGMZijOAZvTXG21T8t6R0)
+[![Feel It Still by Portugal. The Man on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK)
 
-[**Innerbloom**](https://open.spotify.com/track/6CGMZijOAZvTXG21T8t6R0) · RÜFÜS DU SOL
+[**Feel It Still**](https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK) · Portugal. The Man
 
-[Listen on Spotify](https://open.spotify.com/track/6CGMZijOAZvTXG21T8t6R0) · [Apple Music](https://music.apple.com/us/song/1058740894)
+[Listen on Spotify](https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK) · [Apple Music](https://music.apple.com/us/song/1229315050)
