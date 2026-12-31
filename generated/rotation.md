@@ -1,7 +1,7 @@
 # On rotation
 
-[![The Adults Are Talking by The Strokes on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/5ruzrDWcT0vuJIOMW7gMnW)
+[![Welcome to the Internet by Bo Burnham on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/3s44Qv8x974tm0ueLexMWN)
 
-[**The Adults Are Talking**](https://open.spotify.com/track/5ruzrDWcT0vuJIOMW7gMnW) · The Strokes
+[**Welcome to the Internet**](https://open.spotify.com/track/3s44Qv8x974tm0ueLexMWN) · Bo Burnham
 
-[Listen on Spotify](https://open.spotify.com/track/5ruzrDWcT0vuJIOMW7gMnW) · [Apple Music](https://music.apple.com/us/song/1498121711)
+[Listen on Spotify](https://open.spotify.com/track/3s44Qv8x974tm0ueLexMWN) · [Apple Music](https://music.apple.com/us/song/1571419368)

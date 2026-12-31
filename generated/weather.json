@@ -1,12 +1,11 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "rain",
   "lastGood": {
-    "station": "Jerusalem",
-    "weather": "partly_cloudy",
-    "temp": 12.4
+    "station": "Ushuaia",
+    "weather": "rain",
+    "temp": 5.4
   },
   "recent": [
-    "Ushuaia",
     "Davos",
     "Tel Aviv",
     "Sapporo",
@@ -15,17 +14,19 @@
     "Dubai",
     "Haifa",
     "Kyoto",
-    "Jerusalem"
+    "Jerusalem",
+    "Ushuaia"
   ],
   "rotation": {
-    "slot": "2026-12-31T10:11:00.000Z",
+    "slot": "2026-12-31T12:11:00.000Z",
     "played": [
       1226033759,
       663097965,
       1058740894,
       1229315050,
-      1498121711
+      1498121711,
+      1571419368
     ]
   },
-  "lastSuccessSlot": "2026-12-31T10:11:00.000Z"
+  "lastSuccessSlot": "2026-12-31T12:11:00.000Z"
 }
