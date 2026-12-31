@@ -1,12 +1,11 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Dubai",
-    "weather": "clear",
-    "temp": 21
+    "station": "Haifa",
+    "weather": "partly_cloudy",
+    "temp": 11.9
   },
   "recent": [
-    "Haifa",
     "Kyoto",
     "Jerusalem",
     "Ushuaia",
@@ -15,14 +14,16 @@
     "Sapporo",
     "New York",
     "Tórshavn",
-    "Dubai"
+    "Dubai",
+    "Haifa"
   ],
   "rotation": {
-    "slot": "2026-12-30T20:11:00.000Z",
+    "slot": "2026-12-31T00:11:00.000Z",
     "played": [
       1226033759,
-      663097965
+      663097965,
+      1058740894
     ]
   },
-  "lastSuccessSlot": "2026-12-30T20:11:00.000Z"
+  "lastSuccessSlot": "2026-12-31T00:11:00.000Z"
 }

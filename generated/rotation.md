@@ -1,7 +1,7 @@
 # On rotation
 
-[![Do I Wanna Know? by Arctic Monkeys on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/5FVd6KXrgO9B3JPmC8OPst)
+[![Innerbloom by RÜFÜS DU SOL on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6CGMZijOAZvTXG21T8t6R0)
 
-[**Do I Wanna Know?**](https://open.spotify.com/track/5FVd6KXrgO9B3JPmC8OPst) · Arctic Monkeys
+[**Innerbloom**](https://open.spotify.com/track/6CGMZijOAZvTXG21T8t6R0) · RÜFÜS DU SOL
 
-[Listen on Spotify](https://open.spotify.com/track/5FVd6KXrgO9B3JPmC8OPst) · [Apple Music](https://music.apple.com/us/song/663097965)
+[Listen on Spotify](https://open.spotify.com/track/6CGMZijOAZvTXG21T8t6R0) · [Apple Music](https://music.apple.com/us/song/1058740894)
