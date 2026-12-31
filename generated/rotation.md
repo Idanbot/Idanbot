@@ -1,7 +1,7 @@
 # On rotation
 
-[![Feel It Still by Portugal. The Man on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK)
+[![The Adults Are Talking by The Strokes on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/5ruzrDWcT0vuJIOMW7gMnW)
 
-[**Feel It Still**](https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK) · Portugal. The Man
+[**The Adults Are Talking**](https://open.spotify.com/track/5ruzrDWcT0vuJIOMW7gMnW) · The Strokes
 
-[Listen on Spotify](https://open.spotify.com/track/6QgjcU0zLnzq5OrUoSZ3OK) · [Apple Music](https://music.apple.com/us/song/1229315050)
+[Listen on Spotify](https://open.spotify.com/track/5ruzrDWcT0vuJIOMW7gMnW) · [Apple Music](https://music.apple.com/us/song/1498121711)
