@@ -12,7 +12,7 @@ import { loadScene } from "../scripts/lib/render-header.mjs";
 import { listeningPage, recordArt } from "../scripts/lib/render-music-player.mjs";
 import { drawTrack } from "../scripts/lib/rotation.mjs";
 import { resolveWeather } from "../scripts/lib/weather.mjs";
-import { renderProfile, publicationSlot } from "../scripts/render-profile.mjs";
+import { formatRunSummary, renderProfile, publicationSlot } from "../scripts/render-profile.mjs";
 
 async function tempDir(t) {
   const dir = await mkdtemp(join(tmpdir(), "rotation-"));
@@ -262,4 +262,34 @@ test("every track has a distinct local cover and the listening page points to th
     assert.ok(!page.includes("open.spotify.com/search"));
     assert.ok(page.includes(`https://music.apple.com/us/song/${track.appleId}`));
   }
+});
+
+test("run summary reports old vs new values for updated, fallback and skipped runs", () => {
+  const [oldTrack, newTrack] = tracks;
+  const previous = {
+    lastWeather: "partly_cloudy",
+    lastGood: { station: "Davos", weather: "partly_cloudy", temp: -2.5 },
+    rotation: { slot: "2027-01-01T19:00:00.000Z", played: [oldTrack.appleId] },
+    lastSuccessSlot: "2027-01-01T19:00:00.000Z",
+  };
+  const updated = formatRunSummary(previous, {
+    station: "Tel Aviv", phase: "night", weather: "clear", temp: 11.2,
+    track: newTrack, slot: "2027-01-01T20:00:00.000Z",
+  });
+  assert.match(updated, /\| \*\*Station\*\* \| Davos \| \*\*Tel Aviv\*\* \(night\) \|/);
+  assert.match(updated, /\| \*\*Weather\*\* \| partly cloudy · -2\.5°C \| \*\*clear · 11\.2°C\*\* \|/);
+  assert.match(updated, new RegExp(`${oldTrack.track}.*${newTrack.track}`));
+  assert.match(updated, /`2027-01-01 19:00 UTC` \| `2027-01-01 20:00 UTC`/);
+
+  const cached = formatRunSummary(previous, {
+    station: "Davos", phase: "night", weather: "partly_cloudy", temp: -2.5,
+    cached: true, track: oldTrack, slot: "2027-01-01T20:00:00.000Z",
+  });
+  assert.match(cached, /Cached reading reused/);
+
+  const skipped = formatRunSummary(previous, {
+    skipped: true, slot: "2027-01-01T19:00:00.000Z",
+  });
+  assert.match(skipped, /Daily profile — skipped/);
+  assert.match(skipped, /Already published for `2027-01-01 19:00 UTC` \(\*\*Davos\*\*/);
 });

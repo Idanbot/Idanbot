@@ -374,6 +374,7 @@ for (const [weather, world] of Object.entries(worlds)) {
         } else if (panel === "profile-stack") {
           assert.ok(svg.includes("CORE STACK") && svg.includes("WEATHER // LIVE") && svg.includes("UPDATED "));
           assert.ok(svg.includes("AWS") && svg.includes("Kubernetes") && svg.includes("Rust"));
+          assert.ok(svg.includes("CI/CD") && svg.includes("Ansible") && svg.includes("GitHub Actions") && svg.includes("Jenkins"));
         } else {
           assert.ok(svg.includes(effects[weather]) && svg.includes(world.toUpperCase()), file);
           assert.equal(svg.includes('class="flash"'), weather === "thunderstorm");

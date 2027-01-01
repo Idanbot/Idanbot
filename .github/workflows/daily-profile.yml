@@ -69,7 +69,7 @@ jobs:
           TEMP_OVERRIDE: ${{ inputs.temp_override }}
           SCHEDULED: ${{ inputs.scheduled }}
         run: |
-          args=(--output-dir="$RUNNER_TEMP/profile" --weather="$WEATHER" --phase="$PHASE" --github --state-file=generated-assets/generated/weather.json)
+          args=(--output-dir="$RUNNER_TEMP/profile" --weather="$WEATHER" --phase="$PHASE" --github --state-file=generated-assets/generated/weather.json --summary-file="$GITHUB_STEP_SUMMARY")
           if [[ "$SCHEDULED" == true ]]; then args+=(--scheduled); fi
           if [[ -n "$DATE_OVERRIDE" ]]; then args+=(--date="$DATE_OVERRIDE"); fi
           if [[ -n "$TEMP_OVERRIDE" ]]; then args+=(--temp="$TEMP_OVERRIDE"); fi
@@ -94,6 +94,7 @@ jobs:
           cp "$RUNNER_TEMP"/profile/*.svg generated/designs/
           git add -- generated/designs/*.svg generated/weather.json generated/rotation.md
           if git diff --cached --quiet -- generated; then
+            echo "_No asset changes to commit._" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
 

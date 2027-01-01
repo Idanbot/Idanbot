@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -37,6 +37,79 @@ export function parseDate(value) {
   return date;
 }
 
+function mdCell(value) {
+  return String(value ?? "—").replaceAll("|", "\\|").replaceAll("\n", " ");
+}
+
+function formatSlot(iso) {
+  if (typeof iso !== "string" || !Number.isFinite(Date.parse(iso))) return "—";
+  const d = new Date(iso).toISOString();
+  return `\`${d.slice(0, 10)} ${d.slice(11, 16)} UTC\``;
+}
+
+function formatWeatherSummary(weather, temp) {
+  const parts = [];
+  if (typeof weather === "string" && weather) parts.push(weather.replaceAll("_", " "));
+  if (Number.isFinite(temp)) parts.push(`${temp}°C`);
+  return parts.length ? parts.join(" · ") : "—";
+}
+
+function previousTrack(previous) {
+  const id = Array.isArray(previous?.rotation?.played) ? previous.rotation.played.at(-1) : null;
+  if (id == null) return null;
+  return tracks.find(t => t.appleId === id) ?? null;
+}
+
+function formatTrack(track) {
+  return track ? `${track.track} — ${track.artist}` : "—";
+}
+
+export function formatRunSummary(previous, result) {
+  const oldStation = previous?.lastGood?.station ?? "—";
+  const oldWeatherName = previous?.lastWeather ?? previous?.lastGood?.weather ?? null;
+  const oldTemp = (!previous?.lastWeather || previous.lastWeather === previous?.lastGood?.weather)
+    ? previous?.lastGood?.temp
+    : null;
+  const oldWeather = formatWeatherSummary(oldWeatherName, oldTemp);
+  const oldTrack = previousTrack(previous);
+  const oldTrackLabel = formatTrack(oldTrack);
+  const oldSlot = formatSlot(previous?.lastSuccessSlot);
+
+  if (result.skipped) {
+    const current = [
+      oldStation !== "—" && `**${mdCell(oldStation)}**`,
+      oldWeather !== "—" && mdCell(oldWeather),
+      oldTrack && mdCell(oldTrackLabel),
+    ].filter(Boolean).join(" · ");
+    return `### Daily profile — skipped\n\nAlready published for ${formatSlot(result.slot)}${current ? ` (${current})` : ""}.\n`;
+  }
+
+  const newStationName = result.station ?? result.world ?? "—";
+  const newStation = result.phase
+    ? `**${mdCell(newStationName)}** (${mdCell(result.phase)})`
+    : `**${mdCell(newStationName)}**`;
+  const newWeather = `**${mdCell(formatWeatherSummary(result.weather, result.temp))}**`;
+  const newTrackLabel = result.track ? `**${mdCell(formatTrack(result.track))}**` : "—";
+  const newSlot = formatSlot(result.slot);
+
+  const notes = [];
+  if (result.cached) notes.push("Cached reading reused (live weather unavailable).");
+  if (result.provider) notes.push(`Weather source: ${mdCell(result.provider)}.`);
+
+  const lines = [
+    "### Daily profile update",
+    "",
+    "| | Old | New |",
+    "| --- | --- | --- |",
+    `| **Station** | ${mdCell(oldStation)} | ${newStation} |`,
+    `| **Weather** | ${mdCell(oldWeather)} | ${newWeather} |`,
+    `| **Track** | ${mdCell(oldTrackLabel)} | ${newTrackLabel} |`,
+    `| **Slot** | ${oldSlot} | ${newSlot} |`,
+  ];
+  if (notes.length) lines.push("", `> ${notes.join(" ")}`);
+  return lines.join("\n") + "\n";
+}
+
 async function loadState(file, warn) {
   if (!file) return {};
   try {
@@ -62,7 +135,7 @@ export async function renderProfile({
 } = {}) {
   const previous = await loadState(stateFile, warn);
   const slot = publicationSlot(now);
-  if (scheduled && previous.lastSuccessSlot === slot) return { skipped: true, slot };
+  if (scheduled && previous.lastSuccessSlot === slot) return { skipped: true, slot, previous };
   const { reading, daily, timeZone, ...conditions } = await resolveWeather({ ...weatherOptions, previous, weather, warn, now });
   const clock = stationTime({ override: phaseOverride, now, scene: conditions.scene, daily, timeZone, season });
   const { phase } = clock;
@@ -119,7 +192,7 @@ export async function renderProfile({
     await writeFile(`${stateFile}.tmp`, JSON.stringify(state, null, 2) + "\n");
     await rename(`${stateFile}.tmp`, stateFile);
   }
-  return { ...conditions, phase, clock, track };
+  return { ...conditions, phase, clock, track, slot, previous };
 }
 
 async function main() {
@@ -128,6 +201,7 @@ async function main() {
       "output-dir": { type: "string" },
       "state-file": { type: "string" },
       "song-page": { type: "string" },
+      "summary-file": { type: "string" },
       scheduled: { type: "boolean" },
       github: { type: "boolean" },
       date: { type: "string" },
@@ -150,6 +224,10 @@ async function main() {
     outputDir: values["output-dir"], stateFile: values["state-file"], date,
     weather: values.weather, station: values.station, temp: values.temp, phase: values.phase,
   });
+  if (values["summary-file"]) {
+    await mkdir(dirname(values["summary-file"]), { recursive: true });
+    await appendFile(values["summary-file"], formatRunSummary(result.previous, result));
+  }
   if (result.skipped) {
     console.log(`Already published for ${result.slot}; skipping scheduled retry.`);
     return;
@@ -158,6 +236,19 @@ async function main() {
   if (values["song-page"]) await writeFile(values["song-page"], listeningPage(track));
   const label = [station, phase, world, weather, temp == null ? null : `${temp}°C`].filter(Boolean).join(" / ");
   console.log(`${(date ?? now).toISOString().slice(0, 10)}: ${label} | ${track.track} - ${track.artist}`);
+  const prevTrack = previousTrack(result.previous);
+  if (result.previous?.lastGood || prevTrack) {
+    const oldTemp = (!result.previous?.lastWeather || result.previous.lastWeather === result.previous?.lastGood?.weather)
+      ? result.previous?.lastGood?.temp
+      : null;
+    const from = [
+      result.previous?.lastGood?.station,
+      formatWeatherSummary(result.previous?.lastWeather ?? result.previous?.lastGood?.weather, oldTemp),
+    ].filter(v => v && v !== "—").join(" / ");
+    const to = [station ?? world, formatWeatherSummary(weather, temp), phase].filter(v => v && v !== "—").join(" / ");
+    const songDiff = prevTrack ? `${prevTrack.track} -> ${track.track}` : track.track;
+    console.log(`Old -> New: ${from || "—"} -> ${to} | ${songDiff}`);
+  }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

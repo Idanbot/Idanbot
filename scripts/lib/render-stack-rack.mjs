@@ -15,7 +15,16 @@ const stackRows = [
       ["Terraform", "#997AFF"],
       ["Kubernetes", "#5888FF"],
       ["Docker", "#2496ED"],
+    ],
+  },
+  {
+    group: "CI/CD",
+    items: [
       ["Argo CD", "#EF7B4D"],
+      ["Ansible", "#FF4949"],
+      ["GitHub Actions", "#499AFF"],
+      ["Jenkins", "#E06055"],
+      ["Linux", "#FCC624"],
     ],
   },
   {
@@ -26,7 +35,6 @@ const stackRows = [
       ["TypeScript", "#4596E0"],
       ["Python", "#FFD343"],
       ["Java", "#F89820"],
-      ["Linux", "#FCC624"],
     ],
   },
   {
@@ -85,19 +93,19 @@ function pillWidth(label) {
 
 function stackBay(p) {
   const rows = stackRows.map((row, rowIdx) => {
-    const y = 46 + rowIdx * 35;
+    const y = 47 + rowIdx * 27;
     let x = 109;
     const pills = row.items.map(([label, dot]) => {
       const w = pillWidth(label);
       const pill = `<g transform="translate(${x} ${y})">
-        <rect width="${w}" height="23" rx="5" fill="${p.surface}" stroke="${p.border}" stroke-opacity=".8"/>
-        <circle cx="9" cy="11.5" r="2.8" fill="${dot}"/>
-        <text class="label" x="16.5" y="15.3" font-size="9.8" font-weight="600" fill="${p.textPrimary}">${escapeXml(label)}</text>
+        <rect width="${w}" height="21" rx="4.5" fill="${p.surface}" stroke="${p.border}" stroke-opacity=".8"/>
+        <circle cx="9" cy="10.5" r="2.6" fill="${dot}"/>
+        <text class="label" x="16.5" y="14" font-size="9.6" font-weight="600" fill="${p.textPrimary}">${escapeXml(label)}</text>
       </g>`;
       x += w + 5;
       return pill;
     }).join("");
-    return `<text x="67" y="${y + 15}" font-size="9.5" font-weight="700" fill="${p.textSecondary}">${row.group}</text>${pills}`;
+    return `<text x="67" y="${y + 14}" font-size="9.2" font-weight="700" fill="${p.textSecondary}">${row.group}</text>${pills}`;
   }).join("");
 
   return `<rect x="57" y="13" width="466" height="148" rx="7" fill="${p.bg}" stroke="${p.border}"/>

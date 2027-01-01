@@ -51,7 +51,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-dark.svg?motion=animated#gh-dark-mode-only"/>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-light.svg?motion=animated#gh-light-mode-only"/>
-    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-light.svg?motion=animated" width="820" alt="Core stack and live station weather telemetry rack module"/>
+    <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-stack-light.svg?motion=animated" width="820" alt="Core stack and live station weather telemetry — Cloud: AWS, GCP, Terraform, Kubernetes, Docker; CI/CD: Argo CD, Ansible, GitHub Actions, Jenkins, Linux; Languages: Rust, Go, TypeScript, Python, Java; Data: PostgreSQL, Redis, ScyllaDB, MongoDB, Kafka, RabbitMQ"/>
   </picture>
   <br>
   <a href="https://github.com/Idanbot/Idanbot/blob/generated-assets/generated/rotation.md"><picture>
@@ -67,11 +67,7 @@
   </picture>
 </p>
 
-<details>
-<summary><sub>Full stack &amp; CI/CD tools (plain text)</sub></summary>
-
-- **Cloud & Infra:** AWS, Google Cloud, Terraform, Kubernetes, Docker, Argo CD, Ansible, GitHub Actions, Jenkins, Linux
-- **Languages:** Rust, Go, TypeScript, Python, Java
-- **Data & Messaging:** PostgreSQL, Redis, ScyllaDB, MongoDB, Apache Kafka, RabbitMQ
-
-</details>
+<p align="center">
+  <a href="https://github.com/Idanbot?tab=followers"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/followers/Idanbot?label=Follow&style=flat&logo=github&logoColor=F0F6FC&labelColor=161B22&color=0D1117"/><img src="https://img.shields.io/github/followers/Idanbot?label=Follow&style=flat&logo=github&logoColor=24292F&labelColor=EAEEF2&color=F6F8FA" alt="Follow Idanbot"/></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://komarev.com/ghpvc/?username=Idanbot&style=flat&color=161B22"/><img src="https://komarev.com/ghpvc/?username=Idanbot&style=flat&color=59636E" alt="Profile views"/></picture>
+</p>
