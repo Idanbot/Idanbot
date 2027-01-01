@@ -1,10 +1,6 @@
 name: Daily profile
 
 on:
-  schedule:
-    - cron: "11 */2 * * *"
-    - cron: "41 */2 * * *"
-    - cron: "21 1-23/2 * * *"
   workflow_dispatch:
     inputs:
       phase_override:
@@ -27,6 +23,11 @@ on:
         description: Temperature in degrees Celsius
         required: false
         type: string
+      scheduled:
+        description: Skip if this UTC hour was already published with live weather
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -66,9 +67,10 @@ jobs:
           PHASE: ${{ inputs.phase_override || 'auto' }}
           DATE_OVERRIDE: ${{ inputs.date_override }}
           TEMP_OVERRIDE: ${{ inputs.temp_override }}
+          SCHEDULED: ${{ inputs.scheduled }}
         run: |
           args=(--output-dir="$RUNNER_TEMP/profile" --weather="$WEATHER" --phase="$PHASE" --github --state-file=generated-assets/generated/weather.json)
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then args+=(--scheduled); fi
+          if [[ "$SCHEDULED" == true ]]; then args+=(--scheduled); fi
           if [[ -n "$DATE_OVERRIDE" ]]; then args+=(--date="$DATE_OVERRIDE"); fi
           if [[ -n "$TEMP_OVERRIDE" ]]; then args+=(--temp="$TEMP_OVERRIDE"); fi
           node scripts/render-profile.mjs "${args[@]}" --song-page=generated-assets/generated/rotation.md

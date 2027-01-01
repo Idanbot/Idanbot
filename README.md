@@ -5,7 +5,7 @@
     <img src="https://raw.githubusercontent.com/Idanbot/Idanbot/refs/heads/generated-assets/generated/designs/profile-header-light.svg?motion=animated" width="820" alt="Idan's workstation with animated monitors and a view that changes with the weather and time of day"/>
   </picture>
   <br>
-  <sub><a href="./assets/scenes/README.md#weather-and-publishing">Ten rotating weather stations</a> &middot; Two-hour schedule &middot; Live multi-view monitors</sub>
+  <sub><a href="./assets/scenes/README.md#weather-and-publishing">Ten rotating weather stations</a> &middot; Hourly schedule &middot; Live multi-view monitors</sub>
 </p>
 
 <h1 align="center"><code>&gt;_ idanbot</code></h1>

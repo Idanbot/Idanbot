@@ -20,24 +20,25 @@ async function tempDir(t) {
   return dir;
 }
 
-const now = new Date("2026-12-29T08:11:00Z");
+const now = new Date("2026-12-29T08:05:00Z");
 const current = () => Response.json({ current: { weather_code: 1, temperature_2m: 10 } });
 const down = () => new Response(null, { status: 503 });
 const offline = { now, env: {}, warn() {}, sleep() {} };
 
-test("delayed retries rotate at most once per UTC slot, but manual runs still work", async t => {
+test("scheduled retries rotate at most once per UTC hour, but manual runs still work", async t => {
   const options = { ...offline, scheduled: true, outputDir: await tempDir(t) };
-  assert.equal(publicationSlot(new Date("2026-12-30T00:10:59Z")), "2026-12-29T22:11:00.000Z");
+  assert.equal(publicationSlot(new Date("2026-12-29T23:59:59Z")), "2026-12-29T23:00:00.000Z");
+  assert.equal(publicationSlot(new Date("2026-12-30T00:00:00Z")), "2026-12-30T00:00:00.000Z");
   let count = 0;
   const run = (minutes, scheduled = true) => renderProfile({
     ...options, scheduled, now: new Date(+now + minutes * 60000),
     fetchImpl: async () => { count++; return current(); },
   });
   await run(0);
-  for (const minute of [30, 70, 119]) assert.equal((await run(minute)).skipped, true);
+  for (const minute of [15, 30, 54]) assert.equal((await run(minute)).skipped, true);
   assert.equal(count, 1);
-  const next = await run(120);
-  const manual = await run(125, false);
+  const next = await run(60);
+  const manual = await run(65, false);
   assert.equal(manual.track, next.track);
   assert.equal(count, 3);
 });
@@ -58,7 +59,7 @@ test("each shuffle bag plays every track once and never repeats across the refil
   let last;
   for (let cycle = 0; cycle < 2; cycle++) {
     for (let i = 0; i < tracks.length; i++) {
-      const slot = publicationSlot(new Date(+now + (cycle * tracks.length + i) * 7200_000));
+      const slot = publicationSlot(new Date(+now + (cycle * tracks.length + i) * 3600_000));
       rotation = drawTrack(tracks, rotation, slot);
       assert.equal(rotation.played.length, i + 1);
       assert.notEqual(rotation.played.at(-1), last);
@@ -189,7 +190,7 @@ test("telemetry uses the station forecast and sunset in local time", async t => 
   assert.ok(header.match(/class="sample"/g).length >= 12);
   const footer = await readFile(join(outputDir, "profile-footer-light.svg"), "utf8");
   assert.match(footer, /KYOTO \/ JP/);
-  assert.match(footer, /SUNSET 16:52 · LOCAL 17:11 · 12°C/);
+  assert.match(footer, /SUNSET 16:52 · LOCAL 17:05 · 12°C/);
 });
 
 test("high-latitude clear nights show aurora while Davos keeps a clear alpine sky", async t => {

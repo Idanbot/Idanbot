@@ -1,0 +1,21 @@
+{
+  "name": "idanbot-profile-scheduler",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "GITHUB_OWNER": "Idanbot",
+    "GITHUB_REPO": "Idanbot",
+    "GITHUB_WORKFLOW": "daily-profile.yml",
+    "GITHUB_REF": "main"
+  },
+  "triggers": {
+    // Run at minute 5 of every UTC hour to avoid GitHub's top-of-hour runner
+    // spike while landing safely inside each hourly publicationSlot().
+    "crons": ["5 * * * *"]
+  }
+}

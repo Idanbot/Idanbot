@@ -16,11 +16,10 @@ import { fetchGitHubActivity } from "./lib/github-stats.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
-// All three cron attempts share one slot, based on real start time rather than queue time.
+// Each UTC hour is one publication slot, based on real start time rather than queue time.
 export function publicationSlot(now) {
-  const offset = 11 * 60_000;
-  const span = 2 * 3600_000;
-  return new Date(Math.floor((+now - offset) / span) * span + offset).toISOString();
+  const span = 3600_000;
+  return new Date(Math.floor(+now / span) * span).toISOString();
 }
 
 export function rotationIndex(date, count) {

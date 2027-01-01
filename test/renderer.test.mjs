@@ -172,7 +172,7 @@ test("one request per slot rotates the stations independently of the shuffle bag
   const expected = ["Sapporo", "Tel Aviv", "Davos", "Ushuaia", "Jerusalem", "Tórshavn", "Haifa", "Kyoto", "Dubai", "New York", "Sapporo"];
   const played = new Set();
   for (const [i, station] of expected.entries()) {
-    const now = new Date(i * 2 * 3600_000);
+    const now = new Date(i * 3600_000);
     const result = await renderProfile({ outputDir, now, env, fetchImpl });
     assert.equal(result.station, station);
     assert.equal(result.temp, 10 + i % stations.length);

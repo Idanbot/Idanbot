@@ -114,7 +114,7 @@ its motion. The artwork also honors reduced-motion preferences.
 - `--date`: optional UTC date for a repeatable catalog preview. It selects a
   track by day without changing the shuffle bag or requesting historical weather.
 - `--song-page`: optional output path for the track's Markdown listening page.
-- `--scheduled`: skip a two-hour slot already published with live weather.
+- `--scheduled`: skip an hourly slot already published with live weather.
 - `--state-file`: location of the weather and shuffle history. Auto mode defaults
   to `.weather.json` in the output directory. Offline previews use a repeatable
   pick for the slot. Pass the same state file across previews to test a full bag.
@@ -133,18 +133,19 @@ Weather data by [Open-Meteo](https://open-meteo.com/) and
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The renderer
 rounds temperatures and groups weather codes into six animated effects.
 
-The [Daily profile workflow](../../.github/workflows/daily-profile.yml)
-targets minute 11 of every even UTC hour. GitHub Actions also schedules
-retries 30 and 70 minutes later, e.g. 00:11, 00:41 and 01:21 UTC. GitHub
-can delay or drop triggers. Each run checks the actual time against
+The [Daily profile workflow](../../.github/workflows/daily-profile.yml) is
+triggered at minute 5 of every UTC hour (`5 * * * *`) by the Cloudflare Worker
+in [worker/](../../worker/README.md) via GitHub's `workflow_dispatch` API with
+`scheduled: true`. Each scheduled run checks the actual UTC hour against
 `lastSuccessSlot` in the published state. A duplicate skips weather, testing
 and publication. A cached/default render leaves the slot open. Dispatching
-manually bypasses the check. No external scheduler or token is required.
+manually in GitHub Actions leaves `scheduled` false and bypasses the check.
 
-The player draws one random track per published two-hour slot. All
+The player draws one random track per published hourly slot. All
 [30 tracks](../../config/tracks.json) play once before the bag refills, and
 the first track of a new bag cannot be the last track of the previous one.
-At 12 updates per day a full cycle takes 2.5 days. Missed slots cost no tracks.
+At 24 updates per day a full cycle takes 30 hours (1.25 days). Missed slots
+cost no tracks.
 
 `generated/weather.json` stores the music slot and played track IDs under
 `rotation`. Retries and manual refreshes in the same slot keep the song,
