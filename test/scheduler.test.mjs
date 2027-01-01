@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { loadDotEnv } from "../scripts/deploy-scheduler.mjs";
+import { loadDotEnv, wranglerEnv } from "../scripts/deploy-scheduler.mjs";
 import { publicationSlot } from "../scripts/render-profile.mjs";
 import worker, { dispatchWorkflow } from "../worker/src/index.mjs";
 
@@ -143,4 +143,14 @@ test("loadDotEnv parses .env, skips blank keys, and preserves shell overrides", 
 
   const missing = await loadDotEnv(join(dir, "missing.env"), { KEEP: "yes" });
   assert.deepEqual(missing, { KEEP: "yes" });
+});
+
+test("wranglerEnv strips GITHUB_DISPATCH_TOKEN and disables Wrangler telemetry", () => {
+  const child = wranglerEnv({
+    CLOUDFLARE_API_TOKEN: "cf_tok",
+    GITHUB_DISPATCH_TOKEN: "gh_secret",
+  });
+  assert.equal(child.CLOUDFLARE_API_TOKEN, "cf_tok");
+  assert.equal("GITHUB_DISPATCH_TOKEN" in child, false);
+  assert.equal(child.WRANGLER_SEND_METRICS, "false");
 });

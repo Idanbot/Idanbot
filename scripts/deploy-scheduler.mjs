@@ -23,10 +23,16 @@ export async function loadDotEnv(file = defaultEnvFile, baseEnv = process.env) {
   return merged;
 }
 
+export function wranglerEnv(env) {
+  const clean = { ...env, WRANGLER_SEND_METRICS: "false" };
+  delete clean.GITHUB_DISPATCH_TOKEN;
+  return clean;
+}
+
 function runWrangler(args, env, { input } = {}) {
   const result = spawnSync("npx", ["--yes", "wrangler", ...args], {
     cwd: workerDir,
-    env,
+    env: wranglerEnv(env),
     input,
     stdio: input === undefined ? "inherit" : ["pipe", "inherit", "inherit"],
     encoding: "utf8",

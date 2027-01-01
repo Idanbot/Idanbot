@@ -26,7 +26,7 @@ export async function dispatchWorkflow(env, {
   const repo = env.GITHUB_REPO || "Idanbot";
   const workflow = env.GITHUB_WORKFLOW || "daily-profile.yml";
   const ref = env.GITHUB_REF || "main";
-  const url = `${GITHUB_API}/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
+  const url = `${GITHUB_API}/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/${encodeURIComponent(workflow)}/dispatches`;
 
   const headers = {
     Accept: "application/vnd.github+json",
