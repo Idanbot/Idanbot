@@ -1,12 +1,11 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Davos",
-    "weather": "partly_cloudy",
-    "temp": -2.5
+    "station": "Tel Aviv",
+    "weather": "clear",
+    "temp": 11.2
   },
   "recent": [
-    "Tel Aviv",
     "New York",
     "Sapporo",
     "Tórshavn",
@@ -15,10 +14,11 @@
     "Kyoto",
     "Ushuaia",
     "Jerusalem",
-    "Davos"
+    "Davos",
+    "Tel Aviv"
   ],
   "rotation": {
-    "slot": "2027-01-01T19:00:00.000Z",
+    "slot": "2027-01-01T20:00:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -35,8 +35,9 @@
       575998661,
       558262504,
       1425820714,
-      1109715168
+      1109715168,
+      992221996
     ]
   },
-  "lastSuccessSlot": "2027-01-01T19:00:00.000Z"
+  "lastSuccessSlot": "2027-01-01T20:00:00.000Z"
 }

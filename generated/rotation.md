@@ -1,7 +1,7 @@
 # On rotation
 
-[![Weird Fishes/Arpeggi by Radiohead on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/4wajJ1o7jWIg62YqpkHC7S)
+[![Starlight by Muse on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/3skn2lauGk7Dx6bVIt5DVj)
 
-[**Weird Fishes/Arpeggi**](https://open.spotify.com/track/4wajJ1o7jWIg62YqpkHC7S) · Radiohead
+[**Starlight**](https://open.spotify.com/track/3skn2lauGk7Dx6bVIt5DVj) · Muse
 
-[Listen on Spotify](https://open.spotify.com/track/4wajJ1o7jWIg62YqpkHC7S) · [Apple Music](https://music.apple.com/us/song/1109715168)
+[Listen on Spotify](https://open.spotify.com/track/3skn2lauGk7Dx6bVIt5DVj) · [Apple Music](https://music.apple.com/us/song/992221996)
