@@ -1,12 +1,11 @@
 {
-  "lastWeather": "snow",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Sapporo",
-    "weather": "snow",
-    "temp": 0.4
+    "station": "Tórshavn",
+    "weather": "partly_cloudy",
+    "temp": 3.4
   },
   "recent": [
-    "Tórshavn",
     "Dubai",
     "Haifa",
     "Kyoto",
@@ -15,10 +14,11 @@
     "Tel Aviv",
     "Davos",
     "New York",
-    "Sapporo"
+    "Sapporo",
+    "Tórshavn"
   ],
   "rotation": {
-    "slot": "2026-12-31T20:11:00.000Z",
+    "slot": "2027-01-01T00:11:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -28,8 +28,9 @@
       1571419368,
       1674217008,
       1533513537,
-      1440759940
+      1440759940,
+      724466700
     ]
   },
-  "lastSuccessSlot": "2026-12-31T20:11:00.000Z"
+  "lastSuccessSlot": "2027-01-01T00:11:00.000Z"
 }

@@ -1,7 +1,7 @@
 # On rotation
 
-[![Go With the Flow by Queens of the Stone Age on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/0wzRcekWyVCSyPtlPOeJau)
+[![Teardrop by Massive Attack on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/67Hna13dNDkZvBpTXRIaOJ)
 
-[**Go With the Flow**](https://open.spotify.com/track/0wzRcekWyVCSyPtlPOeJau) · Queens of the Stone Age
+[**Teardrop**](https://open.spotify.com/track/67Hna13dNDkZvBpTXRIaOJ) · Massive Attack
 
-[Listen on Spotify](https://open.spotify.com/track/0wzRcekWyVCSyPtlPOeJau) · [Apple Music](https://music.apple.com/us/song/1440759940)
+[Listen on Spotify](https://open.spotify.com/track/67Hna13dNDkZvBpTXRIaOJ) · [Apple Music](https://music.apple.com/us/song/724466700)
