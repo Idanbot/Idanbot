@@ -1,7 +1,7 @@
 # On rotation
 
-[![Breezeblocks by alt-J on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/1ZLroqJA8qoS5QEeCo0fA7)
+[![Hold on to Memories by Disturbed on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/7tDwiOA86rkQWR1E1TPpgD)
 
-[**Breezeblocks**](https://open.spotify.com/track/1ZLroqJA8qoS5QEeCo0fA7) · alt-J
+[**Hold on to Memories**](https://open.spotify.com/track/7tDwiOA86rkQWR1E1TPpgD) · Disturbed
 
-[Listen on Spotify](https://open.spotify.com/track/1ZLroqJA8qoS5QEeCo0fA7) · [Apple Music](https://music.apple.com/us/song/558262504)
+[Listen on Spotify](https://open.spotify.com/track/7tDwiOA86rkQWR1E1TPpgD) · [Apple Music](https://music.apple.com/us/song/1425820714)
