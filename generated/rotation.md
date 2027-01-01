@@ -1,7 +1,7 @@
 # On rotation
 
-[![Instant Crush by Daft Punk & Julian Casablancas on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM)
+[![Thunderstruck by AC/DC on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj)
 
-[**Instant Crush**](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM) · Daft Punk & Julian Casablancas
+[**Thunderstruck**](https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj) · AC/DC
 
-[Listen on Spotify](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM) · [Apple Music](https://music.apple.com/us/song/617154362)
+[Listen on Spotify](https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj) · [Apple Music](https://music.apple.com/us/song/575998661)
