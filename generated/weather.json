@@ -1,21 +1,21 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Tel Aviv",
-    "weather": "clear",
-    "temp": 11.2
+    "station": "Tórshavn",
+    "weather": "partly_cloudy",
+    "temp": 3.4
   },
   "recent": [
     "New York",
     "Sapporo",
-    "Tórshavn",
     "Dubai",
     "Haifa",
     "Kyoto",
     "Ushuaia",
     "Jerusalem",
     "Davos",
-    "Tel Aviv"
+    "Tel Aviv",
+    "Tórshavn"
   ],
   "rotation": {
     "slot": "2027-01-01T20:00:00.000Z",
