@@ -1,7 +1,7 @@
 # On rotation
 
-[![When You Were Young by The Killers on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/70wYA8oYHoMzhRRkARoMhU)
+[![Instant Crush by Daft Punk & Julian Casablancas on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM)
 
-[**When You Were Young**](https://open.spotify.com/track/70wYA8oYHoMzhRRkARoMhU) · The Killers
+[**Instant Crush**](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM) · Daft Punk & Julian Casablancas
 
-[Listen on Spotify](https://open.spotify.com/track/70wYA8oYHoMzhRRkARoMhU) · [Apple Music](https://music.apple.com/us/song/1440891558)
+[Listen on Spotify](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM) · [Apple Music](https://music.apple.com/us/song/617154362)
