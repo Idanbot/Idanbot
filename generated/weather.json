@@ -1,12 +1,11 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Ushuaia",
-    "weather": "partly_cloudy",
-    "temp": 10.7
+    "station": "Sapporo",
+    "weather": "clear",
+    "temp": -7.3
   },
   "recent": [
-    "Sapporo",
     "Dubai",
     "Haifa",
     "Kyoto",
@@ -15,10 +14,11 @@
     "Tel Aviv",
     "Tórshavn",
     "New York",
-    "Ushuaia"
+    "Ushuaia",
+    "Sapporo"
   ],
   "rotation": {
-    "slot": "2027-01-01T22:00:00.000Z",
+    "slot": "2027-01-01T23:00:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -38,8 +38,9 @@
       1109715168,
       992221996,
       251499489,
-      1003530938
+      1003530938,
+      393798647
     ]
   },
-  "lastSuccessSlot": "2027-01-01T22:00:00.000Z"
+  "lastSuccessSlot": "2027-01-01T23:00:00.000Z"
 }
