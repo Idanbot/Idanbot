@@ -1,7 +1,7 @@
 # On rotation
 
-[![Starlight by Muse on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/3skn2lauGk7Dx6bVIt5DVj)
+[![Fluorescent Adolescent by Arctic Monkeys on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/2x8evxqUlF0eRabbW2JBJd)
 
-[**Starlight**](https://open.spotify.com/track/3skn2lauGk7Dx6bVIt5DVj) · Muse
+[**Fluorescent Adolescent**](https://open.spotify.com/track/2x8evxqUlF0eRabbW2JBJd) · Arctic Monkeys
 
-[Listen on Spotify](https://open.spotify.com/track/3skn2lauGk7Dx6bVIt5DVj) · [Apple Music](https://music.apple.com/us/song/992221996)
+[Listen on Spotify](https://open.spotify.com/track/2x8evxqUlF0eRabbW2JBJd) · [Apple Music](https://music.apple.com/us/song/251499489)
