@@ -1,7 +1,7 @@
 # On rotation
 
-[![Little Black Submarines by The Black Keys on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/1PXsUXSM3LF2XNSkmIldPb)
+[![Toxicity by System Of A Down on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn)
 
-[**Little Black Submarines**](https://open.spotify.com/track/1PXsUXSM3LF2XNSkmIldPb) · The Black Keys
+[**Toxicity**](https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn) · System Of A Down
 
-[Listen on Spotify](https://open.spotify.com/track/1PXsUXSM3LF2XNSkmIldPb) · [Apple Music](https://music.apple.com/us/song/1052966705)
+[Listen on Spotify](https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn) · [Apple Music](https://music.apple.com/us/song/273714713)

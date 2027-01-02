@@ -1,24 +1,24 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "Tel Aviv",
-    "weather": "partly_cloudy",
-    "temp": 7.2
+    "station": "Dubai",
+    "weather": "clear",
+    "temp": 20.9
   },
   "recent": [
     "Tórshavn",
     "New York",
     "Ushuaia",
     "Sapporo",
-    "Dubai",
     "Jerusalem",
     "Kyoto",
     "Haifa",
     "Davos",
-    "Tel Aviv"
+    "Tel Aviv",
+    "Dubai"
   ],
   "rotation": {
-    "slot": "2027-01-02T06:00:00.000Z",
+    "slot": "2027-01-02T07:00:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -46,8 +46,9 @@
       683346502,
       1440849208,
       530796499,
-      1052966705
+      1052966705,
+      273714713
     ]
   },
-  "lastSuccessSlot": "2027-01-02T06:00:00.000Z"
+  "lastSuccessSlot": "2027-01-02T07:00:00.000Z"
 }
