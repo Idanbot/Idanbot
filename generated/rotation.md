@@ -1,7 +1,7 @@
 # On rotation
 
-[![The Less I Know the Better by Tame Impala on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ)
+[![On Melancholy Hill by Gorillaz on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/4ercRiJZl8kBm8vfPaNjrl)
 
-[**The Less I Know the Better**](https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ) · Tame Impala
+[**On Melancholy Hill**](https://open.spotify.com/track/4ercRiJZl8kBm8vfPaNjrl) · Gorillaz
 
-[Listen on Spotify](https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ) · [Apple Music](https://music.apple.com/us/song/1440838488)
+[Listen on Spotify](https://open.spotify.com/track/4ercRiJZl8kBm8vfPaNjrl) · [Apple Music](https://music.apple.com/us/song/850569480)

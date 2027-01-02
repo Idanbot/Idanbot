@@ -1,24 +1,24 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "clear",
   "lastGood": {
-    "station": "New York",
-    "weather": "partly_cloudy",
-    "temp": 1.2
+    "station": "Kyoto",
+    "weather": "clear",
+    "temp": 3.5
   },
   "recent": [
     "Tórshavn",
     "Ushuaia",
     "Sapporo",
     "Jerusalem",
-    "Kyoto",
     "Haifa",
     "Davos",
     "Tel Aviv",
     "Dubai",
-    "New York"
+    "New York",
+    "Kyoto"
   ],
   "rotation": {
-    "slot": "2027-01-02T08:00:00.000Z",
+    "slot": "2027-01-02T09:00:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -48,8 +48,9 @@
       530796499,
       1052966705,
       273714713,
-      1440838488
+      1440838488,
+      850569480
     ]
   },
-  "lastSuccessSlot": "2027-01-02T08:00:00.000Z"
+  "lastSuccessSlot": "2027-01-02T09:00:00.000Z"
 }
