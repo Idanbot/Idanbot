@@ -1,7 +1,7 @@
 # On rotation
 
-[![Cigarette Daydreams by Cage the Elephant on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/2tznHmp70DxMyr2XhWLOW0)
+[![Electric Love by BØRNS on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/2GiJYvgVaD2HtM8GqD9EgQ)
 
-[**Cigarette Daydreams**](https://open.spotify.com/track/2tznHmp70DxMyr2XhWLOW0) · Cage the Elephant
+[**Electric Love**](https://open.spotify.com/track/2GiJYvgVaD2HtM8GqD9EgQ) · BØRNS
 
-[Listen on Spotify](https://open.spotify.com/track/2tznHmp70DxMyr2XhWLOW0) · [Apple Music](https://music.apple.com/us/song/683346502)
+[Listen on Spotify](https://open.spotify.com/track/2GiJYvgVaD2HtM8GqD9EgQ) · [Apple Music](https://music.apple.com/us/song/1440849208)
