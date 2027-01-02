@@ -1,9 +1,9 @@
 {
-  "lastWeather": "partly_cloudy",
+  "lastWeather": "snow",
   "lastGood": {
-    "station": "Haifa",
-    "weather": "partly_cloudy",
-    "temp": 9.7
+    "station": "Davos",
+    "weather": "snow",
+    "temp": -3.2
   },
   "recent": [
     "Tel Aviv",
@@ -11,14 +11,14 @@
     "New York",
     "Ushuaia",
     "Sapporo",
-    "Davos",
     "Dubai",
     "Jerusalem",
     "Kyoto",
-    "Haifa"
+    "Haifa",
+    "Davos"
   ],
   "rotation": {
-    "slot": "2027-01-02T04:00:00.000Z",
+    "slot": "2027-01-02T05:00:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -44,8 +44,9 @@
       1240362777,
       1451266490,
       683346502,
-      1440849208
+      1440849208,
+      530796499
     ]
   },
-  "lastSuccessSlot": "2027-01-02T04:00:00.000Z"
+  "lastSuccessSlot": "2027-01-02T05:00:00.000Z"
 }

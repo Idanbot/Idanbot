@@ -1,7 +1,7 @@
 # On rotation
 
-[![Electric Love by BØRNS on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/2GiJYvgVaD2HtM8GqD9EgQ)
+[![Letter by Yosi Horikawa on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6APBnfCBZmyJKaocgPY6MX)
 
-[**Electric Love**](https://open.spotify.com/track/2GiJYvgVaD2HtM8GqD9EgQ) · BØRNS
+[**Letter**](https://open.spotify.com/track/6APBnfCBZmyJKaocgPY6MX) · Yosi Horikawa
 
-[Listen on Spotify](https://open.spotify.com/track/2GiJYvgVaD2HtM8GqD9EgQ) · [Apple Music](https://music.apple.com/us/song/1440849208)
+[Listen on Spotify](https://open.spotify.com/track/6APBnfCBZmyJKaocgPY6MX) · [Apple Music](https://music.apple.com/us/song/530796499)
