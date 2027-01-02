@@ -1,7 +1,7 @@
 # On rotation
 
-[![Letter by Yosi Horikawa on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6APBnfCBZmyJKaocgPY6MX)
+[![Little Black Submarines by The Black Keys on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/1PXsUXSM3LF2XNSkmIldPb)
 
-[**Letter**](https://open.spotify.com/track/6APBnfCBZmyJKaocgPY6MX) · Yosi Horikawa
+[**Little Black Submarines**](https://open.spotify.com/track/1PXsUXSM3LF2XNSkmIldPb) · The Black Keys
 
-[Listen on Spotify](https://open.spotify.com/track/6APBnfCBZmyJKaocgPY6MX) · [Apple Music](https://music.apple.com/us/song/530796499)
+[Listen on Spotify](https://open.spotify.com/track/1PXsUXSM3LF2XNSkmIldPb) · [Apple Music](https://music.apple.com/us/song/1052966705)
