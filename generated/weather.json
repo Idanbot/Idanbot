@@ -1,24 +1,24 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "snow",
   "lastGood": {
-    "station": "Sapporo",
-    "weather": "clear",
-    "temp": -7.3
+    "station": "Davos",
+    "weather": "snow",
+    "temp": -2
   },
   "recent": [
     "Dubai",
     "Haifa",
     "Kyoto",
     "Jerusalem",
-    "Davos",
     "Tel Aviv",
     "Tórshavn",
     "New York",
     "Ushuaia",
-    "Sapporo"
+    "Sapporo",
+    "Davos"
   ],
   "rotation": {
-    "slot": "2027-01-01T23:00:00.000Z",
+    "slot": "2027-01-02T00:00:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -39,8 +39,9 @@
       992221996,
       251499489,
       1003530938,
-      393798647
+      393798647,
+      6827359924
     ]
   },
-  "lastSuccessSlot": "2027-01-01T23:00:00.000Z"
+  "lastSuccessSlot": "2027-01-02T00:00:00.000Z"
 }

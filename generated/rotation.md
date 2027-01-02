@@ -1,7 +1,7 @@
 # On rotation
 
-[![Waiting for the End by Linkin Park on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/5JHNg1hxZFT7TDEphhM4wj)
+[![Dramamine by Modest Mouse on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6Ox3xHjTsYkdBJGwbQLBOe)
 
-[**Waiting for the End**](https://open.spotify.com/track/5JHNg1hxZFT7TDEphhM4wj) · Linkin Park
+[**Dramamine**](https://open.spotify.com/track/6Ox3xHjTsYkdBJGwbQLBOe) · Modest Mouse
 
-[Listen on Spotify](https://open.spotify.com/track/5JHNg1hxZFT7TDEphhM4wj) · [Apple Music](https://music.apple.com/us/song/393798647)
+[Listen on Spotify](https://open.spotify.com/track/6Ox3xHjTsYkdBJGwbQLBOe) · [Apple Music](https://music.apple.com/us/song/6827359924)
