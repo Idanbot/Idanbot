@@ -1,7 +1,7 @@
 # On rotation
 
-[![Instant Crush by Daft Punk & Julian Casablancas on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM)
+[![Hold on to Memories by Disturbed on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/7tDwiOA86rkQWR1E1TPpgD)
 
-[**Instant Crush**](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM) · Daft Punk & Julian Casablancas
+[**Hold on to Memories**](https://open.spotify.com/track/7tDwiOA86rkQWR1E1TPpgD) · Disturbed
 
-[Listen on Spotify](https://open.spotify.com/track/5o126gjHW5VqsPQb7Rf2IM) · [Apple Music](https://music.apple.com/us/song/617154362)
+[Listen on Spotify](https://open.spotify.com/track/7tDwiOA86rkQWR1E1TPpgD) · [Apple Music](https://music.apple.com/us/song/1425820714)
