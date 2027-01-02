@@ -1,7 +1,7 @@
 # On rotation
 
-[![Toxicity by System Of A Down on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn)
+[![The Less I Know the Better by Tame Impala on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ)
 
-[**Toxicity**](https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn) · System Of A Down
+[**The Less I Know the Better**](https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ) · Tame Impala
 
-[Listen on Spotify](https://open.spotify.com/track/0snQkGI5qnAmohLE7jTsTn) · [Apple Music](https://music.apple.com/us/song/273714713)
+[Listen on Spotify](https://open.spotify.com/track/6K4t31amVTZDgR3sKmwUJJ) · [Apple Music](https://music.apple.com/us/song/1440838488)

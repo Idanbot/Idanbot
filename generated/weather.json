@@ -1,13 +1,12 @@
 {
-  "lastWeather": "clear",
+  "lastWeather": "partly_cloudy",
   "lastGood": {
-    "station": "Dubai",
-    "weather": "clear",
-    "temp": 20.9
+    "station": "New York",
+    "weather": "partly_cloudy",
+    "temp": 1.2
   },
   "recent": [
     "Tórshavn",
-    "New York",
     "Ushuaia",
     "Sapporo",
     "Jerusalem",
@@ -15,10 +14,11 @@
     "Haifa",
     "Davos",
     "Tel Aviv",
-    "Dubai"
+    "Dubai",
+    "New York"
   ],
   "rotation": {
-    "slot": "2027-01-02T07:00:00.000Z",
+    "slot": "2027-01-02T08:00:00.000Z",
     "played": [
       1226033759,
       663097965,
@@ -47,8 +47,9 @@
       1440849208,
       530796499,
       1052966705,
-      273714713
+      273714713,
+      1440838488
     ]
   },
-  "lastSuccessSlot": "2027-01-02T07:00:00.000Z"
+  "lastSuccessSlot": "2027-01-02T08:00:00.000Z"
 }
