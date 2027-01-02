@@ -1,7 +1,7 @@
 # On rotation
 
-[![Dramamine by Modest Mouse on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/6Ox3xHjTsYkdBJGwbQLBOe)
+[![A Moment Apart by ODESZA on Spotify](./designs/daily-rotation-dark.svg)](https://open.spotify.com/track/59wlTaYOL5tDUgXnbBQ3my)
 
-[**Dramamine**](https://open.spotify.com/track/6Ox3xHjTsYkdBJGwbQLBOe) · Modest Mouse
+[**A Moment Apart**](https://open.spotify.com/track/59wlTaYOL5tDUgXnbBQ3my) · ODESZA
 
-[Listen on Spotify](https://open.spotify.com/track/6Ox3xHjTsYkdBJGwbQLBOe) · [Apple Music](https://music.apple.com/us/song/6827359924)
+[Listen on Spotify](https://open.spotify.com/track/59wlTaYOL5tDUgXnbBQ3my) · [Apple Music](https://music.apple.com/us/song/1240362777)
